@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KAS ALUMNI SEKOLAH PERIKANAN DUMAI - Sistem Iuran & Database Keluarga</title>
+    <title>KAS ALUMNI PERIKANAN - Sistem Iuran & Database Keluarga</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -284,7 +284,7 @@
                     <i class="fa-solid fa-anchor"></i>
                 </div>
                 <div>
-                    <h1 class="font-display font-bold text-sm leading-none">KAS ALUMNI PERIKANAN</h1>
+                    <h1 class="font-display font-bold text-sm leading-none">KAS ALUMNI SEKOLAH PERIKANAN - DUMAI</h1>
                     <span id="mobile-header-role" class="text-[10px] text-amber-300 font-semibold">Dashboard</span>
                 </div>
             </div>
@@ -568,27 +568,48 @@
                 <!-- SECTION 3: TABEL REKAPAN & DIREKTORI ALUMNI               -->
                 <!-- ========================================================= -->
                 <section id="sec-alumni" class="hidden space-y-6">
-                    <!-- 4 Kartu Rekap Jumlah Alumni & Keluarga -->
+                    <!-- 4 Kartu Rekap Jumlah Alumni & Keluarga (Otomatis Menyesuaikan Filter Angkatan) -->
                     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                         <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm">
-                            <span class="text-xs font-bold text-slate-400 uppercase">Total Alumni</span>
+                            <div class="flex items-center justify-between gap-1">
+                                <span id="rekap-label-alumni" class="text-xs font-bold text-slate-400 uppercase">Total Alumni</span>
+                                <span id="rekap-badge-angkatan" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-ocean-50 text-ocean-700 border border-ocean-200">Semua</span>
+                            </div>
                             <p id="rekap-total-alumni" class="font-display text-2xl font-extrabold text-ocean-900 mt-1">0</p>
-                            <span class="text-[11px] text-slate-500">Anggota terdaftar</span>
+                            <span id="rekap-sub-alumni" class="text-[11px] text-slate-500">Anggota terdaftar</span>
                         </div>
                         <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm">
                             <span class="text-xs font-bold text-slate-400 uppercase">Istri / Suami</span>
                             <p id="rekap-total-pasangan" class="font-display text-2xl font-extrabold text-teal-700 mt-1">0</p>
-                            <span class="text-[11px] text-slate-500">Pasangan terdata</span>
+                            <span id="rekap-sub-pasangan" class="text-[11px] text-slate-500">Pasangan terdata</span>
                         </div>
                         <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm">
                             <span class="text-xs font-bold text-slate-400 uppercase">Jumlah Anak</span>
                             <p id="rekap-total-anak" class="font-display text-2xl font-extrabold text-amber-600 mt-1">0</p>
-                            <span class="text-[11px] text-slate-500">Putra-putri alumni</span>
+                            <span id="rekap-sub-anak" class="text-[11px] text-slate-500">Putra-putri alumni</span>
                         </div>
                         <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm">
                             <span class="text-xs font-bold text-slate-400 uppercase">Total Jiwa Keluarga</span>
                             <p id="rekap-total-jiwa" class="font-display text-2xl font-extrabold text-indigo-700 mt-1">0</p>
-                            <span class="text-[11px] text-slate-500">Alumni + Pasangan + Anak</span>
+                            <span id="rekap-sub-jiwa" class="text-[11px] text-slate-500">Alumni + Pasangan + Anak</span>
+                        </div>
+                    </div>
+
+                    <!-- Rekapan Jumlah Alumni per Angkatan (Klik Cepat untuk Filter) -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-slate-800 flex items-center gap-2">
+                                    <i class="fa-solid fa-layer-group text-ocean-600"></i> Rekapan Alumni per Angkatan Terdaftar
+                                </h3>
+                                <p class="text-[11px] text-slate-500">Klik angkatan di bawah atau gunakan dropdown filter untuk melihat detail & rekapan per angkatan</p>
+                            </div>
+                            <span id="rekap-jumlah-angkatan-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-ocean-50 text-ocean-800 border border-ocean-200 self-start sm:self-auto">
+                                0 Angkatan Terdaftar
+                            </span>
+                        </div>
+                        <div id="rekap-angkatan-pills" class="flex flex-wrap gap-2">
+                            <!-- Dynamic angkatan summary pills rendered via JS -->
                         </div>
                     </div>
 
@@ -644,7 +665,7 @@
                             <span class="px-3 py-1 bg-amber-400/20 text-amber-300 border border-amber-300/30 rounded-full text-xs font-bold">
                                 <i class="fa-solid fa-sitemap mr-1.5"></i>Susunan Kepengurusan Aktif
                             </span>
-                            <h2 class="font-display text-xl sm:text-2xl font-extrabold mt-2">Struktur Pengurus Kas Alumni Perikanan</h2>
+                            <h2 class="font-display text-xl sm:text-2xl font-extrabold mt-2">Struktur Pengurus Kas Alumni Sekolah Perikanan Dumai</h2>
                             <p class="text-ocean-100 text-xs sm:text-sm mt-1 max-w-2xl">
                                 Daftar pengurus aktif yang mengelola iuran kas sosial, pencatatan database keluarga alumni, serta penyaluran santunan duka & rawat inap.
                             </p>
@@ -1119,7 +1140,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">Nama Alumni / Keluarga Penerima *</label>
-                    <input type="text" id="santunan-penerima" required placeholder="Contoh: Kel. Alm. H. Ridwan (Angk. 2011)" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    <input type="text" id="santunan-penerima" required placeholder="Contoh: Kel. Alm. H. Ridwan (Angk. 2010)" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
@@ -1328,12 +1349,12 @@ function overwriteSheet(sheet, headers, dataArray) {
                 password: 'admin123123@',
                 role: 'admin',
                 isPrimaryAdmin: true,
-                jabatan: 'Administrator',
+                jabatan: 'Administrator Utama / Bendahara',
                 nama: 'Wisno Saputra',
                 angkatan: 2011,
                 hp: '085374451435',
-                pekerjaan: '-',
-                alamat: '-',
+                pekerjaan: 'Pengurus Pusat IKA Perikanan Dumai',
+                alamat: 'Sekretariat Alumni Kampus Perikanan Dumai',
                 pasangan: '-',
                 jmlAnak: 0,
                 namaAnak: '-',
@@ -1427,7 +1448,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             if (adminIdx !== -1) {
                 state.alumni[adminIdx].role = 'admin';
                 state.alumni[adminIdx].isPrimaryAdmin = true;
-                if (!state.alumni[adminIdx].jabatan) state.alumni[adminIdx].jabatan = 'Administrator';
+                if (!state.alumni[adminIdx].jabatan) state.alumni[adminIdx].jabatan = 'Administrator Utama / Bendahara';
                 if (state.alumni[adminIdx].password === 'admin123') {
                     state.alumni[adminIdx].password = 'admin123123@';
                 }
@@ -1791,14 +1812,11 @@ function overwriteSheet(sheet, headers, dataArray) {
             const initials = user.nama.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
             document.getElementById('sidebar-avatar').textContent = initials;
             document.getElementById('sidebar-user-name').textContent = user.nama;
-            const adminRoleLabel = isPrimaryAdmin ? (user.jabatan || 'Administrator') : (user.jabatan || 'Pengurus Aktif');
+            const adminRoleLabel = isPrimaryAdmin ? (user.jabatan || 'Administrator Utama') : (user.jabatan || 'Pengurus Aktif');
             document.getElementById('sidebar-user-role').textContent = isAdmin ? adminRoleLabel : `Alumni Angk. ${user.angkatan}`;
             document.getElementById('mobile-header-role').textContent = isAdmin ? `Mode ${adminRoleLabel}` : `Alumni • ${user.nama}`;
 
-            // Build Navigation Menus based on Role:
-            // 1. Admin Utama: Dashboard Kas, Direktori Alumni, Struktur Pengurus, Log Aktivitas, Kelola Pengurus, Google Spreadsheet
-            // 2. Pengurus Tambahan: Dashboard Kas, Direktori Alumni, Struktur Pengurus (TIDAK bisa lihat Google Spreadsheet, Log, Kelola Pengurus)
-            // 3. Alumni: Laporan Dana Kas, Data Pribadi & Keluarga, Direktori Alumni, Struktur Pengurus
+            // Build Navigation Menus based on Role
             let menus = [];
             if (isPrimaryAdmin) {
                 menus = [
@@ -1854,7 +1872,6 @@ function overwriteSheet(sheet, headers, dataArray) {
                 adminQuickActions.classList.add('flex');
                 adminCols.forEach(el => el.classList.remove('hidden'));
                 document.getElementById('alumni-table-subtitle').textContent = 'Pengurus dapat melihat direktori, mengedit data alumni, atau menghapus data';
-                // Banner setup Google Sheets HANYA tampil untuk Admin Utama
                 if (isPrimaryAdmin && !isCloudConfigured()) {
                     adminUnconfiguredBanner.classList.remove('hidden');
                 } else {
@@ -1875,7 +1892,6 @@ function overwriteSheet(sheet, headers, dataArray) {
 
         function switchSection(sectionId) {
             const isPrimary = state.currentUser && state.currentUser.role === 'admin' && isPrimaryAdminAccount(state.currentUser);
-            // Kunci menu logs, pengurus, dan spreadsheet hanya untuk Admin Utama
             if ((sectionId === 'logs' || sectionId === 'pengurus' || sectionId === 'spreadsheet') && !isPrimary) {
                 showToast('Menu ini hanya dapat diakses oleh Administrator Utama.', 'warning');
                 sectionId = 'dashboard';
@@ -1963,12 +1979,6 @@ function overwriteSheet(sheet, headers, dataArray) {
             document.getElementById('stat-keluar-count').textContent = `${keluarList.length} penyaluran santunan`;
             document.getElementById('stat-alumni').textContent = `${alumniOnly.length} Alumni`;
             document.getElementById('stat-keluarga').textContent = `Total jiwa keluarga: ${totalJiwa} orang`;
-
-            // Also update Rekap Cards in Alumni Section
-            document.getElementById('rekap-total-alumni').textContent = alumniOnly.length;
-            document.getElementById('rekap-total-pasangan').textContent = totalPasangan;
-            document.getElementById('rekap-total-anak').textContent = totalAnak;
-            document.getElementById('rekap-total-jiwa').textContent = totalJiwa;
         }
 
         function renderIuranMatrix() {
@@ -2069,12 +2079,129 @@ function overwriteSheet(sheet, headers, dataArray) {
         function populateAngkatanFilter() {
             const select = document.getElementById('filter-angkatan');
             const alumniOnly = state.alumni.filter(a => a.role === 'alumni');
-            const angkatanSet = [...new Set(alumniOnly.map(a => a.angkatan))].sort((a, b) => b - a);
+            const angkatanMap = {};
+            alumniOnly.forEach(a => {
+                const key = String(a.angkatan);
+                angkatanMap[key] = (angkatanMap[key] || 0) + 1;
+            });
+            const angkatanSet = Object.keys(angkatanMap).sort((a, b) => Number(b) - Number(a));
             
             const currentVal = select.value;
-            select.innerHTML = `<option value="ALL">Semua Angkatan</option>` +
-                angkatanSet.map(ang => `<option value="${ang}">Angkatan ${ang}</option>`).join('');
-            if (angkatanSet.includes(Number(currentVal))) select.value = currentVal;
+            select.innerHTML = `<option value="ALL">Semua Angkatan (${alumniOnly.length} Alumni)</option>` +
+                angkatanSet.map(ang => `<option value="${ang}">Angkatan ${ang} (${angkatanMap[ang]} Alumni)</option>`).join('');
+            if (angkatanSet.includes(currentVal)) select.value = currentVal;
+        }
+
+        function selectAngkatanFilter(angkatanVal) {
+            const select = document.getElementById('filter-angkatan');
+            if (select) {
+                select.value = String(angkatanVal);
+                renderAlumniTable();
+            }
+        }
+
+        function updateAlumniRekapCards(angkatanFilter, alumniAll) {
+            const isFiltered = angkatanFilter !== 'ALL';
+            const scopedList = isFiltered
+                ? alumniAll.filter(a => String(a.angkatan) === String(angkatanFilter))
+                : alumniAll;
+
+            const totalAlumni = scopedList.length;
+            const totalPasangan = scopedList.filter(a => a.pasangan && a.pasangan !== '-' && a.pasangan.trim() !== '').length;
+            const totalAnak = scopedList.reduce((sum, a) => sum + Number(a.jmlAnak || 0), 0);
+            const totalJiwa = totalAlumni + totalPasangan + totalAnak;
+
+            // Update 4 kartu rekap menyesuaikan filter angkatan
+            document.getElementById('rekap-total-alumni').textContent = totalAlumni;
+            document.getElementById('rekap-total-pasangan').textContent = totalPasangan;
+            document.getElementById('rekap-total-anak').textContent = totalAnak;
+            document.getElementById('rekap-total-jiwa').textContent = totalJiwa;
+
+            const badgeEl = document.getElementById('rekap-badge-angkatan');
+            const subAlumni = document.getElementById('rekap-sub-alumni');
+            const subPasangan = document.getElementById('rekap-sub-pasangan');
+            const subAnak = document.getElementById('rekap-sub-anak');
+            const subJiwa = document.getElementById('rekap-sub-jiwa');
+
+            if (isFiltered) {
+                badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300';
+                badgeEl.textContent = `Angk. ${angkatanFilter}`;
+                subAlumni.textContent = `Terdaftar di Angkatan ${angkatanFilter}`;
+                subPasangan.textContent = `Pasangan Angkatan ${angkatanFilter}`;
+                subAnak.textContent = `Anak Angkatan ${angkatanFilter}`;
+                subJiwa.textContent = `Total jiwa Angkatan ${angkatanFilter}`;
+            } else {
+                badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-ocean-50 text-ocean-700 border border-ocean-200';
+                badgeEl.textContent = 'Semua';
+                subAlumni.textContent = 'Anggota terdaftar';
+                subPasangan.textContent = 'Pasangan terdata';
+                subAnak.textContent = 'Putra-putri alumni';
+                subJiwa.textContent = 'Alumni + Pasangan + Anak';
+            }
+
+            // Render rekapan pill per angkatan yang terdaftar
+            const pillsContainer = document.getElementById('rekap-angkatan-pills');
+            const countBadge = document.getElementById('rekap-jumlah-angkatan-badge');
+            if (!pillsContainer) return;
+
+            const grouped = {};
+            alumniAll.forEach(a => {
+                const ang = String(a.angkatan || '-');
+                if (!grouped[ang]) {
+                    grouped[ang] = { alumni: 0, jiwa: 0 };
+                }
+                const hasPasangan = a.pasangan && a.pasangan !== '-' && a.pasangan.trim() !== '' ? 1 : 0;
+                const anakCount = Number(a.jmlAnak || 0);
+                grouped[ang].alumni += 1;
+                grouped[ang].jiwa += (1 + hasPasangan + anakCount);
+            });
+
+            const sortedAngkatan = Object.keys(grouped).sort((a, b) => Number(b) - Number(a));
+            if (countBadge) {
+                countBadge.textContent = `${sortedAngkatan.length} Angkatan Terdaftar`;
+            }
+
+            if (sortedAngkatan.length === 0) {
+                pillsContainer.innerHTML = `<span class="text-xs text-slate-400">Belum ada angkatan terdaftar.</span>`;
+                return;
+            }
+
+            const allBtnClass = angkatanFilter === 'ALL'
+                ? 'bg-ocean-700 text-white border-ocean-700 shadow-sm'
+                : 'bg-slate-50 hover:bg-ocean-50 text-slate-700 border-slate-200';
+
+            const allBtn = `
+                <button type="button" onclick="selectAngkatanFilter('ALL')"
+                    class="px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 ${allBtnClass}">
+                    <span>Semua Angkatan</span>
+                    <span class="px-1.5 py-0.5 rounded-md text-[10px] ${angkatanFilter === 'ALL' ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-700'}">
+                        ${alumniAll.length}
+                    </span>
+                </button>
+            `;
+
+            const angkatanBtns = sortedAngkatan.map(ang => {
+                const isActive = String(angkatanFilter) === String(ang);
+                const btnClass = isActive
+                    ? 'bg-amber-500 text-ocean-950 border-amber-500 shadow-sm'
+                    : 'bg-ocean-50/60 hover:bg-ocean-100/80 text-ocean-900 border-ocean-200/80';
+                const badgeClass = isActive
+                    ? 'bg-ocean-950 text-amber-300'
+                    : 'bg-white text-ocean-700 border border-ocean-200';
+
+                return `
+                    <button type="button" onclick="selectAngkatanFilter('${ang}')"
+                        title="Angkatan ${ang}: ${grouped[ang].alumni} Alumni (${grouped[ang].jiwa} Jiwa Keluarga)"
+                        class="px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 ${btnClass}">
+                        <span>Angk. ${ang}</span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass}">
+                            ${grouped[ang].alumni} Alumni
+                        </span>
+                    </button>
+                `;
+            }).join('');
+
+            pillsContainer.innerHTML = allBtn + angkatanBtns;
         }
 
         function renderAlumniTable() {
@@ -2083,7 +2210,10 @@ function overwriteSheet(sheet, headers, dataArray) {
             const isAdmin = state.currentUser && state.currentUser.role === 'admin';
             const tbody = document.getElementById('tbody-alumni');
 
-            let list = state.alumni.filter(a => a.role === 'alumni');
+            const allAlumni = state.alumni.filter(a => a.role === 'alumni');
+            updateAlumniRekapCards(angkatanFilter, allAlumni);
+
+            let list = [...allAlumni];
             if (angkatanFilter !== 'ALL') {
                 list = list.filter(a => String(a.angkatan) === angkatanFilter);
             }
@@ -2164,7 +2294,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 const waUrl = formatWhatsAppLink(adm.hp);
 
                 const badgeHtml = isPrimary
-                    ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300"><i class="fa-solid fa-crown mr-1"></i>ADMIN UTAMA</span>`
+                    ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300"><i class="fa-solid fa-crown mr-1"></i>Koordinator Utama</span>`
                     : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200"><i class="fa-solid fa-user-check mr-1"></i>Pengurus Aktif</span>`;
 
                 const avatarBg = isPrimary
@@ -2194,7 +2324,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                                 </div>
                                 <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-800 truncate">${adm.nama}</h3>
                                 <p class="text-xs sm:text-sm font-semibold text-ocean-700 mt-0.5">
-                                    <i class="fa-solid fa-briefcase text-ocean-500 mr-1.5"></i>${adm.jabatan || 'Admin'}
+                                    <i class="fa-solid fa-briefcase text-ocean-500 mr-1.5"></i>${adm.jabatan || 'Pengurus Kas Alumni'}
                                 </p>
                             </div>
                         </div>
@@ -2411,7 +2541,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 angkatan: angkatan,
                 hp: hp || '-',
                 pekerjaan: jabatan,
-                alamat: 'Duri',
+                alamat: 'Pengurus Kas Alumni Perikanan',
                 pasangan: '-',
                 jmlAnak: 0,
                 namaAnak: '-',
@@ -2630,13 +2760,21 @@ function overwriteSheet(sheet, headers, dataArray) {
         }
 
         function exportAlumniCSV() {
-            const alumniOnly = state.alumni.filter(a => a.role === 'alumni');
+            const angkatanFilter = document.getElementById('filter-angkatan')?.value || 'ALL';
+            const allAlumni = state.alumni.filter(a => a.role === 'alumni');
+            const alumniOnly = angkatanFilter !== 'ALL'
+                ? allAlumni.filter(a => String(a.angkatan) === String(angkatanFilter))
+                : allAlumni;
+
             const totalPasangan = alumniOnly.filter(a => a.pasangan && a.pasangan !== '-' && a.pasangan.trim() !== '').length;
             const totalAnak = alumniOnly.reduce((sum, a) => sum + Number(a.jmlAnak || 0), 0);
             const totalJiwa = alumniOnly.length + totalPasangan + totalAnak;
 
+            const scopeLabel = angkatanFilter !== 'ALL' ? `Angkatan ${angkatanFilter}` : 'Semua Angkatan';
+
             const rows = [
                 ['REKAPAN DATABASE ALUMNI & KELUARGA SEKOLAH PERIKANAN'],
+                ['Filter Angkatan', scopeLabel],
                 ['Tanggal Unduh', formatIndonesianTimestamp(new Date())],
                 ['Total Alumni', alumniOnly.length, 'Total Istri/Suami', totalPasangan, 'Total Anak', totalAnak, 'Total Jiwa Keluarga', totalJiwa],
                 [],
@@ -2679,7 +2817,8 @@ function overwriteSheet(sheet, headers, dataArray) {
                 ]);
             });
 
-            const filename = `Data_Keluarga_Alumni_Perikanan_${getTodayDateSlug()}.csv`;
+            const suffix = angkatanFilter !== 'ALL' ? `_Angkatan_${angkatanFilter}` : '';
+            const filename = `Data_Keluarga_Alumni_Perikanan${suffix}_${getTodayDateSlug()}.csv`;
             triggerCSVDownload(buildCSVLines(rows), filename);
         }
 
