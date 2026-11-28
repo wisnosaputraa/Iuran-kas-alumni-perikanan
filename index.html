@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ALUMNI SUPP/SUPM/SMK PERIKANAN DUMAI - Sistem Iuran Dana Sosial & Data Keluarga Alumni</title>
+    <title>KAS ALUMNI PERIKANAN - Sistem Iuran & Database Keluarga</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -72,7 +72,7 @@
             <i class="fa-solid fa-cloud-arrow-down"></i>
         </div>
         <h2 class="font-display text-lg sm:text-xl font-extrabold tracking-tight text-center">Menghubungkan ke Server Pusat...</h2>
-        <p class="text-ocean-200 text-xs sm:text-sm mt-1 text-center max-w-xs">Menarik data kas & database alumni terbaru</p>
+        <p class="text-ocean-200 text-xs sm:text-sm mt-1 text-center max-w-xs">Menarik data kas & database alumni terbaru dari Google Spreadsheet</p>
     </div>
 
     <!-- TOAST NOTIFICATION CONTAINER -->
@@ -101,7 +101,7 @@
                 <div class="w-16 h-16 mx-auto bg-gradient-to-tr from-amber-500 to-yellow-300 rounded-2xl flex items-center justify-center shadow-lg mb-3 text-ocean-950 text-2xl">
                     <i class="fa-solid fa-anchor"></i>
                 </div>
-                <h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight">KELUARGA BESAR ALUMNI SEKOLAH PERIKANAN DUMAI</h1>
+                 <h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight">KELUARGA BESAR ALUMNI SEKOLAH PERIKANAN DUMAI</h1>
                 <p class="text-ocean-250 text-xs sm:text-sm mt-1">SUPP/SUPM/SMK PERIKANAN-DUMAI</p>
                 <p class="text-ocean-200 text-xs sm:text-sm mt-1">Sistem Iuran Dana Sosial & Data Keluarga Alumni</p>
             </div>
@@ -186,7 +186,7 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Angkatan / Tahun Lulus</label>
-                        <input type="number" id="reg-angkatan" required min="1960" max="2050" placeholder="2015"
+                        <input type="text" id="reg-angkatan" required placeholder="Misal: SUPM Angk. 24 (2011)"
                             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
                     </div>
                     <div>
@@ -514,8 +514,8 @@
                                     <input type="text" id="prof-nama" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Tahun Lulus / Angkatan *</label>
-                                    <input type="number" id="prof-angkatan" required min="1970" max="2030" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Angkatan / Tahun Lulus *</label>
+                                    <input type="text" id="prof-angkatan" required placeholder="Misal: SUPM Angkatan 24 tahun 2011" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
                                 </div>
                             </div>
 
@@ -800,7 +800,7 @@
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <div>
                                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Angkatan / Tahun Lulus</label>
-                                    <input type="number" id="pengurus-angkatan" min="1970" max="2030" value="2012"
+                                    <input type="text" id="pengurus-angkatan" placeholder="Misal: SUPM24-2011" value="SUPM Angkatan 24 tahun 2011"
                                         class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
                                 </div>
                                 <div>
@@ -1127,7 +1127,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Angkatan *</label>
-                        <input type="number" id="edit-angkatan" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                        <input type="text" id="edit-angkatan" required placeholder="Misal: SUPM24-2011" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
@@ -1215,7 +1215,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Angkatan</label>
-                        <input type="number" id="edit-pengurus-angkatan" min="1970" max="2030" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                        <input type="text" id="edit-pengurus-angkatan" placeholder="Misal: SUPM24-2011" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">No. WhatsApp</label>
@@ -1290,7 +1290,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 isPrimaryAdmin: true,
                 jabatan: 'Pengurus Utama / Bendahara',
                 nama: 'Pengurus Bendahara Alumni',
-                angkatan: 2010,
+                angkatan: 'SUPM Angkatan 24 tahun 2011',
                 hp: '081200001111',
                 pekerjaan: 'Pengurus Pusat IKA Perikanan',
                 alamat: 'Sekretariat Alumni Kampus Perikanan',
@@ -1305,7 +1305,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 password: '123456',
                 role: 'alumni',
                 nama: 'Budi Santoso, S.Pi',
-                angkatan: 2012,
+                angkatan: 'SUPM Angkatan 24 tahun 2011',
                 hp: '081234567801',
                 pekerjaan: 'Dinas Kelautan & Perikanan',
                 alamat: 'Jl. Bahari No. 14, Makassar',
@@ -1320,7 +1320,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 password: '123456',
                 role: 'alumni',
                 nama: 'Siti Aminah, S.St.Pi',
-                angkatan: 2015,
+                angkatan: 'SUPM24-2011',
                 hp: '081345678902',
                 pekerjaan: 'Pengusaha Budidaya Udang Vaname',
                 alamat: 'Komp. Nelayan Indah Blok C2, Sidoarjo',
@@ -1335,7 +1335,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 password: '123456',
                 role: 'alumni',
                 nama: 'Andi Mappanyukki, M.Si',
-                angkatan: 2010,
+                angkatan: 'SUPM Angkatan 22 / 2010',
                 hp: '085299887766',
                 pekerjaan: 'Dosen & Peneliti Perikanan Tangkap',
                 alamat: 'Jl. Perintis Kemerdekaan Km. 10',
@@ -1348,27 +1348,28 @@ function overwriteSheet(sheet, headers, dataArray) {
 
         const DEFAULT_TRANSAKSI = [
             { id: 'TRX-001', tanggal: '2026-01-05', jenis: 'MASUK', kategori: 'Iuran Bulanan (Jan 2026)', alumniId: 'ALM-101', namaPenerima: 'Budi Santoso, S.Pi', bulan: 1, tahun: 2026, nominal: 10000, keterangan: 'Transfer Bank' },
-            { id: 'TRX-002', tanggal: '2026-02-05', jenis: 'MASUK', kategori: 'Iuran Bulanan (Feb 2026)', alumniId: 'ALM-101', namaPenerima: 'Budi Santoso, S.Pi', bulan: 2, tahun: 2026, nominal: 10000, keterangan: 'Transfer Bank' },
-            { id: 'TRX-003', tanggal: '2026-03-04', jenis: 'MASUK', kategori: 'Iuran Bulanan (Mar 2026)', alumniId: 'ALM-101', namaPenerima: 'Budi Santoso, S.Pi', bulan: 3, tahun: 2026, nominal: 10000, keterangan: 'Transfer Bank' },
-            { id: 'TRX-004', tanggal: '2026-01-10', jenis: 'MASUK', kategori: 'Iuran Bulanan (Jan 2026)', alumniId: 'ALM-102', namaPenerima: 'Siti Aminah, S.St.Pi', bulan: 1, tahun: 2026, nominal: 10000, keterangan: 'QRIS Kas' },
-            { id: 'TRX-005', tanggal: '2026-02-11', jenis: 'MASUK', kategori: 'Iuran Bulanan (Feb 2026)', alumniId: 'ALM-102', namaPenerima: 'Siti Aminah, S.St.Pi', bulan: 2, tahun: 2026, nominal: 10000, keterangan: 'QRIS Kas' },
-            { id: 'TRX-006', tanggal: '2026-01-12', jenis: 'MASUK', kategori: 'Iuran Bulanan (Jan 2026)', alumniId: 'ALM-103', namaPenerima: 'Andi Mappanyukki, M.Si', bulan: 1, tahun: 2026, nominal: 10000, keterangan: 'Tunai' },
-            { id: 'TRX-007', tanggal: '2026-02-12', jenis: 'MASUK', kategori: 'Iuran Bulanan (Feb 2026)', alumniId: 'ALM-103', namaPenerima: 'Andi Mappanyukki, M.Si', bulan: 2, tahun: 2026, nominal: 10000, keterangan: 'Tunai' },
-            { id: 'TRX-008', tanggal: '2026-03-10', jenis: 'MASUK', kategori: 'Iuran Bulanan (Mar 2026)', alumniId: 'ALM-103', namaPenerima: 'Andi Mappanyukki, M.Si', bulan: 3, tahun: 2026, nominal: 10000, keterangan: 'Tunai' },
-            { id: 'TRX-009', tanggal: '2026-02-20', jenis: 'KELUAR', kategori: 'Santunan Sakit / Rawat Inap (Min. 3 Hari)', alumniId: 'ALM-102', namaPenerima: 'Siti Aminah, S.St.Pi', bulan: 2, tahun: 2026, nominal: 30000, keterangan: 'Rawat inap 4 hari di RS Mitra Bahari' }
-        ];
+        function formatAngkatanLabel(angkatan) {
+            const clean = String(angkatan ?? '').trim();
+            return clean || '-';
+        }
 
-        let state = {
-            alumni: [],
-            transaksi: [],
-            loginLogs: [],
-            currentUser: null,
-            activeTab: 'dashboard'
-        };
+        function escapeHTML(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
 
-        // =========================================================================
-        // 2. INITIALIZATION & STORAGE HELPERS
-        // =========================================================================
+        function escapeCSVCell(value) {
+            const str = String(value ?? '');
+            if (/[",\r\n]/.test(str)) {
+                return `"${str.replace(/"/g, '""')}"`;
+            }
+            return str;
+        }
+
         function isPrimaryAdminAccount(user) {
             return Boolean(user && (user.id === 'ADM-001' || user.isPrimaryAdmin === true || String(user.username).toLowerCase() === 'admin'));
         }
@@ -1691,13 +1692,13 @@ function overwriteSheet(sheet, headers, dataArray) {
         function handleRegister(e) {
             e.preventDefault();
             const nama = document.getElementById('reg-nama').value.trim();
-            const angkatan = parseInt(document.getElementById('reg-angkatan').value);
+            const angkatan = formatAngkatanLabel(document.getElementById('reg-angkatan').value);
             const hp = document.getElementById('reg-hp').value.trim();
             const username = document.getElementById('reg-username').value.trim().replace(/\s+/g, '');
             const password = document.getElementById('reg-password').value.trim();
 
-            if (state.alumni.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-                showToast('Username sudah digunakan! Pilih username lain.', 'error');
+            if (!angkatan || angkatan === '-') {
+                showToast('Angkatan / Tahun Lulus wajib diisi!', 'error');
                 return;
             }
 
@@ -1947,8 +1948,8 @@ function overwriteSheet(sheet, headers, dataArray) {
                 return `
                     <tr class="hover:bg-slate-50/80 transition">
                         <td class="py-3 px-4 font-bold text-slate-800 sticky left-0 bg-white z-10 border-r border-slate-100">
-                            <div>${alm.nama}</div>
-                            <span class="text-[10px] font-normal text-slate-400">Angkatan ${alm.angkatan}</span>
+                            <div>${escapeHTML(alm.nama)}</div>
+                            <span class="text-[10px] font-normal text-slate-400">${escapeHTML(formatAngkatanLabel(alm.angkatan))}</span>
                         </td>
                         ${cells}
                         <td class="py-3 px-4 text-right font-bold text-ocean-800 whitespace-nowrap">${formatRupiah(totalSetorTahun)}</td>
@@ -2004,12 +2005,16 @@ function overwriteSheet(sheet, headers, dataArray) {
         function populateAngkatanFilter() {
             const select = document.getElementById('filter-angkatan');
             const alumniOnly = state.alumni.filter(a => a.role === 'alumni');
-            const angkatanSet = [...new Set(alumniOnly.map(a => a.angkatan))].sort((a, b) => b - a);
-            
+            const angkatanSet = [...new Set(
+                alumniOnly
+                    .map(a => formatAngkatanLabel(a.angkatan))
+                    .filter(ang => ang && ang !== '-')
+            )].sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
+
             const currentVal = select.value;
             select.innerHTML = `<option value="ALL">Semua Angkatan</option>` +
-                angkatanSet.map(ang => `<option value="${ang}">Angkatan ${ang}</option>`).join('');
-            if (angkatanSet.includes(Number(currentVal))) select.value = currentVal;
+                angkatanSet.map(ang => `<option value="${escapeHTML(ang)}">${escapeHTML(ang)}</option>`).join('');
+            if (angkatanSet.includes(currentVal)) select.value = currentVal;
         }
 
         function renderAlumniTable() {
@@ -2020,14 +2025,14 @@ function overwriteSheet(sheet, headers, dataArray) {
 
             let list = state.alumni.filter(a => a.role === 'alumni');
             if (angkatanFilter !== 'ALL') {
-                list = list.filter(a => String(a.angkatan) === angkatanFilter);
+                list = list.filter(a => formatAngkatanLabel(a.angkatan) === angkatanFilter);
             }
             if (keyword) {
                 list = list.filter(a =>
-                    a.nama.toLowerCase().includes(keyword) ||
-                    String(a.angkatan).includes(keyword) ||
-                    (a.alamat && a.alamat.toLowerCase().includes(keyword)) ||
-                    (a.pasangan && a.pasangan.toLowerCase().includes(keyword))
+                    String(a.nama || '').toLowerCase().includes(keyword) ||
+                    formatAngkatanLabel(a.angkatan).toLowerCase().includes(keyword) ||
+                    (a.alamat && String(a.alamat).toLowerCase().includes(keyword)) ||
+                    (a.pasangan && String(a.pasangan).toLowerCase().includes(keyword))
                 );
             }
 
@@ -2040,28 +2045,28 @@ function overwriteSheet(sheet, headers, dataArray) {
                 <tr class="hover:bg-slate-50 transition align-top">
                     <td class="py-3.5 px-4 font-bold text-slate-400">${idx + 1}</td>
                     <td class="py-3.5 px-4">
-                        <div class="font-bold text-slate-800">${alm.nama}</div>
-                        <div class="text-xs text-slate-400 font-mono">@${alm.username}</div>
-                        <div class="text-[11px] text-ocean-700 font-medium mt-0.5">${alm.pekerjaan || '-'}</div>
+                        <div class="font-bold text-slate-800">${escapeHTML(alm.nama)}</div>
+                        <div class="text-xs text-slate-400 font-mono">@${escapeHTML(alm.username)}</div>
+                        <div class="text-[11px] text-ocean-700 font-medium mt-0.5">${escapeHTML(alm.pekerjaan || '-')}</div>
                     </td>
                     <td class="py-3.5 px-4">
-                        <span class="px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-800 font-bold text-xs">
-                            Angk. ${alm.angkatan}
+                        <span class="px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-800 font-bold text-xs inline-block">
+                            ${escapeHTML(formatAngkatanLabel(alm.angkatan))}
                         </span>
                     </td>
                     <td class="py-3.5 px-4">
-                        <div class="text-xs font-semibold text-slate-700"><i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i>${alm.hp || '-'}</div>
-                        <div class="text-xs text-slate-500 mt-1 max-w-xs">${alm.alamat || '-'}</div>
+                        <div class="text-xs font-semibold text-slate-700"><i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i>${escapeHTML(alm.hp || '-')}</div>
+                        <div class="text-xs text-slate-500 mt-1 max-w-xs">${escapeHTML(alm.alamat || '-')}</div>
                     </td>
                     <td class="py-3.5 px-4">
-                        <div class="text-xs"><span class="text-slate-400">Istri/Suami:</span> <strong class="text-slate-700">${alm.pasangan || '-'}</strong></div>
-                        <div class="text-xs mt-1"><span class="text-slate-400">Anak (${alm.jmlAnak || 0}):</span> <span class="text-slate-600">${alm.namaAnak || '-'}</span></div>
+                        <div class="text-xs"><span class="text-slate-400">Istri/Suami:</span> <strong class="text-slate-700">${escapeHTML(alm.pasangan || '-')}</strong></div>
+                        <div class="text-xs mt-1"><span class="text-slate-400">Anak (${Number(alm.jmlAnak || 0)}):</span> <span class="text-slate-600">${escapeHTML(alm.namaAnak || '-')}</span></div>
                     </td>
                     <td class="py-3.5 px-4 text-center whitespace-nowrap ${isAdmin ? '' : 'hidden'}">
-                        <button onclick="openEditAlumniModal('${alm.id}')" class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg text-xs font-bold mr-1 transition">
+                        <button onclick="openEditAlumniModal('${escapeHTML(alm.id)}')" class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg text-xs font-bold mr-1 transition">
                             <i class="fa-solid fa-pen-to-square"></i> Edit
                         </button>
-                        <button onclick="deleteAlumni('${alm.id}')" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-xs font-bold transition">
+                        <button onclick="deleteAlumni('${escapeHTML(alm.id)}')" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-xs font-bold transition">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </td>
@@ -2115,24 +2120,24 @@ function overwriteSheet(sheet, headers, dataArray) {
 
                 const isReg = String(log.keterangan || '').includes('Registrasi');
                 const statusBadge = isReg
-                    ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200"><i class="fa-solid fa-user-plus mr-1"></i>${log.keterangan}</span>`
-                    : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-circle-check mr-1"></i>${log.keterangan || 'Login Berhasil'}</span>`;
+                    ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200"><i class="fa-solid fa-user-plus mr-1"></i>${escapeHTML(log.keterangan)}</span>`
+                    : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-circle-check mr-1"></i>${escapeHTML(log.keterangan || 'Login Berhasil')}</span>`;
 
                 return `
                     <tr class="hover:bg-slate-50 transition">
                         <td class="py-3.5 px-4 font-bold text-slate-400">${idx + 1}</td>
-                        <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs text-slate-700 font-semibold">${log.waktu}</td>
+                        <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs text-slate-700 font-semibold">${escapeHTML(log.waktu)}</td>
                         <td class="py-3.5 px-4">
-                            <div class="font-bold text-slate-800">${log.nama}</div>
-                            <div class="text-xs text-slate-400 font-mono">@${log.username}</div>
+                            <div class="font-bold text-slate-800">${escapeHTML(log.nama)}</div>
+                            <div class="text-xs text-slate-400 font-mono">@${escapeHTML(log.username)}</div>
                         </td>
                         <td class="py-3.5 px-4">
-                            <span class="px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-800 font-bold text-xs">
-                                Angk. ${log.angkatan || '-'}
+                            <span class="px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-800 font-bold text-xs inline-block">
+                                ${escapeHTML(formatAngkatanLabel(log.angkatan))}
                             </span>
                         </td>
                         <td class="py-3.5 px-4 text-xs text-slate-700 font-medium whitespace-nowrap">
-                            ${deviceIcon}${log.perangkat || '-'}
+                            ${deviceIcon}${escapeHTML(log.perangkat || '-')}
                         </td>
                         <td class="py-3.5 px-4 whitespace-nowrap">${statusBadge}</td>
                     </tr>
@@ -2212,14 +2217,14 @@ function overwriteSheet(sheet, headers, dataArray) {
                     <tr class="hover:bg-slate-50 transition">
                         <td class="py-3.5 px-4 font-bold text-slate-400">${idx + 1}</td>
                         <td class="py-3.5 px-4">
-                            <div class="font-bold text-slate-800 flex flex-wrap items-center">${adm.nama}${roleBadge}</div>
-                            <div class="text-xs text-ocean-700 font-semibold mt-0.5">${adm.jabatan || 'Pengurus Kas Alumni'}</div>
+                            <div class="font-bold text-slate-800 flex flex-wrap items-center">${escapeHTML(adm.nama)}${roleBadge}</div>
+                            <div class="text-xs text-ocean-700 font-semibold mt-0.5">${escapeHTML(adm.jabatan || 'Pengurus Kas Alumni')}</div>
                         </td>
-                        <td class="py-3.5 px-4 font-mono text-xs font-bold text-slate-700">${adm.username}</td>
-                        <td class="py-3.5 px-4 font-mono text-xs text-slate-600">${adm.password}</td>
+                        <td class="py-3.5 px-4 font-mono text-xs font-bold text-slate-700">${escapeHTML(adm.username)}</td>
+                        <td class="py-3.5 px-4 font-mono text-xs text-slate-600">${escapeHTML(adm.password)}</td>
                         <td class="py-3.5 px-4 text-xs text-slate-600">
-                            <div>Angk. ${adm.angkatan || '-'}</div>
-                            <div class="text-slate-500 mt-0.5"><i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i>${adm.hp || '-'}</div>
+                            <div>${escapeHTML(formatAngkatanLabel(adm.angkatan))}</div>
+                            <div class="text-slate-500 mt-0.5"><i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i>${escapeHTML(adm.hp || '-')}</div>
                         </td>
                         <td class="py-3.5 px-4 text-center whitespace-nowrap">${actionCell}</td>
                     </tr>
@@ -2239,7 +2244,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             const jabatan = document.getElementById('pengurus-jabatan').value.trim();
             const username = document.getElementById('pengurus-username').value.trim().replace(/\s+/g, '');
             const password = document.getElementById('pengurus-password').value.trim();
-            const angkatan = parseInt(document.getElementById('pengurus-angkatan').value) || 2010;
+            const angkatan = formatAngkatanLabel(document.getElementById('pengurus-angkatan').value);
             const hp = document.getElementById('pengurus-hp').value.trim();
 
             if (!username) {
@@ -2274,7 +2279,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             syncToGoogleSheets();
             renderAllViews();
             document.getElementById('form-add-pengurus').reset();
-            document.getElementById('pengurus-angkatan').value = '2012';
+            document.getElementById('pengurus-angkatan').value = 'SUPM Angkatan 24 tahun 2011';
             showToast(`Akun pengurus "${nama}" (@${username}) berhasil ditambahkan!`, 'success');
         }
 
@@ -2290,7 +2295,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             document.getElementById('edit-pengurus-jabatan').value = adm.jabatan || '';
             document.getElementById('edit-pengurus-username').value = adm.username;
             document.getElementById('edit-pengurus-password').value = adm.password;
-            document.getElementById('edit-pengurus-angkatan').value = adm.angkatan || 2010;
+            document.getElementById('edit-pengurus-angkatan').value = formatAngkatanLabel(adm.angkatan);
             document.getElementById('edit-pengurus-hp').value = adm.hp || '';
 
             openModal('modal-edit-pengurus');
@@ -2306,7 +2311,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             const newPassword = document.getElementById('edit-pengurus-password').value.trim();
             const newNama = document.getElementById('edit-pengurus-nama').value.trim();
             const newJabatan = document.getElementById('edit-pengurus-jabatan').value.trim();
-            const newAngkatan = parseInt(document.getElementById('edit-pengurus-angkatan').value) || 2010;
+            const newAngkatan = formatAngkatanLabel(document.getElementById('edit-pengurus-angkatan').value);
             const newHp = document.getElementById('edit-pengurus-hp').value.trim();
 
             if (!newUsername) {
@@ -2568,7 +2573,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             const updated = {
                 ...state.alumni[idx],
                 nama: document.getElementById('prof-nama').value.trim(),
-                angkatan: parseInt(document.getElementById('prof-angkatan').value),
+                angkatan: formatAngkatanLabel(document.getElementById('prof-angkatan').value),
                 hp: document.getElementById('prof-hp').value.trim(),
                 pekerjaan: document.getElementById('prof-pekerjaan').value.trim() || '-',
                 alamat: document.getElementById('prof-alamat').value.trim(),
@@ -2597,7 +2602,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             const select = document.getElementById('iuran-alumni-id');
             const alumniOnly = state.alumni.filter(a => a.role === 'alumni');
             select.innerHTML = alumniOnly.map(a =>
-                `<option value="${a.id}">${a.nama} (Angk. ${a.angkatan})</option>`
+                `<option value="${escapeHTML(a.id)}">${escapeHTML(a.nama)} (${escapeHTML(formatAngkatanLabel(a.angkatan))})</option>`
             ).join('');
         }
 
@@ -2699,7 +2704,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 username: document.getElementById('edit-username').value.trim(),
                 password: document.getElementById('edit-password').value.trim(),
                 nama: document.getElementById('edit-nama').value.trim(),
-                angkatan: parseInt(document.getElementById('edit-angkatan').value),
+                angkatan: formatAngkatanLabel(document.getElementById('edit-angkatan').value),
                 hp: document.getElementById('edit-hp').value.trim() || '-',
                 pekerjaan: document.getElementById('edit-pekerjaan').value.trim() || '-',
                 alamat: document.getElementById('edit-alamat').value.trim() || '-',
