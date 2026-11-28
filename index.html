@@ -379,7 +379,7 @@
     const DEFAULT_ADMIN_USER = {
       id: 'ADM-001',
       username: 'admin',
-      password: '123', // Juga menerima admin123 pada saat login
+      password: '123123', // Juga menerima admin123123 pada saat login
       role: 'admin',
       nama: 'Pengurus / Admin Kas Alumni',
       angkatan: 2000,
@@ -630,8 +630,8 @@
 
     function fillAdminDemo() {
       document.getElementById('login-username').value = 'admin';
-      document.getElementById('login-password').value = 'admin123';
-      showToast('Akun Pengurus/Admin (admin / admin123) terisi. Klik Masuk ke Dashboard.', 'info');
+      document.getElementById('login-password').value = 'admin123123';
+      showToast('Akun Pengurus/Admin (admin / admin123123) terisi. Klik Masuk ke Dashboard.', 'info');
     }
 
     function togglePass(inputId) {
@@ -647,7 +647,7 @@
       const allUsers = getAllMembers();
       const matched = allUsers.find(u => {
         const sameUser = u.username.toLowerCase() === uname;
-        const validAdminPass = u.role === 'admin' && (pass === u.password || pass === 'admin123');
+        const validAdminPass = u.role === 'admin' && (pass === u.password || pass === 'admin123123');
         const validAlumniPass = u.role === 'alumni' && pass === u.password;
         return sameUser && (validAdminPass || validAlumniPass);
       });
