@@ -134,7 +134,7 @@
                         Masuk ke Dashboard
                     </button>
                     <p class="text-[11px] text-slate-400 text-center">
-                      &copy;Wsn24.2026 &bull;Ikatan Keluarga Besar Alumni Sekolah Perikanan Dumai
+                      &copy;Wsn-24.2026 &bull;Ikatan Keluarga Besar Alumni Sekolah Perikanan Dumai
                     </p>
                 </form>
 
@@ -167,6 +167,27 @@
                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Password *</label>
                             <input type="password" id="reg-password" required minlength="4" placeholder="Min. 4 karakter"
                                 class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-ocean-50/80 border border-ocean-200/80">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-ocean-900 mb-2">
+                            Kepesertaan Iuran Dana Kas Sosial (Rp 10.000/Bulan) *
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-ocean-200 cursor-pointer hover:border-ocean-500 transition">
+                                <input type="radio" name="reg-ikut-iuran" value="YA" checked class="mt-0.5 text-ocean-600 focus:ring-ocean-500">
+                                <div class="text-xs">
+                                    <span class="font-bold text-emerald-700 block">Ya, Ikut Iuran Kas</span>
+                                    <span class="text-[11px] text-slate-500">Terdaftar di matriks iuran & hak santunan</span>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-slate-400 transition">
+                                <input type="radio" name="reg-ikut-iuran" value="TIDAK" class="mt-0.5 text-slate-600 focus:ring-slate-500">
+                                <div class="text-xs">
+                                    <span class="font-bold text-slate-700 block">Tidak Ikut Iuran</span>
+                                    <span class="text-[11px] text-slate-500">Hanya terdata di direktori alumni</span>
+                                </div>
+                            </label>
                         </div>
                     </div>
                     <button type="submit" class="w-full py-3 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl shadow-lg shadow-teal-600/20 text-sm transition">
@@ -299,6 +320,9 @@
                             <p class="text-xs text-slate-500">Iuran wajib Rp10.000/bulan • Santunan Meninggal & Rawat Inap (Min. 3 Hari)</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="switchSection('matriks')" class="px-3.5 py-2 bg-ocean-700 hover:bg-ocean-800 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-table-cells"></i> Buka Matriks Jan–Des
+                            </button>
                             <button type="button" onclick="exportKasRekapCSV()" class="px-3.5 py-2 bg-ocean-50 hover:bg-ocean-100 text-ocean-800 border border-ocean-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
                                 <i class="fa-solid fa-file-csv text-ocean-600"></i> Ekspor Rekap Kas (CSV)
                             </button>
@@ -360,53 +384,162 @@
                         </div>
                     </div>
 
-                    <!-- Matriks Pembayaran Iuran Bulanan -->
+                    <!-- REKAPAN BULANAN: SUDAH BAYAR & BELUM BAYAR (TETAP DI LAPORAN DANA KAS) -->
                     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                         <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
-                                <h3 class="font-display font-bold text-base text-slate-800">Matriks Pembayaran Iuran Kas (Rp 10.000/Bulan)</h3>
-                                <p class="text-xs text-slate-500">Status pelunasan iuran bulanan per alumni pada tahun berjalan</p>
+                                <h3 class="font-display font-bold text-base text-slate-800 flex items-center gap-2">
+                                    <i class="fa-solid fa-list-check text-ocean-600"></i> Rekapan Bulanan: Sudah Bayar & Belum Bayar
+                                </h3>
+                                <p id="rekap-periode-label" class="text-xs text-slate-500">Pilih bulan & tahun untuk melihat daftar alumni yang sudah dan belum bayar iuran (Rp 10.000/bln)</p>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <label class="text-xs font-bold text-slate-600">Tahun:</label>
-                                <select id="filter-tahun-iuran" onchange="renderIuranMatrix()" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <select id="rekap-bulanan-bulan" onchange="syncMatrixAndRekapPeriod()"
+                                    class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                    <option value="1">Januari</option>
+                                    <option value="2">Februari</option>
+                                    <option value="3">Maret</option>
+                                    <option value="4">April</option>
+                                    <option value="5">Mei</option>
+                                    <option value="6">Juni</option>
+                                    <option value="7">Juli</option>
+                                    <option value="8">Agustus</option>
+                                    <option value="9">September</option>
+                                    <option value="10">Oktober</option>
+                                    <option value="11">November</option>
+                                    <option value="12">Desember</option>
+                                </select>
+                                <select id="filter-tahun-iuran" onchange="syncMatrixAndRekapPeriod()"
+                                    class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500">
                                     <option value="2025">2025</option>
                                     <option value="2026" selected>2026</option>
                                     <option value="2027">2027</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider border-b border-slate-200">
-                                        <th class="py-3 px-4 font-bold sticky left-0 bg-slate-50 z-10 min-w-[180px]">Nama Alumni</th>
-                                        <th class="py-3 px-2 text-center font-bold">Jan</th>
-                                        <th class="py-3 px-2 text-center font-bold">Feb</th>
-                                        <th class="py-3 px-2 text-center font-bold">Mar</th>
-                                        <th class="py-3 px-2 text-center font-bold">Apr</th>
-                                        <th class="py-3 px-2 text-center font-bold">Mei</th>
-                                        <th class="py-3 px-2 text-center font-bold">Jun</th>
-                                        <th class="py-3 px-2 text-center font-bold">Jul</th>
-                                        <th class="py-3 px-2 text-center font-bold">Agt</th>
-                                        <th class="py-3 px-2 text-center font-bold">Sep</th>
-                                        <th class="py-3 px-2 text-center font-bold">Okt</th>
-                                        <th class="py-3 px-2 text-center font-bold">Nov</th>
-                                        <th class="py-3 px-2 text-center font-bold">Des</th>
-                                        <th class="py-3 px-4 text-right font-bold">Total Setor</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="tbody-iuran-matrix" class="divide-y divide-slate-100 text-xs"></tbody>
-                            </table>
+
+                        <div class="p-5 space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div class="p-3.5 rounded-xl bg-ocean-50/70 border border-ocean-200/80">
+                                    <span class="text-[11px] font-bold uppercase text-ocean-700 block">Total Peserta Iuran</span>
+                                    <span id="rekap-bulan-total-peserta" class="font-display text-lg font-extrabold text-ocean-950">0 Orang</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200">
+                                    <span class="text-[11px] font-bold uppercase text-emerald-700 block">Sudah Bayar</span>
+                                    <span id="rekap-bulan-sudah-count" class="font-display text-lg font-extrabold text-emerald-800">0 Orang</span>
+                                    <span id="rekap-bulan-terkumpul-rp" class="block text-[11px] font-semibold text-emerald-700 mt-0.5">Rp 0</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-rose-50/80 border border-rose-200">
+                                    <span class="text-[11px] font-bold uppercase text-rose-700 block">Belum Bayar</span>
+                                    <span id="rekap-bulan-belum-count" class="font-display text-lg font-extrabold text-rose-800">0 Orang</span>
+                                    <span id="rekap-bulan-kurang-rp" class="block text-[11px] font-semibold text-rose-700 mt-0.5">Rp 0</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                <div class="border border-emerald-200 rounded-2xl overflow-hidden">
+                                    <div class="bg-emerald-50 px-4 py-2.5 border-b border-emerald-200 flex items-center justify-between">
+                                        <span class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5">
+                                            <i class="fa-solid fa-check-circle text-emerald-600"></i> Sudah Bayar
+                                        </span>
+                                        <span id="rekap-bulan-sudah-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">0</span>
+                                    </div>
+                                    <div id="list-rekap-sudah-bayar" class="divide-y divide-slate-100 max-h-64 overflow-y-auto text-xs"></div>
+                                </div>
+
+                                <div class="border border-rose-200 rounded-2xl overflow-hidden">
+                                    <div class="bg-rose-50 px-4 py-2.5 border-b border-rose-200 flex items-center justify-between">
+                                        <span class="text-xs font-extrabold text-rose-900 flex items-center gap-1.5">
+                                            <i class="fa-solid fa-circle-exclamation text-rose-600"></i> Belum Bayar
+                                        </span>
+                                        <span id="rekap-bulan-belum-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white">0</span>
+                                    </div>
+                                    <div id="list-rekap-belum-bayar" class="divide-y divide-slate-100 max-h-64 overflow-y-auto text-xs"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- SECTION 1A: MENU MATRIKS IURAN ALUMNI (JAN-DES)           -->
+                <!-- ========================================================= -->
+                <section id="sec-matriks" class="hidden space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                        <div class="p-5 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div>
+                                <h2 class="font-display font-bold text-base sm:text-lg text-slate-800 flex items-center gap-2">
+                                    <i class="fa-solid fa-table-cells text-ocean-600"></i> Matriks Pembayaran Iuran Kas (Jan–Des)
+                                </h2>
+                                <p class="text-xs text-slate-500">
+                                    1 baris per nama alumni peserta iuran (Rp 10.000/bulan) • <span id="matrix-click-hint">Klik sel bulan (Admin) untuk toggle bayar/belum</span>
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <label class="text-xs font-bold text-slate-600">Tahun:</label>
+                                <select id="matriks-tahun-select" onchange="onMatriksYearChange()"
+                                    class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                    <option value="2025">2025</option>
+                                    <option value="2026" selected>2026</option>
+                                    <option value="2027">2027</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <div class="overflow-x-auto border border-slate-200/80 rounded-xl">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr id="thead-iuran-matrix" class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                                            <th class="py-3 px-4 font-bold sticky left-0 bg-slate-50 z-10 min-w-[180px]">Nama Alumni</th>
+                                            <th class="py-3 px-2 text-center font-bold" data-month-col="1">Jan</th>
+                                            <th class="py-3 px-2 text-center font-bold" data-month-col="2">Feb</th>
+                                            <th class="py-3 px-2 text-center font-bold" data-month-col="3">Mar</th>
+                                            <th class="py-3 px-2 text-center font-bold" data-month-col="4">Apr</th>
+                                            <th class="py-3 px-2 text-center font-bold" data-month-col="5">Mei</th>
+                                            <th class="py-3 px-2 text-center font-bold" data-month-col="6">Jun</th>
+                                            <th class="py-3 px-2 text-center font-bold" data-month-col="7">Jul</th>
+                                            <th class="py-3 px-2 text-center font-bold" data-month-col="8">Agt</th>
+                                            <th class="py-3 px-2 text-center font-bold" data-month-col="9">Sep</th>
+                                            <th class="py-3 px-2 text-center font-bold" data-month-col="10">Okt</th>
+                                            <th class="py-3 px-2 text-center font-bold" data-month-col="11">Nov</th>
+                                            <th class="py-3 px-2 text-center font-bold" data-month-col="12">Des</th>
+                                            <th class="py-3 px-4 text-right font-bold">Total Setor</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-iuran-matrix" class="divide-y divide-slate-100 text-xs"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- SECTION 1B: RIWAYAT TRANSAKSI KAS MASUK & SANTUNAN        -->
+                <!-- ========================================================= -->
+                <section id="sec-transaksi" class="hidden space-y-6">
+                    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="font-display font-bold text-base sm:text-lg text-slate-800">Riwayat Transaksi Kas Masuk & Santunan</h2>
+                            <p class="text-xs text-slate-500">Catatan transparan seluruh pemasukan iuran kas dan penyaluran santunan sosial</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div id="transaksi-admin-actions" class="hidden flex-wrap items-center gap-2">
+                                <button type="button" onclick="openModal('modal-iuran')" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-plus"></i> Input Iuran
+                                </button>
+                                <button type="button" onclick="openModal('modal-santunan')" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-hand-holding-heart"></i> Catat Santunan
+                                </button>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Riwayat Transaksi Kas Masuk & Keluar -->
                     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                         <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
-                                <h3 class="font-display font-bold text-base text-slate-800">Riwayat Transaksi Kas Masuk & Santunan</h3>
-                                <p class="text-xs text-slate-500">Catatan transparan seluruh pemasukan iuran dan penyaluran santunan</p>
+                                <h3 class="font-display font-bold text-base text-slate-800">Daftar Lengkap Mutasi Kas</h3>
+                                <p class="text-xs text-slate-500">Filter berdasarkan pemasukan iuran atau pengeluaran santunan</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <select id="filter-jenis-transaksi" onchange="renderTransactions()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500">
@@ -469,7 +602,7 @@
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <div>
                                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Nomor HP / WhatsApp *</label>
                                     <input type="tel" id="prof-hp" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
@@ -477,6 +610,13 @@
                                 <div>
                                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Pekerjaan / Instansi Saat Ini</label>
                                     <input type="text" id="prof-pekerjaan" placeholder="Contoh: Penyuluh Perikanan / Wirausaha" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Ikut Iuran Kas (Rp 10rb/Bln) *</label>
+                                    <select id="prof-ikut-iuran" class="w-full px-3.5 py-2.5 bg-ocean-50 border border-ocean-200 text-ocean-950 font-bold rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                        <option value="YA">Ya, Ikut Iuran Kas</option>
+                                        <option value="TIDAK">Tidak Ikut Iuran Kas</option>
+                                    </select>
                                 </div>
                             </div>
 
@@ -587,6 +727,54 @@
                 <!-- SECTION 3: TABEL REKAPAN & DIREKTORI ALUMNI               -->
                 <!-- ========================================================= -->
                 <section id="sec-alumni" class="hidden space-y-6">
+                    <!-- Rekapan Kepesertaan Iuran Dana Kas -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-slate-800 flex items-center gap-2">
+                                    <i class="fa-solid fa-hand-holding-dollar text-emerald-600"></i> Rekapan Kepesertaan Iuran Dana Kas Sosial
+                                </h3>
+                                <p class="text-[11px] text-slate-500">Alumni yang tidak ikut iuran tidak tampil di Matriks Pembayaran Iuran Kas, namun tetap terdata di direktori ini</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="selectIuranStatusFilter('ALL')" id="btn-filter-iuran-ALL"
+                                    class="px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-ocean-700 text-white border-ocean-700">
+                                    Semua (<span id="count-iuran-all">0</span>)
+                                </button>
+                                <button type="button" onclick="selectIuranStatusFilter('YA')" id="btn-filter-iuran-YA"
+                                    class="px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200">
+                                    <i class="fa-solid fa-circle-check mr-1"></i>Ikut Iuran (<span id="count-iuran-ya">0</span>)
+                                </button>
+                                <button type="button" onclick="selectIuranStatusFilter('TIDAK')" id="btn-filter-iuran-TIDAK"
+                                    class="px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300">
+                                    <i class="fa-solid fa-circle-minus mr-1"></i>Tidak Ikut Iuran (<span id="count-iuran-tidak">0</span>)
+                                </button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+                            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase text-emerald-800 block">Alumni Ikut Iuran Kas</span>
+                                    <p id="rekap-ikut-iuran-val" class="font-display text-xl font-extrabold text-emerald-700 mt-0.5">0 Alumni</p>
+                                    <span class="text-[11px] text-emerald-700/80">Muncul di Matriks Iuran Kas (Rp 10.000/bln)</span>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-user-check"></i>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase text-slate-600 block">Alumni Tidak Ikut Iuran Kas</span>
+                                    <p id="rekap-tidak-iuran-val" class="font-display text-xl font-extrabold text-slate-800 mt-0.5">0 Alumni</p>
+                                    <span class="text-[11px] text-slate-500">Hanya terdata di Direktori Alumni & Peta</span>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-slate-200/70 text-slate-600 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-user-tag"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                         <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm">
                             <div class="flex items-center justify-between gap-1">
@@ -663,6 +851,11 @@
                                 </select>
                                 <select id="filter-angkatan" onchange="renderAlumniTable()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500">
                                     <option value="ALL">Semua Angkatan</option>
+                                </select>
+                                <select id="filter-status-iuran" onchange="renderAlumniTable()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                    <option value="ALL">Semua Status Iuran</option>
+                                    <option value="YA">Ikut Iuran Kas</option>
+                                    <option value="TIDAK">Tidak Ikut Iuran</option>
                                 </select>
                                 <button type="button" onclick="exportAlumniCSV()" class="px-3.5 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5">
                                     <i class="fa-solid fa-file-csv"></i> Ekspor Data Alumni (CSV)
@@ -1135,7 +1328,7 @@
                                     </div>
                                     <pre id="gas-code-block" class="bg-slate-900 text-emerald-300 p-4 rounded-b-2xl text-xs font-mono overflow-x-auto leading-relaxed max-h-96">function doGet(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var alumniHeaders = ["id", "username", "password", "role", "isPrimaryAdmin", "jabatan", "nama", "angkatan", "hp", "pekerjaan", "desa", "kecamatan", "kabkota", "provinsi", "alamat", "lat", "lng", "pasangan", "jmlAnak", "namaAnak", "updatedAt"];
+  var alumniHeaders = ["id", "username", "password", "role", "isPrimaryAdmin", "jabatan", "nama", "angkatan", "hp", "pekerjaan", "ikutIuran", "desa", "kecamatan", "kabkota", "provinsi", "alamat", "lat", "lng", "pasangan", "jmlAnak", "namaAnak", "updatedAt"];
   var sheetAlumni = getOrCreateSheet(ss, "Alumni", alumniHeaders);
   var sheetIuran = getOrCreateSheet(ss, "Iuran", ["id", "tanggal", "kategori", "alumniId", "namaPenerima", "bulan", "tahun", "nominal", "keterangan"]);
   var sheetSantunan = getOrCreateSheet(ss, "Santunan", ["id", "tanggal", "kategori", "namaPenerima", "nominal", "keterangan"]);
@@ -1157,7 +1350,7 @@
 function doPost(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var payload = JSON.parse(e.postData.contents);
-  var alumniHeaders = ["id", "username", "password", "role", "isPrimaryAdmin", "jabatan", "nama", "angkatan", "hp", "pekerjaan", "desa", "kecamatan", "kabkota", "provinsi", "alamat", "lat", "lng", "pasangan", "jmlAnak", "namaAnak", "updatedAt"];
+  var alumniHeaders = ["id", "username", "password", "role", "isPrimaryAdmin", "jabatan", "nama", "angkatan", "hp", "pekerjaan", "ikutIuran", "desa", "kecamatan", "kabkota", "provinsi", "alamat", "lat", "lng", "pasangan", "jmlAnak", "namaAnak", "updatedAt"];
   
   var sheetAlumni = getOrCreateSheet(ss, "Alumni", alumniHeaders);
   var sheetIuran = getOrCreateSheet(ss, "Iuran", ["id", "tanggal", "kategori", "alumniId", "namaPenerima", "bulan", "tahun", "nominal", "keterangan"]);
@@ -1358,7 +1551,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                         <input type="text" id="edit-angkatan" required placeholder="Contoh: 2015 / Angk. 25" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-3 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">No. HP / WA</label>
                         <input type="text" id="edit-hp" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
@@ -1366,6 +1559,13 @@ function overwriteSheet(sheet, headers, dataArray) {
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Pekerjaan</label>
                         <input type="text" id="edit-pekerjaan" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Status Iuran Kas</label>
+                        <select id="edit-ikut-iuran" class="w-full px-2.5 py-2 bg-ocean-50 border border-ocean-200 text-ocean-900 font-bold rounded-xl text-xs">
+                            <option value="YA">Ikut Iuran</option>
+                            <option value="TIDAK">Tidak Ikut</option>
+                        </select>
                     </div>
                 </div>
                 <div class="border-t border-slate-100 pt-3 space-y-3">
@@ -1572,6 +1772,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 angkatan: '2011',
                 hp: '085374451435',
                 pekerjaan: 'Pengurus Pusat IKA Perikanan Dumai',
+                ikutIuran: true,
                 desa: 'Buluh Kasap',
                 kecamatan: 'Dumai Timur',
                 kabkota: 'Kota Dumai',
@@ -1593,6 +1794,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 angkatan: '2012',
                 hp: '081234567801',
                 pekerjaan: 'Dinas Kelautan & Perikanan',
+                ikutIuran: true,
                 desa: 'Purnama',
                 kecamatan: 'Dumai Barat',
                 kabkota: 'Kota Dumai',
@@ -1614,6 +1816,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 angkatan: '2015',
                 hp: '081345678902',
                 pekerjaan: 'Pengusaha Budidaya Udang Vaname',
+                ikutIuran: true,
                 desa: 'Pangkalan Sesai',
                 kecamatan: 'Dumai Barat',
                 kabkota: 'Kota Dumai',
@@ -1635,6 +1838,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 angkatan: '2010',
                 hp: '085299887766',
                 pekerjaan: 'Dosen & Peneliti Perikanan Tangkap',
+                ikutIuran: true,
                 desa: 'Bantan Tua',
                 kecamatan: 'Bantan',
                 kabkota: 'Kab. Bengkalis',
@@ -1704,8 +1908,17 @@ function overwriteSheet(sheet, headers, dataArray) {
             return num;
         }
 
+        function isIkutIuranKas(alm) {
+            if (!alm) return false;
+            if (alm.ikutIuran === false || String(alm.ikutIuran).toUpperCase() === 'TIDAK' || String(alm.ikutIuran).toLowerCase() === 'false') {
+                return false;
+            }
+            return true;
+        }
+
         function normalizeAlumniAddress(alm) {
             const copy = { ...alm };
+            copy.ikutIuran = isIkutIuranKas(copy);
             copy.desa = copy.desa ? String(copy.desa).trim() : '-';
             copy.kecamatan = copy.kecamatan ? String(copy.kecamatan).trim() : '-';
             copy.kabkota = copy.kabkota ? String(copy.kabkota).trim() : '';
@@ -1776,9 +1989,13 @@ function overwriteSheet(sheet, headers, dataArray) {
 
             saveLocalData();
 
-            const today = new Date().toISOString().split('T')[0];
+            const nowObj = new Date();
+            const today = nowObj.toISOString().split('T')[0];
             if (document.getElementById('iuran-tanggal')) document.getElementById('iuran-tanggal').value = today;
             if (document.getElementById('santunan-tanggal')) document.getElementById('santunan-tanggal').value = today;
+            if (document.getElementById('rekap-bulanan-bulan')) document.getElementById('rekap-bulanan-bulan').value = String(nowObj.getMonth() + 1);
+            if (document.getElementById('filter-tahun-iuran')) document.getElementById('filter-tahun-iuran').value = String(nowObj.getFullYear());
+            if (document.getElementById('matriks-tahun-select')) document.getElementById('matriks-tahun-select').value = String(nowObj.getFullYear());
 
             const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
             document.getElementById('current-date-display').textContent = new Date().toLocaleDateString('id-ID', dateOptions);
@@ -2023,6 +2240,8 @@ function overwriteSheet(sheet, headers, dataArray) {
             const hp = document.getElementById('reg-hp').value.trim();
             const username = document.getElementById('reg-username').value.trim().replace(/\s+/g, '');
             const password = document.getElementById('reg-password').value.trim();
+            const ikutIuranVal = document.querySelector('input[name="reg-ikut-iuran"]:checked')?.value || 'YA';
+            const ikutIuran = ikutIuranVal === 'YA';
 
             if (state.alumni.some(u => u.username.toLowerCase() === username.toLowerCase())) {
                 showToast('Username sudah digunakan!', 'error');
@@ -2038,6 +2257,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 angkatan,
                 hp: hp || '-',
                 pekerjaan: '-',
+                ikutIuran,
                 desa: '-',
                 kecamatan: '-',
                 kabkota: 'Belum Diisi',
@@ -2088,7 +2308,9 @@ function overwriteSheet(sheet, headers, dataArray) {
 
             let menus = isPrimaryAdmin
                 ? [
-                    { id: 'dashboard', label: 'Dashboard Kas', shortLabel: 'Kas', icon: 'fa-chart-pie' },
+                    { id: 'dashboard', label: 'Laporan Dana Kas', shortLabel: 'Kas', icon: 'fa-chart-pie' },
+                    { id: 'matriks', label: 'Matriks Iuran (Jan–Des)', shortLabel: 'Matriks', icon: 'fa-table-cells' },
+                    { id: 'transaksi', label: 'Riwayat Kas & Santunan', shortLabel: 'Mutasi', icon: 'fa-receipt' },
                     { id: 'alumni', label: 'Direktori Alumni', shortLabel: 'Alumni', icon: 'fa-users-gear' },
                     { id: 'maps', label: 'Maps Alumni', shortLabel: 'Maps', icon: 'fa-map-location-dot' },
                     { id: 'struktur', label: 'Struktur Pengurus', shortLabel: 'Pengurus', icon: 'fa-sitemap' },
@@ -2098,13 +2320,16 @@ function overwriteSheet(sheet, headers, dataArray) {
                 ]
                 : isAdmin
                     ? [
-                        { id: 'dashboard', label: 'Dashboard Kas', shortLabel: 'Kas', icon: 'fa-chart-pie' },
+                        { id: 'dashboard', label: 'Laporan Dana Kas', shortLabel: 'Kas', icon: 'fa-chart-pie' },
+                    { id: 'matriks', label: 'Matriks Iuran (Jan–Des)', shortLabel: 'Matriks', icon: 'fa-table-cells' },
+                        { id: 'transaksi', label: 'Riwayat Kas & Santunan', shortLabel: 'Mutasi', icon: 'fa-receipt' },
                         { id: 'alumni', label: 'Direktori Alumni', shortLabel: 'Alumni', icon: 'fa-users-gear' },
                         { id: 'maps', label: 'Maps Alumni', shortLabel: 'Maps', icon: 'fa-map-location-dot' },
                         { id: 'struktur', label: 'Struktur Pengurus', shortLabel: 'Pengurus', icon: 'fa-sitemap' }
                     ]
                     : [
                         { id: 'dashboard', label: 'Laporan Dana Kas', shortLabel: 'Kas', icon: 'fa-wallet' },
+                        { id: 'transaksi', label: 'Riwayat Kas & Santunan', shortLabel: 'Mutasi', icon: 'fa-receipt' },
                         { id: 'profil', label: 'Data Pribadi & Keluarga', shortLabel: 'Profil', icon: 'fa-user-pen' },
                         { id: 'alumni', label: 'Direktori Alumni', shortLabel: 'Alumni', icon: 'fa-users' },
                         { id: 'maps', label: 'Maps Alumni', shortLabel: 'Maps', icon: 'fa-map-location-dot' },
@@ -2131,14 +2356,23 @@ function overwriteSheet(sheet, headers, dataArray) {
             const adminCols = document.querySelectorAll('.admin-col');
             const adminUnconfiguredBanner = document.getElementById('admin-unconfigured-banner');
 
+            const trxAdminActions = document.getElementById('transaksi-admin-actions');
             if (isAdmin) {
                 adminQuickActions.classList.remove('hidden');
                 adminQuickActions.classList.add('flex');
+                if (trxAdminActions) {
+                    trxAdminActions.classList.remove('hidden');
+                    trxAdminActions.classList.add('flex');
+                }
                 adminCols.forEach(el => el.classList.remove('hidden'));
                 adminUnconfiguredBanner.classList.toggle('hidden', !(isPrimaryAdmin && !isCloudConfigured()));
             } else {
                 adminQuickActions.classList.add('hidden');
                 adminQuickActions.classList.remove('flex');
+                if (trxAdminActions) {
+                    trxAdminActions.classList.add('hidden');
+                    trxAdminActions.classList.remove('flex');
+                }
                 adminCols.forEach(el => el.classList.add('hidden'));
                 adminUnconfiguredBanner.classList.add('hidden');
                 populateAlumniProfileForm();
@@ -2154,7 +2388,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 sectionId = 'dashboard';
             }
             state.activeTab = sectionId;
-            ['dashboard', 'profil', 'alumni', 'maps', 'struktur', 'logs', 'pengurus', 'spreadsheet'].forEach(sec => {
+            ['dashboard', 'matriks', 'transaksi', 'profil', 'alumni', 'maps', 'struktur', 'logs', 'pengurus', 'spreadsheet'].forEach(sec => {
                 const el = document.getElementById(`sec-${sec}`);
                 if (el) el.classList.toggle('hidden', sec !== sectionId);
 
@@ -2185,7 +2419,7 @@ function overwriteSheet(sheet, headers, dataArray) {
         // =========================================================================
         function renderAllViews() {
             renderDashboardStats();
-            renderIuranMatrix();
+            syncMatrixAndRekapPeriod();
             renderTransactions();
             populateKabKotaFilter();
             populateAngkatanFilter();
@@ -2224,13 +2458,96 @@ function overwriteSheet(sheet, headers, dataArray) {
             document.getElementById('stat-keluarga').textContent = `Total jiwa keluarga: ${alumniOnly.length + totalPasangan + totalAnak} orang`;
         }
 
-        function renderIuranMatrix() {
-            const tahunFilter = parseInt(document.getElementById('filter-tahun-iuran').value);
-            const alumniOnly = state.alumni.filter(a => a.role === 'alumni');
+        const TARIF_IURAN_BULANAN = 10000;
+
+        function onMatriksYearChange() {
+            const mTahunEl = document.getElementById('matriks-tahun-select');
+            const fTahunEl = document.getElementById('filter-tahun-iuran');
+            if (mTahunEl && fTahunEl) fTahunEl.value = mTahunEl.value;
+            syncMatrixAndRekapPeriod();
+        }
+
+        function syncMatrixAndRekapPeriod() {
+            const bulanEl = document.getElementById('rekap-bulanan-bulan');
+            const tahunEl = document.getElementById('filter-tahun-iuran');
+            const mTahunEl = document.getElementById('matriks-tahun-select');
+            const bulan = bulanEl ? parseInt(bulanEl.value, 10) : (new Date().getMonth() + 1);
+            const tahun = tahunEl ? parseInt(tahunEl.value, 10) : new Date().getFullYear();
+            if (mTahunEl) mTahunEl.value = String(tahun);
+
+            document.querySelectorAll('#thead-iuran-matrix th[data-month-col]').forEach(th => {
+                const colMonth = parseInt(th.getAttribute('data-month-col'), 10);
+                th.classList.toggle('bg-ocean-100', colMonth === bulan);
+                th.classList.toggle('text-ocean-900', colMonth === bulan);
+            });
+
+            const periodeEl = document.getElementById('rekap-periode-label');
+            if (periodeEl) periodeEl.textContent = `Periode Aktif: ${NAMA_BULAN[bulan]} ${tahun}`;
+
+            renderIuranMatrix(bulan, tahun);
+            renderRekapBulananBayar(bulan, tahun);
+        }
+
+        function toggleMatrixCell(alumniId, bulan, tahun) {
+            const isAdmin = state.currentUser && state.currentUser.role === 'admin';
+            if (!isAdmin) return;
+
+            const alm = state.alumni.find(a => a.id === alumniId);
+            if (!alm) return;
+
+            const existingIdx = state.transaksi.findIndex(t =>
+                t.jenis === 'MASUK' &&
+                t.alumniId === alumniId &&
+                Number(t.bulan) === Number(bulan) &&
+                Number(t.tahun) === Number(tahun)
+            );
+
+            if (existingIdx !== -1) {
+                state.transaksi.splice(existingIdx, 1);
+                showToast(`Status ${NAMA_BULAN[bulan]} ${tahun} untuk ${alm.nama} diubah menjadi Belum Bayar.`, 'info');
+            } else {
+                const now = new Date();
+                const yyyy = Number(tahun) === now.getFullYear()
+                    ? now.toISOString().split('T')[0]
+                    : `${tahun}-${String(bulan).padStart(2, '0')}-05`;
+                state.transaksi.push({
+                    id: 'TRX-' + Date.now().toString().slice(-6),
+                    tanggal: yyyy,
+                    jenis: 'MASUK',
+                    kategori: `Iuran Bulanan (${NAMA_BULAN[bulan]} ${tahun})`,
+                    alumniId: alm.id,
+                    namaPenerima: alm.nama,
+                    bulan: Number(bulan),
+                    tahun: Number(tahun),
+                    nominal: TARIF_IURAN_BULANAN,
+                    keterangan: 'Input Matriks Kas (Rp 10.000)'
+                });
+                showToast(`Iuran ${NAMA_BULAN[bulan]} ${tahun} (${formatRupiah(TARIF_IURAN_BULANAN)}) tercatat untuk ${alm.nama}!`, 'success');
+            }
+
+            syncToGoogleSheets();
+            renderAllViews();
+        }
+
+        function renderIuranMatrix(bulanAktif = null, tahunAktif = null) {
+            const bulanEl = document.getElementById('rekap-bulanan-bulan');
+            const tahunEl = document.getElementById('filter-tahun-iuran');
+            const bulanFilter = bulanAktif || (bulanEl ? parseInt(bulanEl.value, 10) : (new Date().getMonth() + 1));
+            const tahunFilter = tahunAktif || (tahunEl ? parseInt(tahunEl.value, 10) : new Date().getFullYear());
+
+            const isAdmin = state.currentUser && state.currentUser.role === 'admin';
+            const hintEl = document.getElementById('matrix-click-hint');
+            if (hintEl) {
+                hintEl.textContent = isAdmin
+                    ? 'Klik sel bulan untuk menandai/membatalkan bayar (Rp 10.000)'
+                    : 'Tampilan baca-saja (konfirmasi bayar ke pengurus)';
+            }
+
+            const alumniOnly = state.alumni.filter(a => a.role === 'alumni' && isIkutIuranKas(a));
             const tbody = document.getElementById('tbody-iuran-matrix');
 
             if (alumniOnly.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="14" class="py-6 text-center text-slate-400">Belum ada data alumni terdaftar.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="14" class="py-6 text-center text-slate-400">Belum ada alumni peserta iuran kas terdaftar.</td></tr>`;
                 return;
             }
 
@@ -2241,11 +2558,16 @@ function overwriteSheet(sheet, headers, dataArray) {
                     const paid = state.transaksi.find(t =>
                         t.jenis === 'MASUK' && t.alumniId === alm.id && Number(t.bulan) === m && Number(t.tahun) === tahunFilter
                     );
+                    const isSelectedMonth = m === bulanFilter;
+                    const highlightClass = isSelectedMonth ? 'bg-ocean-50/70' : '';
+                    const cursorClass = isAdmin ? 'cursor-pointer hover:bg-ocean-100/60' : '';
+                    const clickAttr = isAdmin ? `onclick="toggleMatrixCell('${alm.id}', ${m}, ${tahunFilter})"` : '';
+
                     if (paid) {
-                        totalSetorTahun += Number(paid.nominal);
-                        cells += `<td class="py-2.5 px-2 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px]"><i class="fa-solid fa-check"></i></span></td>`;
+                        totalSetorTahun += Number(paid.nominal || TARIF_IURAN_BULANAN);
+                        cells += `<td ${clickAttr} title="${alm.nama} - ${NAMA_BULAN[m]} ${tahunFilter}: Lunas (${formatRupiah(paid.nominal)})" class="py-2.5 px-2 text-center ${highlightClass} ${cursorClass} transition"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px]"><i class="fa-solid fa-check"></i></span></td>`;
                     } else {
-                        cells += `<td class="py-2.5 px-2 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-300 text-[10px]">•</span></td>`;
+                        cells += `<td ${clickAttr} title="${alm.nama} - ${NAMA_BULAN[m]} ${tahunFilter}: Belum Bayar" class="py-2.5 px-2 text-center ${highlightClass} ${cursorClass} transition"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-300 text-[10px]">•</span></td>`;
                     }
                 }
                 return `
@@ -2259,6 +2581,86 @@ function overwriteSheet(sheet, headers, dataArray) {
                     </tr>
                 `;
             }).join('');
+        }
+
+        function renderRekapBulananBayar(bulanAktif = null, tahunAktif = null) {
+            const bulanEl = document.getElementById('rekap-bulanan-bulan');
+            const tahunEl = document.getElementById('filter-tahun-iuran');
+            if (!bulanEl || !tahunEl) return;
+
+            const bulanFilter = bulanAktif || parseInt(bulanEl.value, 10);
+            const tahunFilter = tahunAktif || parseInt(tahunEl.value, 10);
+
+            const pesertaIuran = state.alumni.filter(a => a.role === 'alumni' && isIkutIuranKas(a));
+            const sudahBayar = [];
+            const belumBayar = [];
+
+            pesertaIuran.forEach(alm => {
+                const trx = state.transaksi.find(t =>
+                    t.jenis === 'MASUK' &&
+                    t.alumniId === alm.id &&
+                    Number(t.bulan) === bulanFilter &&
+                    Number(t.tahun) === tahunFilter
+                );
+                if (trx) {
+                    sudahBayar.push({ alm, trx });
+                } else {
+                    belumBayar.push(alm);
+                }
+            });
+
+            const totalTerkumpul = sudahBayar.reduce((sum, item) => sum + Number(item.trx.nominal || TARIF_IURAN_BULANAN), 0);
+            const totalKurang = belumBayar.length * TARIF_IURAN_BULANAN;
+
+            document.getElementById('rekap-bulan-total-peserta').textContent = `${pesertaIuran.length} Orang`;
+            document.getElementById('rekap-bulan-sudah-count').textContent = `${sudahBayar.length} Orang`;
+            document.getElementById('rekap-bulan-belum-count').textContent = `${belumBayar.length} Orang`;
+            if (document.getElementById('rekap-bulan-terkumpul-rp')) {
+                document.getElementById('rekap-bulan-terkumpul-rp').textContent = formatRupiah(totalTerkumpul);
+            }
+            if (document.getElementById('rekap-bulan-kurang-rp')) {
+                document.getElementById('rekap-bulan-kurang-rp').textContent = `Potensi ${formatRupiah(totalKurang)}`;
+            }
+            document.getElementById('rekap-bulan-sudah-badge').textContent = sudahBayar.length;
+            document.getElementById('rekap-bulan-belum-badge').textContent = belumBayar.length;
+
+            const listSudahEl = document.getElementById('list-rekap-sudah-bayar');
+            if (sudahBayar.length === 0) {
+                listSudahEl.innerHTML = `<div class="p-5 text-center text-slate-400">Belum ada alumni yang membayar pada ${NAMA_BULAN[bulanFilter]} ${tahunFilter}.</div>`;
+            } else {
+                listSudahEl.innerHTML = sudahBayar.map((item, idx) => `
+                    <div class="px-4 py-2.5 flex items-center justify-between gap-2 hover:bg-emerald-50/40 transition">
+                        <div class="min-w-0">
+                            <div class="font-bold text-slate-800 truncate">${idx + 1}. ${item.alm.nama}</div>
+                            <div class="text-[11px] text-slate-500">Angkatan ${item.alm.angkatan} • Tgl bayar: ${item.trx.tanggal}</div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-[11px] shrink-0">
+                            ${formatRupiah(item.trx.nominal)}
+                        </span>
+                    </div>
+                `).join('');
+            }
+
+            const listBelumEl = document.getElementById('list-rekap-belum-bayar');
+            if (belumBayar.length === 0) {
+                listBelumEl.innerHTML = `<div class="p-5 text-center text-emerald-700 font-semibold">Alhamdulillah, seluruh peserta iuran sudah lunas pada ${NAMA_BULAN[bulanFilter]} ${tahunFilter}!</div>`;
+            } else {
+                listBelumEl.innerHTML = belumBayar.map((alm, idx) => {
+                    const waUrl = formatWhatsAppLink(alm.hp);
+                    return `
+                        <div class="px-4 py-2.5 flex items-center justify-between gap-2 hover:bg-rose-50/40 transition">
+                            <div class="min-w-0">
+                                <div class="font-bold text-slate-800 truncate">${idx + 1}. ${alm.nama}</div>
+                                <div class="text-[11px] text-slate-500">Angkatan ${alm.angkatan} • ${alm.kabkota || '-'}</div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 font-bold text-[10px]">Belum Bayar</span>
+                                ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" title="Ingatkan via WhatsApp" class="p-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg text-[11px]"><i class="fa-brands fa-whatsapp"></i></a>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
         }
 
         function renderTransactions() {
@@ -2478,17 +2880,67 @@ function overwriteSheet(sheet, headers, dataArray) {
             pillsContainer.innerHTML = allBtn + angkatanBtns;
         }
 
+        function selectIuranStatusFilter(statusVal) {
+            const select = document.getElementById('filter-status-iuran');
+            if (select) {
+                select.value = statusVal;
+                renderAlumniTable();
+            }
+        }
+
+        function updateIuranParticipationRecap(allAlumni, activeFilter) {
+            const ikutCount = allAlumni.filter(a => isIkutIuranKas(a)).length;
+            const tidakCount = allAlumni.length - ikutCount;
+
+            const elAll = document.getElementById('count-iuran-all');
+            const elYa = document.getElementById('count-iuran-ya');
+            const elTidak = document.getElementById('count-iuran-tidak');
+            if (elAll) elAll.textContent = allAlumni.length;
+            if (elYa) elYa.textContent = ikutCount;
+            if (elTidak) elTidak.textContent = tidakCount;
+
+            const valYa = document.getElementById('rekap-ikut-iuran-val');
+            const valTidak = document.getElementById('rekap-tidak-iuran-val');
+            if (valYa) valYa.textContent = `${ikutCount} Alumni`;
+            if (valTidak) valTidak.textContent = `${tidakCount} Alumni`;
+
+            ['ALL', 'YA', 'TIDAK'].forEach(st => {
+                const btn = document.getElementById(`btn-filter-iuran-${st}`);
+                if (!btn) return;
+                if (st === activeFilter) {
+                    btn.className = st === 'YA'
+                        ? 'px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                        : st === 'TIDAK'
+                            ? 'px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-slate-700 text-white border-slate-700 shadow-sm'
+                            : 'px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-ocean-700 text-white border-ocean-700 shadow-sm';
+                } else {
+                    btn.className = st === 'YA'
+                        ? 'px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200'
+                        : st === 'TIDAK'
+                            ? 'px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'
+                            : 'px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-slate-50 hover:bg-ocean-50 text-slate-700 border-slate-200';
+                }
+            });
+        }
+
         function renderAlumniTable() {
             const keyword = document.getElementById('search-alumni').value.toLowerCase();
             const angkatanFilter = document.getElementById('filter-angkatan').value;
             const kabKotaFilter = document.getElementById('filter-kabkota') ? document.getElementById('filter-kabkota').value : 'ALL';
+            const iuranStatusFilter = document.getElementById('filter-status-iuran') ? document.getElementById('filter-status-iuran').value : 'ALL';
             const isAdmin = state.currentUser && state.currentUser.role === 'admin';
             const tbody = document.getElementById('tbody-alumni');
 
             const allAlumni = state.alumni.filter(a => a.role === 'alumni');
+            updateIuranParticipationRecap(allAlumni, iuranStatusFilter);
             updateAlumniRekapCards(angkatanFilter, kabKotaFilter, allAlumni);
 
             let list = [...allAlumni];
+            if (iuranStatusFilter === 'YA') {
+                list = list.filter(a => isIkutIuranKas(a));
+            } else if (iuranStatusFilter === 'TIDAK') {
+                list = list.filter(a => !isIkutIuranKas(a));
+            }
             if (kabKotaFilter !== 'ALL') {
                 list = list.filter(a => String(a.kabkota || 'Belum Diisi').trim() === String(kabKotaFilter).trim());
             }
@@ -2531,8 +2983,13 @@ function overwriteSheet(sheet, headers, dataArray) {
                             <div class="text-xs text-slate-400 font-mono">@${alm.username}</div>
                             <div class="text-[11px] text-ocean-700 font-medium mt-0.5">${alm.pekerjaan || '-'}</div>
                         </td>
-                        <td class="py-3.5 px-4">
-                            <span class="px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-800 font-bold text-xs">Angk. ${alm.angkatan}</span>
+                        <td class="py-3.5 px-4 space-y-1.5">
+                            <div><span class="px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-800 font-bold text-xs">Angk. ${alm.angkatan}</span></div>
+                            <div>
+                                ${isIkutIuranKas(alm)
+                                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[10px]"><i class="fa-solid fa-circle-check"></i> Ikut Iuran Kas</span>`
+                                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-300 font-semibold text-[10px]"><i class="fa-solid fa-circle-minus"></i> Tidak Ikut Iuran</span>`}
+                            </div>
                         </td>
                         <td class="py-3.5 px-4">
                             <div class="text-xs font-semibold text-slate-700"><i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i>${alm.hp || '-'}</div>
@@ -3163,8 +3620,8 @@ function overwriteSheet(sheet, headers, dataArray) {
                 ...Object.keys(kabMap).map(k => [k, kabMap[k]]),
                 [],
                 ['DATA LENGKAP ALUMNI'],
-                ['No', 'Nama', 'Angkatan', 'HP', 'Pekerjaan', 'Desa/Kelurahan', 'Kecamatan', 'Kabupaten/Kota', 'Provinsi', 'Alamat Jalan', 'Latitude', 'Longitude', 'Pasangan', 'Jumlah Anak', 'Nama Anak'],
-                ...alumniOnly.map((a, i) => [i + 1, a.nama, a.angkatan, a.hp, a.pekerjaan, a.desa, a.kecamatan, a.kabkota, a.provinsi, a.alamat, a.lat ?? '', a.lng ?? '', a.pasangan, a.jmlAnak, a.namaAnak])
+                ['No', 'Nama', 'Angkatan', 'Status Iuran Kas', 'HP', 'Pekerjaan', 'Desa/Kelurahan', 'Kecamatan', 'Kabupaten/Kota', 'Provinsi', 'Alamat Jalan', 'Latitude', 'Longitude', 'Pasangan', 'Jumlah Anak', 'Nama Anak'],
+                ...alumniOnly.map((a, i) => [i + 1, a.nama, a.angkatan, isIkutIuranKas(a) ? 'Ikut Iuran' : 'Tidak Ikut Iuran', a.hp, a.pekerjaan, a.desa, a.kecamatan, a.kabkota, a.provinsi, a.alamat, a.lat ?? '', a.lng ?? '', a.pasangan, a.jmlAnak, a.namaAnak])
             ];
             triggerCSVDownload(rows.map(r => r.map(escapeCSVCell).join(',')).join('\r\n'), 'Data_Alumni_Per_KabKota.csv');
         }
@@ -3186,6 +3643,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             document.getElementById('prof-angkatan').value = u.angkatan || '';
             document.getElementById('prof-hp').value = u.hp === '-' ? '' : (u.hp || '');
             document.getElementById('prof-pekerjaan').value = u.pekerjaan === '-' ? '' : (u.pekerjaan || '');
+            if (document.getElementById('prof-ikut-iuran')) document.getElementById('prof-ikut-iuran').value = isIkutIuranKas(u) ? 'YA' : 'TIDAK';
             document.getElementById('prof-desa').value = u.desa === '-' ? '' : (u.desa || '');
             document.getElementById('prof-kecamatan').value = u.kecamatan === '-' ? '' : (u.kecamatan || '');
             document.getElementById('prof-kabkota').value = u.kabkota === 'Belum Diisi' ? '' : (u.kabkota || '');
@@ -3211,6 +3669,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 angkatan: document.getElementById('prof-angkatan').value.trim(),
                 hp: document.getElementById('prof-hp').value.trim(),
                 pekerjaan: document.getElementById('prof-pekerjaan').value.trim() || '-',
+                ikutIuran: document.getElementById('prof-ikut-iuran') ? document.getElementById('prof-ikut-iuran').value === 'YA' : true,
                 desa: document.getElementById('prof-desa').value.trim() || '-',
                 kecamatan: document.getElementById('prof-kecamatan').value.trim() || '-',
                 kabkota: document.getElementById('prof-kabkota').value.trim() || 'Belum Diisi',
@@ -3238,7 +3697,7 @@ function overwriteSheet(sheet, headers, dataArray) {
         // =========================================================================
         function populateIuranAlumniDropdown() {
             const select = document.getElementById('iuran-alumni-id');
-            const alumniOnly = state.alumni.filter(a => a.role === 'alumni');
+            const alumniOnly = state.alumni.filter(a => a.role === 'alumni' && isIkutIuranKas(a));
             select.innerHTML = alumniOnly.map(a => `<option value="${a.id}">${a.nama} (Angk. ${a.angkatan})</option>`).join('');
         }
 
@@ -3316,6 +3775,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             document.getElementById('edit-angkatan').value = alm.angkatan;
             document.getElementById('edit-hp').value = alm.hp || '';
             document.getElementById('edit-pekerjaan').value = alm.pekerjaan || '';
+            if (document.getElementById('edit-ikut-iuran')) document.getElementById('edit-ikut-iuran').value = isIkutIuranKas(alm) ? 'YA' : 'TIDAK';
             document.getElementById('edit-desa').value = alm.desa === '-' ? '' : (alm.desa || '');
             document.getElementById('edit-kecamatan').value = alm.kecamatan === '-' ? '' : (alm.kecamatan || '');
             document.getElementById('edit-kabkota').value = alm.kabkota === 'Belum Diisi' ? '' : (alm.kabkota || '');
@@ -3344,6 +3804,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 angkatan: document.getElementById('edit-angkatan').value.trim(),
                 hp: document.getElementById('edit-hp').value.trim() || '-',
                 pekerjaan: document.getElementById('edit-pekerjaan').value.trim() || '-',
+                ikutIuran: document.getElementById('edit-ikut-iuran') ? document.getElementById('edit-ikut-iuran').value === 'YA' : true,
                 desa: document.getElementById('edit-desa').value.trim() || '-',
                 kecamatan: document.getElementById('edit-kecamatan').value.trim() || '-',
                 kabkota: document.getElementById('edit-kabkota').value.trim() || 'Belum Diisi',
