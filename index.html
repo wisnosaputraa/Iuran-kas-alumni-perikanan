@@ -9,6 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Leaflet Maps CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -187,8 +190,7 @@
                 <div class="min-w-0">
                     <h1 class="font-display font-extrabold text-sm tracking-tight leading-tight truncate">IKB SEKOLAH PERIKANAN</h1>
                     <span class="text-[10px] text-ocean-300 font-medium block truncate">Kas Dana Sosial & Data Keluarga Alumni</span>
-		    <span class="text-[10px] text-ocean-300 font-medium block truncate">SUPP/SUPM/SMK PERIKANAN - DUMAI</span>
-
+                    <span class="text-[10px] text-ocean-300 font-medium block truncate">SUPP/SUPM/SMK PERIKANAN - DUMAI</span>
                 </div>
             </div>
 
@@ -442,7 +444,7 @@
                     <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden max-w-3xl mx-auto">
                         <div class="ocean-gradient p-6 text-white">
                             <h2 class="font-display text-lg sm:text-xl font-extrabold">Biodata Pribadi & Keluarga Alumni</h2>
-                            <p class="text-ocean-100 text-xs sm:text-sm mt-1">Lengkapi data diri, alamat domisili lengkap, istri/suami, dan anak-anak untuk pendataan santunan keluarga alumni.</p>
+                            <p class="text-ocean-100 text-xs sm:text-sm mt-1">Lengkapi data diri, alamat domisili lengkap, titik koordinat Google Maps, istri/suami, dan anak-anak untuk pendataan santunan & peta sebaran alumni.</p>
                         </div>
                         <form onsubmit="handleSaveProfile(event)" class="p-6 sm:p-8 space-y-5">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -519,6 +521,36 @@
                                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Nama Jalan / Gang / No. Rumah / RT-RW *</label>
                                     <textarea id="prof-alamat" rows="2" required placeholder="Contoh: Jl. Lapangan Heli No. 12, RT 03 / RW 01"
                                         class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500"></textarea>
+                                </div>
+
+                                <!-- Titik Koordinat Google Maps -->
+                                <div class="bg-ocean-50/70 p-4 rounded-2xl border border-ocean-200/80 space-y-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <label class="text-xs font-bold text-ocean-900 flex items-center gap-1.5">
+                                            <i class="fa-solid fa-map-pin text-rose-600"></i> Titik Koordinat Rumah (Google Maps)
+                                        </label>
+                                        <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-ocean-700 hover:underline">
+                                            Buka Google Maps untuk salin titik →
+                                        </a>
+                                    </div>
+                                    <div>
+                                        <input type="text" id="prof-paste-coord" oninput="parseCoordToInputs(this.value, 'prof-lat', 'prof-lng')"
+                                            placeholder="Tempel koordinat / link Google Maps di sini (misal: 1.669512, 101.447821)"
+                                            class="w-full px-3.5 py-2 bg-white border border-ocean-200 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Latitude (Garis Lintang)</label>
+                                            <input type="number" step="any" id="prof-lat" placeholder="Contoh: 1.669512"
+                                                class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Longitude (Garis Bujur)</label>
+                                            <input type="number" step="any" id="prof-lng" placeholder="Contoh: 101.447821"
+                                                class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                        </div>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500">Isi koordinat agar lokasi rumah Anda muncul otomatis di menu <b>Maps Alumni</b>.</p>
                                 </div>
                             </div>
 
@@ -651,6 +683,159 @@
                                     </tr>
                                 </thead>
                                 <tbody id="tbody-alumni" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- SECTION 3A: MAPS ALUMNI & REKAPAN SEBARAN WILAYAH         -->
+                <!-- ========================================================= -->
+                <section id="sec-maps" class="hidden space-y-6">
+                    <!-- Header & Rekapan Sebaran Wilayah -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div>
+                                <h2 class="font-display font-bold text-base sm:text-lg text-slate-800 flex items-center gap-2">
+                                    <i class="fa-solid fa-map-location-dot text-ocean-600"></i> Peta Persebaran Rumah Alumni & Rekapan Wilayah
+                                </h2>
+                                <p class="text-xs text-slate-500">Peta interaktif gratis (tanpa API key & tanpa blokir) • Klik titik rumah untuk melihat detail & buka navigasi Google Maps</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                                <span id="maps-stat-mapped" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    <i class="fa-solid fa-location-dot mr-1"></i>0 Titik Terpetakan
+                                </span>
+                                <span id="maps-stat-unmapped" class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                                    0 Belum Ada Koordinat
+                                </span>
+                                <span id="maps-stat-regions" class="px-3 py-1 rounded-full bg-ocean-50 text-ocean-800 border border-ocean-200">
+                                    0 Wilayah
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Rekapan Jumlah Alumni yang Tersebar di Setiap Wilayah (Kabupaten/Kota) -->
+                        <div class="pt-2 border-t border-slate-100 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                    Rekapan Jumlah Alumni Tersebar per Kabupaten / Kota (Klik Wilayah untuk Memfilter Peta):
+                                </span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <select id="maps-tile-style" onchange="changeMapTileStyle(this.value)" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                        <option value="voyager">Gaya Peta: Jalan (Carto Voyager)</option>
+                                        <option value="positron">Gaya Peta: Terang (Carto Positron)</option>
+                                        <option value="dark">Gaya Peta: Gelap (Carto Dark)</option>
+                                    </select>
+                                    <select id="maps-filter-kecamatan" onchange="renderAlumniMapsSection()" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                        <option value="ALL">Semua Kecamatan</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="maps-region-pills" class="flex flex-wrap gap-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Grid Peta & Panel Input Koordinat / Daftar Titik -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Peta Utama -->
+                        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
+                            <div class="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    <span id="maps-active-filter-label" class="text-xs font-bold text-slate-700">Menampilkan Semua Wilayah</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="resetAlumniMapFilter()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition">
+                                        <i class="fa-solid fa-arrows-to-dot mr-1"></i> Reset Peta
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="alumni-map-canvas" class="w-full h-[460px] z-10"></div>
+                            <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2">
+                                <span><i class="fa-solid fa-circle-info text-ocean-600 mr-1"></i>Tips: Klik langsung pada peta untuk menyalin koordinat baru ke form di samping.</span>
+                                <span id="maps-active-tile-info" class="font-semibold text-teal-700">Tile Gratis: CartoDB Voyager</span>
+                            </div>
+                        </div>
+
+                        <!-- Panel Kanan: Form Set Koordinat + Daftar Titik -->
+                        <div class="lg:col-span-4 space-y-6">
+                            <!-- Form Atur Koordinat Rumah -->
+                            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-slate-800 flex items-center gap-1.5">
+                                            <i class="fa-solid fa-location-crosshairs text-rose-600"></i> Atur Titik Koordinat Rumah
+                                        </h3>
+                                        <p class="text-[11px] text-slate-500 mt-0.5">Tempel koordinat dari Google Maps atau klik lokasi pada peta di samping</p>
+                                    </div>
+                                    <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer"
+                                        class="px-2.5 py-1 bg-ocean-50 hover:bg-ocean-100 text-ocean-700 border border-ocean-200 rounded-lg text-[10px] font-bold shrink-0">
+                                        Google Maps <i class="fa-solid fa-arrow-up-right-from-square ml-0.5"></i>
+                                    </a>
+                                </div>
+
+                                <form onsubmit="handleSaveMapCoordinate(event)" class="space-y-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-600 mb-1">Pilih Nama Alumni</label>
+                                        <select id="map-select-alumni" onchange="onSelectMapAlumniChange()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-ocean-500"></select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-600 mb-1">Tempel Koordinat / Link Google Maps</label>
+                                        <input type="text" id="map-paste-coord" oninput="parseCoordToInputs(this.value, 'map-lat', 'map-lng')"
+                                            placeholder="Contoh: 1.669512, 101.447821"
+                                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2.5">
+                                        <div>
+                                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Latitude *</label>
+                                            <input type="number" step="any" id="map-lat" required placeholder="1.669512"
+                                                class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Longitude *</label>
+                                            <input type="number" step="any" id="map-lng" required placeholder="101.447821"
+                                                class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="w-full py-2.5 bg-ocean-700 hover:bg-ocean-800 text-white font-bold rounded-xl text-xs shadow transition flex items-center justify-center gap-1.5">
+                                        <i class="fa-solid fa-floppy-disk"></i> Simpan Titik Rumah ke Peta
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Daftar Titik Alumni di Wilayah Terpilih -->
+                            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="font-display font-bold text-sm text-slate-800">Daftar Alumni di Wilayah</h3>
+                                    <span id="maps-list-count" class="text-[11px] font-bold text-ocean-700 bg-ocean-50 px-2 py-0.5 rounded-full">0 Alumni</span>
+                                </div>
+                                <div id="maps-alumni-list" class="max-h-60 overflow-y-auto space-y-2 pr-1"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Rekapan Detail Sebaran Wilayah (Kabupaten/Kota & Kecamatan) -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                        <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-display font-bold text-base text-slate-800">Tabel Rekapan Sebaran Alumni per Wilayah</h3>
+                                <p class="text-xs text-slate-500">Rincian jumlah alumni terdaftar, total jiwa keluarga, dan titik koordinat rumah per Kabupaten/Kota</p>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                                        <th class="py-3 px-4 font-bold">No</th>
+                                        <th class="py-3 px-4 font-bold">Wilayah (Kabupaten / Kota)</th>
+                                        <th class="py-3 px-4 font-bold">Sebaran Kecamatan</th>
+                                        <th class="py-3 px-4 text-center font-bold">Jumlah Alumni</th>
+                                        <th class="py-3 px-4 text-center font-bold">Total Jiwa Keluarga</th>
+                                        <th class="py-3 px-4 text-center font-bold">Titik Maps Terisi</th>
+                                        <th class="py-3 px-4 text-center font-bold">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-maps-region-rekap" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
                             </table>
                         </div>
                     </div>
@@ -916,7 +1101,7 @@
                                     <span class="text-sky-400">const</span> <span class="text-amber-300">GOOGLE_SCRIPT_URL</span> = <span id="display-current-const-url" class="text-emerald-400">"https://script.google.com/macros/s/AKfycbyF8HdUQX3ddyqatYz1LriOgfGJkOLsDd8vXnDM5UzZqZI3skqCMMFtrFvyooEImeTscg/exec"</span>;
                                 </div>
                                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
-                                    <span class="text-slate-500">Database otomatis membuat 4 Sheet: <b>Alumni</b>, <b>Iuran</b>, <b>Santunan</b>, dan <b>Log_Login</b>.</span>
+                                    <span class="text-slate-500">Database otomatis membuat 4 Sheet: <b>Alumni</b> (termasuk kolom koordinat <code class="bg-slate-200 px-1 rounded">lat</code> &amp; <code class="bg-slate-200 px-1 rounded">lng</code>), <b>Iuran</b>, <b>Santunan</b>, dan <b>Log_Login</b>.</span>
                                     <div class="flex gap-3">
                                         <button type="button" onclick="pushAllToGoogleSheets()" class="px-3.5 py-2 bg-ocean-700 hover:bg-ocean-800 text-white font-bold rounded-xl transition">
                                             <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Push Data Awal ke Sheet
@@ -943,14 +1128,15 @@
 
                                 <div class="relative">
                                     <div class="flex items-center justify-between bg-slate-800 text-slate-200 px-4 py-2.5 rounded-t-2xl text-xs font-mono">
-                                        <span>Code.gs (Google Apps Script - 4 Sheet: Alumni, Iuran, Santunan, Log_Login)</span>
+                                        <span>Code.gs (Google Apps Script - 4 Sheet: Alumni + Koordinat Maps, Iuran, Santunan, Log_Login)</span>
                                         <button type="button" onclick="copyAppsScriptCode()" class="px-3 py-1 bg-teal-600 hover:bg-teal-500 text-white rounded-lg font-sans font-bold text-xs transition">
                                             <i class="fa-regular fa-copy mr-1"></i> Salin Kode Code.gs
                                         </button>
                                     </div>
                                     <pre id="gas-code-block" class="bg-slate-900 text-emerald-300 p-4 rounded-b-2xl text-xs font-mono overflow-x-auto leading-relaxed max-h-96">function doGet(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheetAlumni = getOrCreateSheet(ss, "Alumni", ["id", "username", "password", "role", "isPrimaryAdmin", "jabatan", "nama", "angkatan", "hp", "pekerjaan", "desa", "kecamatan", "kabkota", "provinsi", "alamat", "pasangan", "jmlAnak", "namaAnak", "updatedAt"]);
+  var alumniHeaders = ["id", "username", "password", "role", "isPrimaryAdmin", "jabatan", "nama", "angkatan", "hp", "pekerjaan", "desa", "kecamatan", "kabkota", "provinsi", "alamat", "lat", "lng", "pasangan", "jmlAnak", "namaAnak", "updatedAt"];
+  var sheetAlumni = getOrCreateSheet(ss, "Alumni", alumniHeaders);
   var sheetIuran = getOrCreateSheet(ss, "Iuran", ["id", "tanggal", "kategori", "alumniId", "namaPenerima", "bulan", "tahun", "nominal", "keterangan"]);
   var sheetSantunan = getOrCreateSheet(ss, "Santunan", ["id", "tanggal", "kategori", "namaPenerima", "nominal", "keterangan"]);
   var sheetLogs = getOrCreateSheet(ss, "Log_Login", ["id", "waktu", "username", "nama", "angkatan", "perangkat", "keterangan"]);
@@ -971,8 +1157,9 @@
 function doPost(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var payload = JSON.parse(e.postData.contents);
+  var alumniHeaders = ["id", "username", "password", "role", "isPrimaryAdmin", "jabatan", "nama", "angkatan", "hp", "pekerjaan", "desa", "kecamatan", "kabkota", "provinsi", "alamat", "lat", "lng", "pasangan", "jmlAnak", "namaAnak", "updatedAt"];
   
-  var sheetAlumni = getOrCreateSheet(ss, "Alumni", ["id", "username", "password", "role", "isPrimaryAdmin", "jabatan", "nama", "angkatan", "hp", "pekerjaan", "desa", "kecamatan", "kabkota", "provinsi", "alamat", "pasangan", "jmlAnak", "namaAnak", "updatedAt"]);
+  var sheetAlumni = getOrCreateSheet(ss, "Alumni", alumniHeaders);
   var sheetIuran = getOrCreateSheet(ss, "Iuran", ["id", "tanggal", "kategori", "alumniId", "namaPenerima", "bulan", "tahun", "nominal", "keterangan"]);
   var sheetSantunan = getOrCreateSheet(ss, "Santunan", ["id", "tanggal", "kategori", "namaPenerima", "nominal", "keterangan"]);
   var sheetLogs = getOrCreateSheet(ss, "Log_Login", ["id", "waktu", "username", "nama", "angkatan", "perangkat", "keterangan"]);
@@ -981,7 +1168,7 @@ function doPost(e) {
     var iuranList = (payload.transaksi || []).filter(function(t) { return t.jenis === "MASUK"; });
     var santunanList = (payload.transaksi || []).filter(function(t) { return t.jenis === "KELUAR"; });
 
-    overwriteSheet(sheetAlumni, ["id", "username", "password", "role", "isPrimaryAdmin", "jabatan", "nama", "angkatan", "hp", "pekerjaan", "desa", "kecamatan", "kabkota", "provinsi", "alamat", "pasangan", "jmlAnak", "namaAnak", "updatedAt"], payload.alumni);
+    overwriteSheet(sheetAlumni, alumniHeaders, payload.alumni);
     overwriteSheet(sheetIuran, ["id", "tanggal", "kategori", "alumniId", "namaPenerima", "bulan", "tahun", "nominal", "keterangan"], iuranList);
     overwriteSheet(sheetSantunan, ["id", "tanggal", "kategori", "namaPenerima", "nominal", "keterangan"], santunanList);
     if (payload.loginLogs !== undefined) {
@@ -1023,7 +1210,7 @@ function overwriteSheet(sheet, headers, dataArray) {
   sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold").setBackground("#0c4a6e").setFontColor("#ffffff");
   if (!dataArray || dataArray.length === 0) return;
   var rows = dataArray.map(function(item) {
-    return headers.map(function(h) { return item[h] !== undefined ? item[h] : ""; });
+    return headers.map(function(h) { return (item[h] !== undefined && item[h] !== null) ? item[h] : ""; });
   });
   sheet.getRange(2, 1, rows.length, headers.length).setValues(rows);
 }</pre>
@@ -1206,6 +1393,25 @@ function overwriteSheet(sheet, headers, dataArray) {
                         <label class="block text-xs font-bold text-slate-600 mb-1">Alamat Jalan / Detail *</label>
                         <input type="text" id="edit-alamat" required placeholder="Nama jalan, no rumah, RT/RW" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
                     </div>
+                    <!-- Koordinat Google Maps pada Modal Edit -->
+                    <div class="bg-ocean-50/70 p-3 rounded-xl border border-ocean-200/80 space-y-2">
+                        <label class="block text-[11px] font-bold text-ocean-900">
+                            <i class="fa-solid fa-map-pin text-rose-600 mr-1"></i>Titik Koordinat Rumah (Google Maps)
+                        </label>
+                        <input type="text" id="edit-paste-coord" oninput="parseCoordToInputs(this.value, 'edit-lat', 'edit-lng')"
+                            placeholder="Tempel koordinat / link Google Maps (misal: 1.6695, 101.4478)"
+                            class="w-full px-3 py-1.5 bg-white border border-ocean-200 rounded-lg text-xs font-mono">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Latitude</label>
+                                <input type="number" step="any" id="edit-lat" placeholder="1.6695" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Longitude</label>
+                                <input type="number" step="any" id="edit-lng" placeholder="101.4478" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-mono">
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="border-t border-slate-100 pt-3 grid grid-cols-3 gap-3">
                     <div class="col-span-2">
@@ -1268,21 +1474,21 @@ function overwriteSheet(sheet, headers, dataArray) {
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Username *</label>
-                        <input type="text" id="edit-pengurus-username" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono">
+                        <input type="text" id="edit-pengurus-username" required class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Password *</label>
-                        <input type="text" id="edit-pengurus-password" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono">
+                        <input type="text" id="edit-pengurus-password" required class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono">
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Angkatan</label>
-                        <input type="text" id="edit-pengurus-angkatan" placeholder="Contoh: 2012 / Angk. 22" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                        <input type="text" id="edit-pengurus-angkatan" placeholder="Contoh: 2012 / Angk. 22" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">No. WhatsApp</label>
-                        <input type="text" id="edit-pengurus-hp" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                        <input type="text" id="edit-pengurus-hp" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
                     </div>
                 </div>
                 <div class="pt-3 flex justify-end gap-2">
@@ -1298,6 +1504,25 @@ function overwriteSheet(sheet, headers, dataArray) {
         // 0. KONFIGURASI PERMANEN GOOGLE APPS SCRIPT
         // =========================================================================
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyF8HdUQX3ddyqatYz1LriOgfGJkOLsDd8vXnDM5UzZqZI3skqCMMFtrFvyooEImeTscg/exec";
+
+        // Konfigurasi Tile Gratis (Tanpa API Key & Tanpa Blokir 403 OSM)
+        const FREE_TILE_PROVIDERS = {
+    voyager: {
+        label: "Esri World Imagery (Satelit)",
+        url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        options: { attribution: "Tiles &copy; Esri", maxZoom: 18 }
+    },
+    positron: {
+        label: "Esri World Gray Canvas",
+        url: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        options: { attribution: "&copy; Esri &copy; OpenStreetMap contributors", maxZoom: 16 }
+    },
+    dark: {
+        label: "OpenTopoMap",
+        url: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
+        options: { attribution: "&copy; OpenStreetMap contributors &copy; OpenTopoMap", maxZoom: 17 }
+    }
+};
 
         function isCloudConfigured() {
             return Boolean(
@@ -1352,6 +1577,8 @@ function overwriteSheet(sheet, headers, dataArray) {
                 kabkota: 'Kota Dumai',
                 provinsi: 'Riau',
                 alamat: 'Sekretariat Alumni Kampus Perikanan Dumai',
+                lat: 1.6745,
+                lng: 101.4562,
                 pasangan: '-',
                 jmlAnak: 0,
                 namaAnak: '-',
@@ -1371,6 +1598,8 @@ function overwriteSheet(sheet, headers, dataArray) {
                 kabkota: 'Kota Dumai',
                 provinsi: 'Riau',
                 alamat: 'Jl. Bahari No. 14',
+                lat: 1.6892,
+                lng: 101.4125,
                 pasangan: 'Rina Marlina',
                 jmlAnak: 2,
                 namaAnak: '1. Rafi Santoso, 2. Aisyah Putri',
@@ -1390,6 +1619,8 @@ function overwriteSheet(sheet, headers, dataArray) {
                 kabkota: 'Kota Dumai',
                 provinsi: 'Riau',
                 alamat: 'Komp. Nelayan Indah Blok C2',
+                lat: 1.6788,
+                lng: 101.4304,
                 pasangan: 'Dedi Kurniawan',
                 jmlAnak: 1,
                 namaAnak: '1. Kayla Kurniawan',
@@ -1409,6 +1640,8 @@ function overwriteSheet(sheet, headers, dataArray) {
                 kabkota: 'Kab. Bengkalis',
                 provinsi: 'Riau',
                 alamat: 'Jl. Perintis Kemerdekaan Km. 10',
+                lat: 1.4821,
+                lng: 102.1854,
                 pasangan: 'Nurul Hidayah',
                 jmlAnak: 3,
                 namaAnak: '1. Farhan, 2. Fadhil, 3. Fatimah',
@@ -1436,6 +1669,14 @@ function overwriteSheet(sheet, headers, dataArray) {
             activeTab: 'dashboard'
         };
 
+        // Maps State
+        let alumniMap = null;
+        let activeTileLayer = null;
+        let currentTileStyleKey = 'voyager';
+        let alumniMarkersLayer = null;
+        let markerByAlumniId = {};
+        let selectedMapKabKota = 'ALL';
+
         // =========================================================================
         // 2. INITIALIZATION & ADDRESS NORMALIZATION
         // =========================================================================
@@ -1456,6 +1697,13 @@ function overwriteSheet(sheet, headers, dataArray) {
             return strB.localeCompare(strA, 'id', { sensitivity: 'base' });
         }
 
+        function parseValidCoord(val, min, max) {
+            if (val === '' || val === null || val === undefined) return null;
+            const num = parseFloat(String(val).replace(',', '.'));
+            if (isNaN(num) || num < min || num > max) return null;
+            return num;
+        }
+
         function normalizeAlumniAddress(alm) {
             const copy = { ...alm };
             copy.desa = copy.desa ? String(copy.desa).trim() : '-';
@@ -1463,6 +1711,8 @@ function overwriteSheet(sheet, headers, dataArray) {
             copy.kabkota = copy.kabkota ? String(copy.kabkota).trim() : '';
             copy.provinsi = copy.provinsi ? String(copy.provinsi).trim() : '-';
             copy.alamat = copy.alamat ? String(copy.alamat).trim() : '-';
+            copy.lat = parseValidCoord(copy.lat, -90, 90);
+            copy.lng = parseValidCoord(copy.lng, -180, 180);
 
             if (!copy.kabkota && copy.alamat && copy.alamat !== '-') {
                 const parts = copy.alamat.split(',').map(p => p.trim()).filter(Boolean);
@@ -1486,6 +1736,19 @@ function overwriteSheet(sheet, headers, dataArray) {
             const line1 = [jalan, desa, kec].filter(Boolean).join(', ');
             const line2 = [kab, prov].filter(Boolean).join(', ');
             return { line1: line1 || '-', line2: line2 || (kab === 'Belum Diisi' ? 'Kab/Kota: Belum Diisi' : '-') };
+        }
+
+        function parseCoordToInputs(raw, latInputId, lngInputId) {
+            if (!raw) return;
+            const str = String(raw);
+            const atMatch = str.match(/@(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
+            const match = atMatch || str.match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
+            if (match) {
+                const latEl = document.getElementById(latInputId);
+                const lngEl = document.getElementById(lngInputId);
+                if (latEl) latEl.value = parseFloat(match[1]);
+                if (lngEl) lngEl.value = parseFloat(match[2]);
+            }
         }
 
         async function initApp() {
@@ -1780,6 +2043,8 @@ function overwriteSheet(sheet, headers, dataArray) {
                 kabkota: 'Belum Diisi',
                 provinsi: '-',
                 alamat: '-',
+                lat: null,
+                lng: null,
                 pasangan: '-',
                 jmlAnak: 0,
                 namaAnak: '-',
@@ -1790,7 +2055,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             state.currentUser = newAlumni;
             localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(newAlumni));
             recordLoginActivity(newAlumni, 'Registrasi Akun Baru');
-            showToast('Pendaftaran berhasil! Silakan lengkapi alamat domisili & keluarga.', 'success');
+            showToast('Pendaftaran berhasil! Silakan lengkapi alamat domisili, koordinat Google Maps & keluarga.', 'success');
             showMainApp();
             switchSection('profil');
         }
@@ -1825,6 +2090,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 ? [
                     { id: 'dashboard', label: 'Dashboard Kas', shortLabel: 'Kas', icon: 'fa-chart-pie' },
                     { id: 'alumni', label: 'Direktori Alumni', shortLabel: 'Alumni', icon: 'fa-users-gear' },
+                    { id: 'maps', label: 'Maps Alumni', shortLabel: 'Maps', icon: 'fa-map-location-dot' },
                     { id: 'struktur', label: 'Struktur Pengurus', shortLabel: 'Pengurus', icon: 'fa-sitemap' },
                     { id: 'logs', label: 'Log Aktivitas', shortLabel: 'Log Login', icon: 'fa-clock-rotate-left' },
                     { id: 'pengurus', label: 'Kelola Pengurus', shortLabel: 'Atur Admin', icon: 'fa-user-shield' },
@@ -1834,12 +2100,14 @@ function overwriteSheet(sheet, headers, dataArray) {
                     ? [
                         { id: 'dashboard', label: 'Dashboard Kas', shortLabel: 'Kas', icon: 'fa-chart-pie' },
                         { id: 'alumni', label: 'Direktori Alumni', shortLabel: 'Alumni', icon: 'fa-users-gear' },
+                        { id: 'maps', label: 'Maps Alumni', shortLabel: 'Maps', icon: 'fa-map-location-dot' },
                         { id: 'struktur', label: 'Struktur Pengurus', shortLabel: 'Pengurus', icon: 'fa-sitemap' }
                     ]
                     : [
                         { id: 'dashboard', label: 'Laporan Dana Kas', shortLabel: 'Kas', icon: 'fa-wallet' },
                         { id: 'profil', label: 'Data Pribadi & Keluarga', shortLabel: 'Profil', icon: 'fa-user-pen' },
                         { id: 'alumni', label: 'Direktori Alumni', shortLabel: 'Alumni', icon: 'fa-users' },
+                        { id: 'maps', label: 'Maps Alumni', shortLabel: 'Maps', icon: 'fa-map-location-dot' },
                         { id: 'struktur', label: 'Struktur Pengurus', shortLabel: 'Pengurus', icon: 'fa-sitemap' }
                     ];
 
@@ -1886,7 +2154,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 sectionId = 'dashboard';
             }
             state.activeTab = sectionId;
-            ['dashboard', 'profil', 'alumni', 'struktur', 'logs', 'pengurus', 'spreadsheet'].forEach(sec => {
+            ['dashboard', 'profil', 'alumni', 'maps', 'struktur', 'logs', 'pengurus', 'spreadsheet'].forEach(sec => {
                 const el = document.getElementById(`sec-${sec}`);
                 if (el) el.classList.toggle('hidden', sec !== sectionId);
 
@@ -1904,6 +2172,11 @@ function overwriteSheet(sheet, headers, dataArray) {
                         : 'flex flex-col items-center justify-center py-1 px-1.5 rounded-xl text-slate-500 transition flex-1 min-w-0';
                 }
             });
+
+            if (sectionId === 'maps') {
+                renderAlumniMapsSection();
+            }
+
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1919,6 +2192,9 @@ function overwriteSheet(sheet, headers, dataArray) {
             renderAlumniTable();
             renderStrukturPengurus();
             populateIuranAlumniDropdown();
+            if (state.activeTab === 'maps') {
+                renderAlumniMapsSection();
+            }
             if (state.currentUser && state.currentUser.role === 'admin' && isPrimaryAdminAccount(state.currentUser)) {
                 renderLoginLogsTable();
                 renderPengurusManager();
@@ -2037,7 +2313,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             });
             const currentVal = select.value;
             select.innerHTML = `<option value="ALL">Semua Kab/Kota (${alumniOnly.length} Alumni)</option>` +
-                kabList.map(k => `<option value="${k.replace(/"/g, '"')}">${k} (${kabMap[k]} Alumni)</option>`).join('');
+                kabList.map(k => `<option value="${k.replace(/"/g, '&quot;')}">${k} (${kabMap[k]} Alumni)</option>`).join('');
             if (kabList.includes(currentVal)) select.value = currentVal;
         }
 
@@ -2060,7 +2336,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             const angkatanSet = Object.keys(angkatanMap).sort(compareAngkatanDesc);
             const currentVal = select.value;
             select.innerHTML = `<option value="ALL">Semua Angkatan (${alumniOnly.length} Alumni)</option>` +
-                angkatanSet.map(ang => `<option value="${ang.replace(/"/g, '"')}">Angkatan ${ang} (${angkatanMap[ang]} Alumni)</option>`).join('');
+                angkatanSet.map(ang => `<option value="${ang.replace(/"/g, '&quot;')}">Angkatan ${ang} (${angkatanMap[ang]} Alumni)</option>`).join('');
             if (angkatanSet.includes(currentVal)) select.value = currentVal;
         }
 
@@ -2243,6 +2519,10 @@ function overwriteSheet(sheet, headers, dataArray) {
                     ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 font-bold text-[10px]"><i class="fa-solid fa-location-dot mr-1"></i>${alm.kabkota}</span>`
                     : `<span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-semibold text-[10px]">Kab/Kota belum diisi</span>`;
 
+                const mapsTag = (alm.lat !== null && alm.lng !== null)
+                    ? `<button type="button" onclick="openAlumniOnMaps('${alm.id}')" class="inline-block mt-1 ml-1 px-2 py-0.5 rounded-md bg-ocean-50 hover:bg-ocean-100 text-ocean-700 border border-ocean-200 font-bold text-[10px] transition"><i class="fa-solid fa-map-pin text-rose-500 mr-1"></i>Titik Maps</button>`
+                    : '';
+
                 return `
                     <tr class="hover:bg-slate-50 transition align-top">
                         <td class="py-3.5 px-4 font-bold text-slate-400">${idx + 1}</td>
@@ -2258,7 +2538,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                             <div class="text-xs font-semibold text-slate-700"><i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i>${alm.hp || '-'}</div>
                             <div class="text-xs text-slate-600 mt-1 max-w-xs">${addr.line1}</div>
                             <div class="text-[11px] text-slate-500 max-w-xs">${addr.line2}</div>
-                            ${kabTag}
+                            <div>${kabTag}${mapsTag}</div>
                         </td>
                         <td class="py-3.5 px-4">
                             <div class="text-xs"><span class="text-slate-400">Istri/Suami:</span> <strong class="text-slate-700">${alm.pasangan || '-'}</strong></div>
@@ -2275,6 +2555,375 @@ function overwriteSheet(sheet, headers, dataArray) {
                     </tr>
                 `;
             }).join('');
+        }
+
+        // =========================================================================
+        // 6B. MAPS ALUMNI & REKAPAN SEBARAN WILAYAH (TILE GRATIS TANPA BLOKIR)
+        // =========================================================================
+        function applyFreeTileLayer(styleKey = 'voyager') {
+            if (!alumniMap || typeof L === 'undefined') return;
+            const key = FREE_TILE_PROVIDERS[styleKey] ? styleKey : 'voyager';
+            currentTileStyleKey = key;
+            const cfg = FREE_TILE_PROVIDERS[key];
+
+            if (activeTileLayer) {
+                alumniMap.removeLayer(activeTileLayer);
+            }
+
+            activeTileLayer = L.tileLayer(cfg.url, cfg.options).addTo(alumniMap);
+
+            // Fallback otomatis ke Positron jika gaya yang dipilih gagal memuat tile
+            let fallbackApplied = false;
+            activeTileLayer.on('tileerror', function() {
+                if (!fallbackApplied && key !== 'positron') {
+                    fallbackApplied = true;
+                    const fallbackCfg = FREE_TILE_PROVIDERS.positron;
+                    if (activeTileLayer) alumniMap.removeLayer(activeTileLayer);
+                    activeTileLayer = L.tileLayer(fallbackCfg.url, fallbackCfg.options).addTo(alumniMap);
+                    const infoEl = document.getElementById('maps-active-tile-info');
+                    if (infoEl) infoEl.textContent = `Tile Gratis: ${fallbackCfg.label} (Cadangan Aktif)`;
+                }
+            });
+
+            const infoEl = document.getElementById('maps-active-tile-info');
+            if (infoEl) infoEl.textContent = `Tile Gratis: ${cfg.label}`;
+
+            const styleSelect = document.getElementById('maps-tile-style');
+            if (styleSelect && styleSelect.value !== key) styleSelect.value = key;
+        }
+
+        function changeMapTileStyle(styleKey) {
+            applyFreeTileLayer(styleKey);
+        }
+
+        function openAlumniOnMaps(alumniId) {
+            selectedMapKabKota = 'ALL';
+            const kecSelect = document.getElementById('maps-filter-kecamatan');
+            if (kecSelect) kecSelect.value = 'ALL';
+            switchSection('maps');
+            setTimeout(() => {
+                focusAlumniMarkerById(alumniId);
+            }, 220);
+        }
+
+        function selectMapKabKotaFilter(kabVal) {
+            selectedMapKabKota = kabVal;
+            const kecSelect = document.getElementById('maps-filter-kecamatan');
+            if (kecSelect) kecSelect.value = 'ALL';
+            renderAlumniMapsSection();
+        }
+
+        function resetAlumniMapFilter() {
+            selectedMapKabKota = 'ALL';
+            const kecSelect = document.getElementById('maps-filter-kecamatan');
+            if (kecSelect) kecSelect.value = 'ALL';
+            renderAlumniMapsSection();
+            if (alumniMap) {
+                alumniMap.setView([1.6695, 101.4478], 11);
+            }
+        }
+
+        function focusAlumniMarkerById(alumniId) {
+            const alm = state.alumni.find(a => a.id === alumniId);
+            if (!alm || alm.lat === null || alm.lng === null || !alumniMap) return;
+            alumniMap.setView([alm.lat, alm.lng], 16);
+            const marker = markerByAlumniId[alumniId];
+            if (marker) {
+                marker.openPopup();
+            }
+        }
+
+        function onSelectMapAlumniChange() {
+            const id = document.getElementById('map-select-alumni')?.value;
+            const alm = state.alumni.find(a => a.id === id);
+            if (!alm) return;
+            document.getElementById('map-lat').value = alm.lat !== null ? alm.lat : '';
+            document.getElementById('map-lng').value = alm.lng !== null ? alm.lng : '';
+            document.getElementById('map-paste-coord').value = (alm.lat !== null && alm.lng !== null) ? `${alm.lat}, ${alm.lng}` : '';
+        }
+
+        function handleSaveMapCoordinate(e) {
+            e.preventDefault();
+            const id = document.getElementById('map-select-alumni').value;
+            const lat = parseValidCoord(document.getElementById('map-lat').value, -90, 90);
+            const lng = parseValidCoord(document.getElementById('map-lng').value, -180, 180);
+
+            if (lat === null || lng === null) {
+                showToast('Koordinat Latitude (-90 s/d 90) atau Longitude (-180 s/d 180) tidak valid!', 'error');
+                return;
+            }
+
+            const idx = state.alumni.findIndex(a => a.id === id);
+            if (idx === -1) return;
+
+            const isAdmin = state.currentUser && state.currentUser.role === 'admin';
+            if (!isAdmin && state.alumni[idx].id !== state.currentUser.id) {
+                showToast('Anda hanya dapat mengubah titik koordinat rumah akun Anda sendiri.', 'warning');
+                return;
+            }
+
+            state.alumni[idx] = normalizeAlumniAddress({
+                ...state.alumni[idx],
+                lat,
+                lng,
+                updatedAt: new Date().toISOString().split('T')[0]
+            });
+
+            if (state.currentUser && state.currentUser.id === id) {
+                state.currentUser = state.alumni[idx];
+                localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(state.currentUser));
+            }
+
+            syncToGoogleSheets();
+            renderAllViews();
+            setTimeout(() => focusAlumniMarkerById(id), 180);
+            showToast(`Titik koordinat rumah ${state.alumni[idx].nama} berhasil disimpan & disinkronkan!`, 'success');
+        }
+
+        function renderAlumniMapsSection() {
+            const mapEl = document.getElementById('alumni-map-canvas');
+            if (!mapEl) return;
+
+            if (typeof L !== 'undefined' && !alumniMap) {
+                alumniMap = L.map('alumni-map-canvas').setView([1.6695, 101.4478], 11);
+                applyFreeTileLayer(currentTileStyleKey);
+                alumniMarkersLayer = L.layerGroup().addTo(alumniMap);
+
+                // Klik pada peta otomatis mengisi Latitude & Longitude di form
+                alumniMap.on('click', function(ev) {
+                    const clickedLat = Number(ev.latlng.lat.toFixed(6));
+                    const clickedLng = Number(ev.latlng.lng.toFixed(6));
+                    const latInput = document.getElementById('map-lat');
+                    const lngInput = document.getElementById('map-lng');
+                    const pasteInput = document.getElementById('map-paste-coord');
+                    if (latInput) latInput.value = clickedLat;
+                    if (lngInput) lngInput.value = clickedLng;
+                    if (pasteInput) pasteInput.value = `${clickedLat}, ${clickedLng}`;
+                    showToast(`Koordinat dipilih dari peta: ${clickedLat}, ${clickedLng}`, 'info');
+                });
+            }
+
+            if (alumniMap) {
+                setTimeout(() => alumniMap.invalidateSize(), 150);
+            }
+
+            const alumniOnly = state.alumni.filter(a => a.role === 'alumni');
+            const isAdmin = state.currentUser && state.currentUser.role === 'admin';
+
+            // Populate dropdown alumni pada form koordinat
+            const selectEl = document.getElementById('map-select-alumni');
+            if (selectEl) {
+                const selectableList = isAdmin ? alumniOnly : alumniOnly.filter(a => a.id === state.currentUser?.id);
+                const prevVal = selectEl.value;
+                selectEl.innerHTML = selectableList.map(a => `<option value="${a.id}">${a.nama} (Angk. ${a.angkatan})</option>`).join('');
+                if (prevVal && selectableList.some(a => a.id === prevVal)) {
+                    selectEl.value = prevVal;
+                }
+                onSelectMapAlumniChange();
+            }
+
+            // Rekapan per Kabupaten/Kota
+            const regionStats = {};
+            alumniOnly.forEach(a => {
+                const kab = String(a.kabkota || 'Belum Diisi').trim() || 'Belum Diisi';
+                const kec = String(a.kecamatan || '-').trim() || '-';
+                if (!regionStats[kab]) {
+                    regionStats[kab] = { total: 0, mapped: 0, jiwa: 0, kecamatanSet: new Set() };
+                }
+                const hasPasangan = a.pasangan && a.pasangan !== '-' && a.pasangan.trim() !== '' ? 1 : 0;
+                regionStats[kab].total += 1;
+                regionStats[kab].jiwa += (1 + hasPasangan + Number(a.jmlAnak || 0));
+                if (a.lat !== null && a.lng !== null) regionStats[kab].mapped += 1;
+                if (kec && kec !== '-') regionStats[kab].kecamatanSet.add(kec);
+            });
+
+            const sortedRegions = Object.keys(regionStats).sort((a, b) => {
+                if (a === 'Belum Diisi') return 1;
+                if (b === 'Belum Diisi') return -1;
+                if (regionStats[b].total !== regionStats[a].total) return regionStats[b].total - regionStats[a].total;
+                return a.localeCompare(b, 'id', { sensitivity: 'base' });
+            });
+
+            const totalMapped = alumniOnly.filter(a => a.lat !== null && a.lng !== null).length;
+            const totalUnmapped = alumniOnly.length - totalMapped;
+
+            document.getElementById('maps-stat-mapped').innerHTML = `<i class="fa-solid fa-location-dot mr-1"></i>${totalMapped} Titik Terpetakan`;
+            document.getElementById('maps-stat-unmapped').textContent = `${totalUnmapped} Belum Ada Koordinat`;
+            document.getElementById('maps-stat-regions').textContent = `${sortedRegions.length} Wilayah`;
+
+            // Render pills rekapan wilayah
+            const pillsContainer = document.getElementById('maps-region-pills');
+            const allBtnClass = selectedMapKabKota === 'ALL'
+                ? 'bg-ocean-700 text-white border-ocean-700 shadow-sm'
+                : 'bg-slate-50 hover:bg-ocean-50 text-slate-700 border-slate-200';
+
+            const allBtn = `
+                <button type="button" onclick="selectMapKabKotaFilter('ALL')"
+                    class="px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 ${allBtnClass}">
+                    <span>Semua Wilayah</span>
+                    <span class="px-1.5 py-0.5 rounded-md text-[10px] ${selectedMapKabKota === 'ALL' ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-700'}">${alumniOnly.length} Alumni (${totalMapped} titik)</span>
+                </button>
+            `;
+
+            const regionBtns = sortedRegions.map(reg => {
+                const st = regionStats[reg];
+                const isActive = selectedMapKabKota === reg;
+                const btnClass = isActive
+                    ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
+                    : 'bg-teal-50/70 hover:bg-teal-100 text-teal-950 border-teal-200';
+                const badgeClass = isActive ? 'bg-white text-teal-800' : 'bg-white text-teal-700 border border-teal-200';
+                const encodedReg = encodeURIComponent(reg);
+                return `
+                    <button type="button" onclick="selectMapKabKotaFilter(decodeURIComponent('${encodedReg}'))"
+                        class="px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 ${btnClass}">
+                        <i class="fa-solid fa-city text-[11px] opacity-80"></i>
+                        <span>${reg}</span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass}">${st.total} Alumni • ${st.mapped} Titik</span>
+                    </button>
+                `;
+            }).join('');
+
+            pillsContainer.innerHTML = allBtn + regionBtns;
+
+            // Populate dropdown Kecamatan sesuai wilayah terpilih
+            const kecSelect = document.getElementById('maps-filter-kecamatan');
+            const prevKec = kecSelect ? kecSelect.value : 'ALL';
+            const baseRegionAlumni = selectedMapKabKota === 'ALL'
+                ? alumniOnly
+                : alumniOnly.filter(a => (String(a.kabkota || 'Belum Diisi').trim() || 'Belum Diisi') === selectedMapKabKota);
+
+            const kecCounts = {};
+            baseRegionAlumni.forEach(a => {
+                const k = String(a.kecamatan || '-').trim() || '-';
+                if (k !== '-') kecCounts[k] = (kecCounts[k] || 0) + 1;
+            });
+            const kecList = Object.keys(kecCounts).sort((a, b) => a.localeCompare(b, 'id', { sensitivity: 'base' }));
+            if (kecSelect) {
+                kecSelect.innerHTML = `<option value="ALL">Semua Kecamatan (${baseRegionAlumni.length})</option>` +
+                    kecList.map(k => `<option value="${k.replace(/"/g, '&quot;')}">Kec. ${k} (${kecCounts[k]})</option>`).join('');
+                if (kecList.includes(prevKec)) kecSelect.value = prevKec;
+            }
+            const selectedKec = kecSelect ? kecSelect.value : 'ALL';
+
+            const filteredAlumni = baseRegionAlumni.filter(a => {
+                if (selectedKec === 'ALL') return true;
+                return (String(a.kecamatan || '-').trim() || '-') === selectedKec;
+            });
+
+            // Update label filter aktif
+            const filterLabelEl = document.getElementById('maps-active-filter-label');
+            if (filterLabelEl) {
+                const parts = [];
+                if (selectedMapKabKota !== 'ALL') parts.push(selectedMapKabKota);
+                if (selectedKec !== 'ALL') parts.push(`Kec. ${selectedKec}`);
+                filterLabelEl.textContent = parts.length > 0
+                    ? `Wilayah: ${parts.join(' • ')} (${filteredAlumni.length} Alumni)`
+                    : `Menampilkan Semua Wilayah (${filteredAlumni.length} Alumni)`;
+            }
+
+            // Render Marker pada Peta
+            if (alumniMarkersLayer && alumniMap) {
+                alumniMarkersLayer.clearLayers();
+                markerByAlumniId = {};
+                const bounds = [];
+
+                filteredAlumni.forEach(alm => {
+                    if (alm.lat === null || alm.lng === null) return;
+                    const addr = formatFullAddress(alm);
+                    const gmapsUrl = `https://www.google.com/maps?q=${alm.lat},${alm.lng}`;
+                    const marker = L.marker([alm.lat, alm.lng]).addTo(alumniMarkersLayer);
+                    marker.bindPopup(`
+                        <div class="text-xs space-y-1 min-w-[200px]">
+                            <div class="font-bold text-slate-900 text-sm">${alm.nama}</div>
+                            <div class="text-ocean-700 font-semibold">Angkatan ${alm.angkatan} • ${alm.kabkota}</div>
+                            <div class="text-slate-600">${addr.line1}</div>
+                            <div class="text-[11px] text-slate-500">HP/WA: ${alm.hp || '-'}</div>
+                            <div class="pt-1.5">
+                                <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1 px-2.5 py-1.5 bg-ocean-700 text-white rounded-lg font-bold text-[11px] no-underline">
+                                    Buka di Google Maps →
+                                </a>
+                            </div>
+                        </div>
+                    `);
+                    markerByAlumniId[alm.id] = marker;
+                    bounds.push([alm.lat, alm.lng]);
+                });
+
+                if (bounds.length > 0) {
+                    alumniMap.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
+                }
+            }
+
+            // Render daftar alumni di wilayah terpilih
+            const listCountEl = document.getElementById('maps-list-count');
+            if (listCountEl) listCountEl.textContent = `${filteredAlumni.length} Alumni`;
+
+            const listEl = document.getElementById('maps-alumni-list');
+            if (listEl) {
+                if (filteredAlumni.length === 0) {
+                    listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Tidak ada alumni di wilayah ini.</p>`;
+                } else {
+                    listEl.innerHTML = filteredAlumni.map(alm => {
+                        const hasCoord = alm.lat !== null && alm.lng !== null;
+                        const gmapsUrl = hasCoord ? `https://www.google.com/maps?q=${alm.lat},${alm.lng}` : '#';
+                        return `
+                            <div class="p-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-between gap-2 text-xs">
+                                <div class="min-w-0">
+                                    <p class="font-bold text-slate-800 truncate">${alm.nama}</p>
+                                    <p class="text-[11px] text-slate-500 truncate">${alm.kabkota}${alm.kecamatan && alm.kecamatan !== '-' ? ' • Kec. ' + alm.kecamatan : ''}</p>
+                                </div>
+                                ${hasCoord
+                                    ? `<div class="flex items-center gap-1 shrink-0">
+                                        <button type="button" onclick="focusAlumniMarkerById('${alm.id}')" class="px-2 py-1 bg-ocean-100 hover:bg-ocean-200 text-ocean-800 rounded-lg font-bold text-[11px] transition">
+                                            <i class="fa-solid fa-location-dot text-rose-500 mr-0.5"></i>Titik
+                                        </button>
+                                        <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" title="Buka di Google Maps" class="p-1.5 bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-lg text-[11px]">
+                                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                        </a>
+                                       </div>`
+                                    : `<span class="text-[10px] text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md font-semibold shrink-0">Belum ada titik</span>`}
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            // Render Tabel Rekapan Detail Sebaran Wilayah
+            const rekapTbody = document.getElementById('tbody-maps-region-rekap');
+            if (rekapTbody) {
+                if (sortedRegions.length === 0) {
+                    rekapTbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Belum ada data wilayah alumni.</td></tr>`;
+                } else {
+                    rekapTbody.innerHTML = sortedRegions.map((reg, idx) => {
+                        const st = regionStats[reg];
+                        const kecSummary = st.kecamatanSet.size > 0 ? Array.from(st.kecamatanSet).join(', ') : '-';
+                        const encodedReg = encodeURIComponent(reg);
+                        return `
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="py-3 px-4 font-bold text-slate-400">${idx + 1}</td>
+                                <td class="py-3 px-4 font-bold text-slate-800">${reg}</td>
+                                <td class="py-3 px-4 text-xs text-slate-600">${kecSummary}</td>
+                                <td class="py-3 px-4 text-center">
+                                    <span class="px-2.5 py-1 rounded-full bg-ocean-50 text-ocean-800 font-bold text-xs">${st.total} Orang</span>
+                                </td>
+                                <td class="py-3 px-4 text-center font-semibold text-slate-700">${st.jiwa} Jiwa</td>
+                                <td class="py-3 px-4 text-center">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-bold ${st.mapped > 0 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-500'}">
+                                        ${st.mapped} / ${st.total} Titik
+                                    </span>
+                                </td>
+                                <td class="py-3 px-4 text-center">
+                                    <button type="button" onclick="selectMapKabKotaFilter(decodeURIComponent('${encodedReg}'))"
+                                        class="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-bold transition">
+                                        Fokus Peta
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            }
         }
 
         function formatWhatsAppLink(phone) {
@@ -2514,8 +3163,8 @@ function overwriteSheet(sheet, headers, dataArray) {
                 ...Object.keys(kabMap).map(k => [k, kabMap[k]]),
                 [],
                 ['DATA LENGKAP ALUMNI'],
-                ['No', 'Nama', 'Angkatan', 'HP', 'Pekerjaan', 'Desa/Kelurahan', 'Kecamatan', 'Kabupaten/Kota', 'Provinsi', 'Alamat Jalan', 'Pasangan', 'Jumlah Anak', 'Nama Anak'],
-                ...alumniOnly.map((a, i) => [i + 1, a.nama, a.angkatan, a.hp, a.pekerjaan, a.desa, a.kecamatan, a.kabkota, a.provinsi, a.alamat, a.pasangan, a.jmlAnak, a.namaAnak])
+                ['No', 'Nama', 'Angkatan', 'HP', 'Pekerjaan', 'Desa/Kelurahan', 'Kecamatan', 'Kabupaten/Kota', 'Provinsi', 'Alamat Jalan', 'Latitude', 'Longitude', 'Pasangan', 'Jumlah Anak', 'Nama Anak'],
+                ...alumniOnly.map((a, i) => [i + 1, a.nama, a.angkatan, a.hp, a.pekerjaan, a.desa, a.kecamatan, a.kabkota, a.provinsi, a.alamat, a.lat ?? '', a.lng ?? '', a.pasangan, a.jmlAnak, a.namaAnak])
             ];
             triggerCSVDownload(rows.map(r => r.map(escapeCSVCell).join(',')).join('\r\n'), 'Data_Alumni_Per_KabKota.csv');
         }
@@ -2542,6 +3191,9 @@ function overwriteSheet(sheet, headers, dataArray) {
             document.getElementById('prof-kabkota').value = u.kabkota === 'Belum Diisi' ? '' : (u.kabkota || '');
             document.getElementById('prof-provinsi').value = u.provinsi === '-' ? '' : (u.provinsi || '');
             document.getElementById('prof-alamat').value = u.alamat === '-' ? '' : (u.alamat || '');
+            document.getElementById('prof-lat').value = u.lat !== null ? u.lat : '';
+            document.getElementById('prof-lng').value = u.lng !== null ? u.lng : '';
+            document.getElementById('prof-paste-coord').value = (u.lat !== null && u.lng !== null) ? `${u.lat}, ${u.lng}` : '';
             document.getElementById('prof-pasangan').value = u.pasangan === '-' ? '' : (u.pasangan || '');
             document.getElementById('prof-jml-anak').value = u.jmlAnak || 0;
             document.getElementById('prof-nama-anak').value = u.namaAnak === '-' ? '' : (u.namaAnak || '');
@@ -2564,6 +3216,8 @@ function overwriteSheet(sheet, headers, dataArray) {
                 kabkota: document.getElementById('prof-kabkota').value.trim() || 'Belum Diisi',
                 provinsi: document.getElementById('prof-provinsi').value.trim() || '-',
                 alamat: document.getElementById('prof-alamat').value.trim(),
+                lat: parseValidCoord(document.getElementById('prof-lat').value, -90, 90),
+                lng: parseValidCoord(document.getElementById('prof-lng').value, -180, 180),
                 pasangan: document.getElementById('prof-pasangan').value.trim() || '-',
                 jmlAnak: parseInt(document.getElementById('prof-jml-anak').value) || 0,
                 namaAnak: document.getElementById('prof-nama-anak').value.trim() || '-',
@@ -2576,7 +3230,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(updated));
             syncToGoogleSheets();
             renderAllViews();
-            showToast('Data pribadi, alamat domisili & keluarga berhasil disimpan!', 'success');
+            showToast('Data pribadi, alamat domisili, koordinat Maps & keluarga berhasil disimpan!', 'success');
         }
 
         // =========================================================================
@@ -2667,6 +3321,9 @@ function overwriteSheet(sheet, headers, dataArray) {
             document.getElementById('edit-kabkota').value = alm.kabkota === 'Belum Diisi' ? '' : (alm.kabkota || '');
             document.getElementById('edit-provinsi').value = alm.provinsi === '-' ? '' : (alm.provinsi || '');
             document.getElementById('edit-alamat').value = alm.alamat === '-' ? '' : (alm.alamat || '');
+            document.getElementById('edit-lat').value = alm.lat !== null ? alm.lat : '';
+            document.getElementById('edit-lng').value = alm.lng !== null ? alm.lng : '';
+            document.getElementById('edit-paste-coord').value = (alm.lat !== null && alm.lng !== null) ? `${alm.lat}, ${alm.lng}` : '';
             document.getElementById('edit-pasangan').value = alm.pasangan || '';
             document.getElementById('edit-jml-anak').value = alm.jmlAnak || 0;
             document.getElementById('edit-nama-anak').value = alm.namaAnak || '';
@@ -2692,6 +3349,8 @@ function overwriteSheet(sheet, headers, dataArray) {
                 kabkota: document.getElementById('edit-kabkota').value.trim() || 'Belum Diisi',
                 provinsi: document.getElementById('edit-provinsi').value.trim() || '-',
                 alamat: document.getElementById('edit-alamat').value.trim() || '-',
+                lat: parseValidCoord(document.getElementById('edit-lat').value, -90, 90),
+                lng: parseValidCoord(document.getElementById('edit-lng').value, -180, 180),
                 pasangan: document.getElementById('edit-pasangan').value.trim() || '-',
                 jmlAnak: parseInt(document.getElementById('edit-jml-anak').value) || 0,
                 namaAnak: document.getElementById('edit-nama-anak').value.trim() || '-',
