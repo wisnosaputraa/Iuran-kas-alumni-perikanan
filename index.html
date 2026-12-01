@@ -279,7 +279,7 @@
                     <span id="sidebar-sync-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300">Demo Lokal</span>
                 </div>
                 <p id="sidebar-sync-desc" class="text-[11px] text-ocean-300 leading-relaxed mb-2.5">
-                    Pasang GOOGLE_SCRIPT_URL di kode index.html agar otomatis sinkron di semua perangkat.
+                    
                 </p>
                 <button type="button" onclick="syncFromGoogleSheets(true)" class="w-full py-2 px-3 bg-ocean-800 hover:bg-ocean-700 text-white rounded-xl font-semibold transition flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-rotate"></i> Sinkronkan Ulang Data
@@ -2208,8 +2208,7 @@ function overwriteSheet(sheet, headers, dataArray) {
 
             if (isConnected) {
                 sbBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300';
-                sbBadge.textContent = 'Terhubung Pusat';
-                sbDesc.textContent = 'Tersinkron otomatis dengan Google Spreadsheet pusat.';
+                sbBadge.textContent = 'Online';
                 if (gasLabel) {
                     gasLabel.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
                     gasLabel.textContent = 'Aktif & Terhubung ke Server Pusat';
