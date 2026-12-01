@@ -174,7 +174,7 @@
                         Masuk ke Dashboard
                     </button>
                     <p class="text-[11px] text-slate-400 text-center">
-                      &copy;Wsn24.2026 &bull;Ikatan Keluarga Alumni Sekolah Perikanan Dumai
+                      &copy;Wsn24.2026 &bull;Ikatan Keluarga Besar Alumni Sekolah Perikanan Dumai
                     </p>
                 </form>
 
@@ -188,14 +188,43 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1"> Angkatan *</label>
-                            <input type="text" id="reg-angkatan" required placeholder="Contoh: 24 SUPM"
+                            <input type="text" id="reg-angkatan" required placeholder="Contoh: SPP angk.9 / SUPM-24 / SMKP-12"
                                 class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
                         </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">No. HP / WhatsApp</label>
-                        <input type="tel" id="reg-hp" placeholder="0812xxxxxxxx"
-                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">No. HP / WhatsApp</label>
+                            <input type="tel" id="reg-hp" placeholder="0812xxxxxxxx"
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Asal Daerah *</label>
+                            <input type="text" id="reg-asal-daerah" required placeholder="Contoh: Kab. Bengkalis / Kota Dumai"
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200 space-y-2.5">
+                        <div class="text-xs font-bold uppercase tracking-wider text-ocean-900 flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-ocean-600"></i> Alamat Domisili Saat Ini *
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Kabupaten / Kota Domisili *</label>
+                                <input type="text" id="reg-kabkota" required placeholder="Contoh: Kota Dumai"
+                                    class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Provinsi Domisili *</label>
+                                <input type="text" id="reg-provinsi" required placeholder="Contoh: Riau"
+                                    class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Alamat Lengkap Domisili Saat Ini *</label>
+                            <input type="text" id="reg-alamat" required placeholder="Contoh: Jl. Bahari No. 14, Kel. Purnama, Kec. Dumai Barat"
+                                class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                        </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
@@ -279,7 +308,7 @@
                     <span id="sidebar-sync-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300">Demo Lokal</span>
                 </div>
                 <p id="sidebar-sync-desc" class="text-[11px] text-ocean-300 leading-relaxed mb-2.5">
-                    
+                    Pasang GOOGLE_SCRIPT_URL di kode index.html agar otomatis sinkron di semua perangkat.
                 </p>
                 <button type="button" onclick="syncFromGoogleSheets(true)" class="w-full py-2 px-3 bg-ocean-800 hover:bg-ocean-700 text-white rounded-xl font-semibold transition flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-rotate"></i> Sinkronkan Ulang Data
@@ -320,7 +349,7 @@
             <!-- Top Bar Desktop -->
             <div class="hidden lg:flex items-center justify-between bg-white border-b border-slate-200 px-8 py-4 sticky top-0 z-20 no-print">
                 <div>
-                    <h1 id="page-title" class="font-display text-xl font-extrabold text-slate-800">Dashboard Kas Alumni Sekolah Perikanan - Dumai</h1>
+                    <h1 id="page-title" class="font-display text-xl font-extrabold text-slate-800">Dashboard Kas Ikatan Keluarga Alumni Sekolah Perikanan - Dumai</h1>
                     <p id="page-subtitle" class="text-xs text-slate-500">Iuran Sosial Rp10.000/bulan untuk Santunan Meninggal & Rawat Inap (Min. 3 Hari)</p>
                 </div>
                 <div class="flex items-center gap-4">
@@ -452,19 +481,19 @@
                                 </select>
                                 <select id="filter-tahun-iuran" onchange="syncMatrixAndRekapPeriod()"
                                     class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500">
-                                    <option value="2025">2025</option>
-                                    <option value="2026" selected>2026</option>
-                                    <option value="2027">2027</option>
+                                    <option value="2027">2026</option>
+                                    <option value="2028" selected>2027</option>
+                                    <option value="2029">2028</option>
                                 </select>
                             </div>
                         </div>
 
                         <div class="p-5 space-y-5">
-                            <!-- Ringkasan Alumni & Peserta Iuran Kas per Jenjang (SUPP, SUPM, SMKP) -->
+                            <!-- Ringkasan Alumni & Peserta Iuran Kas per Jenjang (SPP, SUPM, SMKP) -->
                             <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
                                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                                     <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                                        <i class="fa-solid fa-graduation-cap text-ocean-600"></i> Rekap Alumni & Peserta Iuran Kas per Jenjang (SUPP, SUPM, SMKP)
+                                        <i class="fa-solid fa-graduation-cap text-ocean-600"></i> Rekap Alumni & Peserta Iuran Kas per Jenjang (SPP, SUPM, SMKP)
                                     </span>
                                     <span id="kas-jenjang-total-badge" class="text-[11px] font-bold text-ocean-800 bg-ocean-100/80 px-2.5 py-0.5 rounded-full">0 Total Alumni</span>
                                 </div>
@@ -531,9 +560,9 @@
                                 <label class="text-xs font-bold text-slate-600">Tahun:</label>
                                 <select id="matriks-tahun-select" onchange="onMatriksYearChange()"
                                     class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500">
-                                    <option value="2025">2025</option>
-                                    <option value="2026" selected>2026</option>
-                                    <option value="2027">2027</option>
+                                    <option value="2026">2026</option>
+                                    <option value="2027" selected>2027</option>
+                                    <option value="2028">2028</option>
                                 </select>
                             </div>
                         </div>
@@ -672,11 +701,19 @@
                                 </div>
                             </div>
 
-                            <!-- Alamat Domisili Lengkap Terstruktur -->
+                            <!-- Asal Daerah & Alamat Domisili Saat Ini -->
                             <div class="border-t border-slate-200 pt-5 space-y-4">
-                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                                        <i class="fa-solid fa-map-location-dot text-teal-600 mr-1"></i> Asal Daerah (Kampung Halaman / Daerah Asal) *
+                                    </label>
+                                    <input type="text" id="prof-asal-daerah" required placeholder="Contoh: Kab. Bengkalis, Riau / Kota Dumai"
+                                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                                     <h3 class="font-display font-bold text-sm text-ocean-900 flex items-center gap-2">
-                                        <i class="fa-solid fa-location-dot text-ocean-600"></i> Alamat Domisili Lengkap *
+                                        <i class="fa-solid fa-location-dot text-ocean-600"></i> Alamat Domisili Saat Ini *
                                     </h3>
                                     <span class="text-[11px] text-teal-700 font-semibold bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200">
                                         Otomatis terekap per Kabupaten/Kota
@@ -827,12 +864,12 @@
                         </div>
                     </div>
 
-                    <!-- Rekapan Jumlah Alumni per Jenjang (SUPP, SUPM, SMKP) -->
+                    <!-- Rekapan Jumlah Alumni per Jenjang (SPP, SUPM, SMKP) -->
                     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                             <div>
                                 <h3 class="font-display font-bold text-sm text-slate-800 flex items-center gap-2">
-                                    <i class="fa-solid fa-graduation-cap text-ocean-600"></i> Rekapan Alumni per Jenjang Lulusan (SUPP, SUPM, SMKP)
+                                    <i class="fa-solid fa-graduation-cap text-ocean-600"></i> Rekapan Alumni per Jenjang Lulusan (SPP, SUPM, SMKP)
                                 </h3>
                                 <p class="text-[11px] text-slate-500">Rekap otomatis jumlah alumni di direktori beserta kepesertaan iuran dana kas untuk masing-masing jenjang</p>
                             </div>
@@ -920,7 +957,7 @@
                                 </select>
                                 <select id="filter-jenjang" onchange="renderAlumniTable()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500">
                                     <option value="ALL">Semua Jenjang</option>
-                                    <option value="SUPP">Jenjang SUPP</option>
+                                    <option value="SPP">Jenjang SPP</option>
                                     <option value="SUPM">Jenjang SUPM</option>
                                     <option value="SMKP">Jenjang SMKP</option>
                                     <option value="LAINNYA">Lainnya / Belum Tercantum</option>
@@ -1404,7 +1441,7 @@
                                     </div>
                                     <pre id="gas-code-block" class="bg-slate-900 text-emerald-300 p-4 rounded-b-2xl text-xs font-mono overflow-x-auto leading-relaxed max-h-96">function doGet(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var alumniHeaders = ["id", "username", "password", "role", "isPrimaryAdmin", "jabatan", "nama", "angkatan", "hp", "pekerjaan", "ikutIuran", "desa", "kecamatan", "kabkota", "provinsi", "alamat", "lat", "lng", "pasangan", "jmlAnak", "namaAnak", "updatedAt"];
+  var alumniHeaders = ["id", "username", "password", "role", "isPrimaryAdmin", "jabatan", "nama", "angkatan", "hp", "pekerjaan", "ikutIuran", "asalDaerah", "desa", "kecamatan", "kabkota", "provinsi", "alamat", "lat", "lng", "pasangan", "jmlAnak", "namaAnak", "updatedAt"];
   var sheetAlumni = getOrCreateSheet(ss, "Alumni", alumniHeaders);
   var sheetIuran = getOrCreateSheet(ss, "Iuran", ["id", "tanggal", "kategori", "alumniId", "namaPenerima", "bulan", "tahun", "nominal", "keterangan"]);
   var sheetSantunan = getOrCreateSheet(ss, "Santunan", ["id", "tanggal", "kategori", "namaPenerima", "nominal", "keterangan"]);
@@ -1426,7 +1463,7 @@
 function doPost(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var payload = JSON.parse(e.postData.contents);
-  var alumniHeaders = ["id", "username", "password", "role", "isPrimaryAdmin", "jabatan", "nama", "angkatan", "hp", "pekerjaan", "ikutIuran", "desa", "kecamatan", "kabkota", "provinsi", "alamat", "lat", "lng", "pasangan", "jmlAnak", "namaAnak", "updatedAt"];
+  var alumniHeaders = ["id", "username", "password", "role", "isPrimaryAdmin", "jabatan", "nama", "angkatan", "hp", "pekerjaan", "ikutIuran", "asalDaerah", "desa", "kecamatan", "kabkota", "provinsi", "alamat", "lat", "lng", "pasangan", "jmlAnak", "namaAnak", "updatedAt"];
   
   var sheetAlumni = getOrCreateSheet(ss, "Alumni", alumniHeaders);
   var sheetIuran = getOrCreateSheet(ss, "Iuran", ["id", "tanggal", "kategori", "alumniId", "namaPenerima", "bulan", "tahun", "nominal", "keterangan"]);
@@ -1645,6 +1682,11 @@ function overwriteSheet(sheet, headers, dataArray) {
                     </div>
                 </div>
                 <div class="border-t border-slate-100 pt-3 space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Asal Daerah *</label>
+                        <input type="text" id="edit-asal-daerah" required placeholder="Contoh: Kab. Bengkalis, Riau / Kota Dumai" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-ocean-800 pt-0.5">Alamat Domisili Saat Ini</div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-bold text-slate-600 mb-1">Desa / Kelurahan *</label>
@@ -2072,6 +2114,7 @@ function overwriteSheet(sheet, headers, dataArray) {
         function normalizeAlumniAddress(alm) {
             const copy = { ...alm };
             copy.ikutIuran = isIkutIuranKas(copy);
+            copy.asalDaerah = copy.asalDaerah ? String(copy.asalDaerah).trim() : '-';
             copy.desa = copy.desa ? String(copy.desa).trim() : '-';
             copy.kecamatan = copy.kecamatan ? String(copy.kecamatan).trim() : '-';
             copy.kabkota = copy.kabkota ? String(copy.kabkota).trim() : '';
@@ -2209,6 +2252,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             if (isConnected) {
                 sbBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300';
                 sbBadge.textContent = 'Online';
+                sbDesc.textContent = 'Tersinkron otomatis dengan Server pusat.';
                 if (gasLabel) {
                     gasLabel.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
                     gasLabel.textContent = 'Aktif & Terhubung ke Server Pusat';
@@ -2390,6 +2434,10 @@ function overwriteSheet(sheet, headers, dataArray) {
             const nama = document.getElementById('reg-nama').value.trim();
             const angkatan = document.getElementById('reg-angkatan').value.trim();
             const hp = document.getElementById('reg-hp').value.trim();
+            const asalDaerah = document.getElementById('reg-asal-daerah').value.trim();
+            const regKabKota = document.getElementById('reg-kabkota').value.trim();
+            const regProvinsi = document.getElementById('reg-provinsi').value.trim();
+            const regAlamat = document.getElementById('reg-alamat').value.trim();
             const username = document.getElementById('reg-username').value.trim().replace(/\s+/g, '');
             const password = document.getElementById('reg-password').value.trim();
             const ikutIuranVal = document.querySelector('input[name="reg-ikut-iuran"]:checked')?.value || 'YA';
@@ -2410,11 +2458,12 @@ function overwriteSheet(sheet, headers, dataArray) {
                 hp: hp || '-',
                 pekerjaan: '-',
                 ikutIuran,
+                asalDaerah: asalDaerah || '-',
                 desa: '-',
                 kecamatan: '-',
-                kabkota: 'Belum Diisi',
-                provinsi: '-',
-                alamat: '-',
+                kabkota: regKabKota || 'Belum Diisi',
+                provinsi: regProvinsi || '-',
+                alamat: regAlamat || '-',
                 lat: null,
                 lng: null,
                 pasangan: '-',
@@ -2426,6 +2475,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             state.alumni.push(newAlumni);
             state.currentUser = newAlumni;
             localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(newAlumni));
+            syncToGoogleSheets(true);
             recordLoginActivity(newAlumni, 'Registrasi Akun Baru');
             showToast('Pendaftaran berhasil! Silakan lengkapi alamat domisili, koordinat Google Maps & keluarga.', 'success');
             showMainApp();
@@ -3080,7 +3130,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             const raw = String(alm?.angkatan || '').toUpperCase().trim();
             if (/\bSMKP\b|SMK\s*P|SMK\s*PERIKANAN/.test(raw)) return 'SMKP';
             if (/\bSUPM\b/.test(raw)) return 'SUPM';
-            if (/\bSUPP\b/.test(raw)) return 'SUPP';
+            if (/\bSPP\b/.test(raw)) return 'SPP';
             return 'LAINNYA';
         }
 
@@ -3094,7 +3144,7 @@ function overwriteSheet(sheet, headers, dataArray) {
 
         function computeJenjangRecapData(alumniList) {
             const categories = [
-                { key: 'SUPP', label: 'SUPP Perikanan', desc: 'Sekolah Pertanian Pembangunan', color: 'sky', icon: 'fa-school' },
+                { key: 'SPP', label: 'SPP Perikanan', desc: 'Sekolah Pertanian Pembangunan', color: 'sky', icon: 'fa-school' },
                 { key: 'SUPM', label: 'SUPM Dumai', desc: 'Sekolah Usaha Perikanan Menengah', color: 'teal', icon: 'fa-ship' },
                 { key: 'SMKP', label: 'SMK Perikanan', desc: 'SMK Perikanan Dumai', color: 'indigo', icon: 'fa-graduation-cap' },
                 { key: 'LAINNYA', label: 'Lainnya / Umum', desc: 'Format angkatan tanpa label jenjang', color: 'slate', icon: 'fa-user-graduate' }
@@ -3183,7 +3233,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 kasBadge.textContent = `${allAlumni.length} Direktori • ${totalIkutAll} Ikut Kas`;
             }
             if (kasGrid) {
-                const mainThree = recapList.filter(r => ['SUPP', 'SUPM', 'SMKP'].includes(r.key));
+                const mainThree = recapList.filter(r => ['SPP', 'SUPM', 'SMKP'].includes(r.key));
                 const lainnyaItem = recapList.find(r => r.key === 'LAINNYA');
                 kasGrid.innerHTML = mainThree.map(item => {
                     const extraNote = (item.key === 'SUPM' && lainnyaItem && lainnyaItem.totalDirektori > 0)
@@ -3277,6 +3327,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 list = list.filter(a =>
                     a.nama.toLowerCase().includes(keyword) ||
                     String(a.angkatan).toLowerCase().includes(keyword) ||
+                    (a.asalDaerah && a.asalDaerah.toLowerCase().includes(keyword)) ||
                     (a.desa && a.desa.toLowerCase().includes(keyword)) ||
                     (a.kecamatan && a.kecamatan.toLowerCase().includes(keyword)) ||
                     (a.kabkota && a.kabkota.toLowerCase().includes(keyword)) ||
@@ -3319,7 +3370,9 @@ function overwriteSheet(sheet, headers, dataArray) {
                         </td>
                         <td class="py-3.5 px-4">
                             <div class="text-xs font-semibold text-slate-700"><i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i>${alm.hp || '-'}</div>
-                            <div class="text-xs text-slate-600 mt-1 max-w-xs">${addr.line1}</div>
+                            <div class="text-[11px] text-teal-800 bg-teal-50/70 border border-teal-100 rounded-md px-2 py-0.5 mt-1 inline-block"><span class="font-semibold">Asal:</span> ${alm.asalDaerah || '-'}</div>
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-1.5">Domisili Saat Ini:</div>
+                            <div class="text-xs text-slate-600 max-w-xs">${addr.line1}</div>
                             <div class="text-[11px] text-slate-500 max-w-xs">${addr.line2}</div>
                             <div>${kabTag}${mapsTag}</div>
                         </td>
@@ -4024,7 +4077,7 @@ function overwriteSheet(sheet, headers, dataArray) {
 
             const jenjangRecap = computeJenjangRecapData(alumniOnly);
             const rows = [
-                ['REKAPAN ALUMNI PER JENJANG (SUPP, SUPM, SMKP)'],
+                ['REKAPAN ALUMNI PER JENJANG (SPP, SUPM, SMKP)'],
                 ['Jenjang', 'Jumlah di Direktori', 'Ikut Dana Kas', 'Tidak Ikut Dana Kas', 'Total Jiwa Keluarga'],
                 ...jenjangRecap.map(j => [j.key, j.totalDirektori, j.ikutKas, j.tidakIkutKas, j.totalJiwa]),
                 [],
@@ -4033,8 +4086,8 @@ function overwriteSheet(sheet, headers, dataArray) {
                 ...Object.keys(kabMap).map(k => [k, kabMap[k]]),
                 [],
                 ['DATA LENGKAP ALUMNI'],
-                ['No', 'Nama', 'Angkatan', 'Status Iuran Kas', 'HP', 'Pekerjaan', 'Desa/Kelurahan', 'Kecamatan', 'Kabupaten/Kota', 'Provinsi', 'Alamat Jalan', 'Latitude', 'Longitude', 'Pasangan', 'Jumlah Anak', 'Nama Anak'],
-                ...alumniOnly.map((a, i) => [i + 1, a.nama, a.angkatan, isIkutIuranKas(a) ? 'Ikut Iuran' : 'Tidak Ikut Iuran', a.hp, a.pekerjaan, a.desa, a.kecamatan, a.kabkota, a.provinsi, a.alamat, a.lat ?? '', a.lng ?? '', a.pasangan, a.jmlAnak, a.namaAnak])
+                ['No', 'Nama', 'Angkatan', 'Status Iuran Kas', 'HP', 'Pekerjaan', 'Asal Daerah', 'Desa/Kelurahan Domisili', 'Kecamatan Domisili', 'Kabupaten/Kota Domisili', 'Provinsi Domisili', 'Alamat Jalan Domisili', 'Latitude', 'Longitude', 'Pasangan', 'Jumlah Anak', 'Nama Anak'],
+                ...alumniOnly.map((a, i) => [i + 1, a.nama, a.angkatan, isIkutIuranKas(a) ? 'Ikut Iuran' : 'Tidak Ikut Iuran', a.hp, a.pekerjaan, a.asalDaerah || '-', a.desa, a.kecamatan, a.kabkota, a.provinsi, a.alamat, a.lat ?? '', a.lng ?? '', a.pasangan, a.jmlAnak, a.namaAnak])
             ];
             triggerCSVDownload(rows.map(r => r.map(escapeCSVCell).join(',')).join('\r\n'), 'Data_Alumni_Per_KabKota.csv');
         }
@@ -4057,6 +4110,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             document.getElementById('prof-hp').value = u.hp === '-' ? '' : (u.hp || '');
             document.getElementById('prof-pekerjaan').value = u.pekerjaan === '-' ? '' : (u.pekerjaan || '');
             if (document.getElementById('prof-ikut-iuran')) document.getElementById('prof-ikut-iuran').value = isIkutIuranKas(u) ? 'YA' : 'TIDAK';
+            if (document.getElementById('prof-asal-daerah')) document.getElementById('prof-asal-daerah').value = u.asalDaerah === '-' ? '' : (u.asalDaerah || '');
             document.getElementById('prof-desa').value = u.desa === '-' ? '' : (u.desa || '');
             document.getElementById('prof-kecamatan').value = u.kecamatan === '-' ? '' : (u.kecamatan || '');
             document.getElementById('prof-kabkota').value = u.kabkota === 'Belum Diisi' ? '' : (u.kabkota || '');
@@ -4083,6 +4137,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 hp: document.getElementById('prof-hp').value.trim(),
                 pekerjaan: document.getElementById('prof-pekerjaan').value.trim() || '-',
                 ikutIuran: document.getElementById('prof-ikut-iuran') ? document.getElementById('prof-ikut-iuran').value === 'YA' : true,
+                asalDaerah: document.getElementById('prof-asal-daerah') ? (document.getElementById('prof-asal-daerah').value.trim() || '-') : '-',
                 desa: document.getElementById('prof-desa').value.trim() || '-',
                 kecamatan: document.getElementById('prof-kecamatan').value.trim() || '-',
                 kabkota: document.getElementById('prof-kabkota').value.trim() || 'Belum Diisi',
@@ -4239,6 +4294,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             document.getElementById('edit-hp').value = alm.hp || '';
             document.getElementById('edit-pekerjaan').value = alm.pekerjaan || '';
             if (document.getElementById('edit-ikut-iuran')) document.getElementById('edit-ikut-iuran').value = isIkutIuranKas(alm) ? 'YA' : 'TIDAK';
+            if (document.getElementById('edit-asal-daerah')) document.getElementById('edit-asal-daerah').value = alm.asalDaerah === '-' ? '' : (alm.asalDaerah || '');
             document.getElementById('edit-desa').value = alm.desa === '-' ? '' : (alm.desa || '');
             document.getElementById('edit-kecamatan').value = alm.kecamatan === '-' ? '' : (alm.kecamatan || '');
             document.getElementById('edit-kabkota').value = alm.kabkota === 'Belum Diisi' ? '' : (alm.kabkota || '');
@@ -4268,6 +4324,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 hp: document.getElementById('edit-hp').value.trim() || '-',
                 pekerjaan: document.getElementById('edit-pekerjaan').value.trim() || '-',
                 ikutIuran: document.getElementById('edit-ikut-iuran') ? document.getElementById('edit-ikut-iuran').value === 'YA' : true,
+                asalDaerah: document.getElementById('edit-asal-daerah') ? (document.getElementById('edit-asal-daerah').value.trim() || '-') : '-',
                 desa: document.getElementById('edit-desa').value.trim() || '-',
                 kecamatan: document.getElementById('edit-kecamatan').value.trim() || '-',
                 kabkota: document.getElementById('edit-kabkota').value.trim() || 'Belum Diisi',
@@ -4288,10 +4345,11 @@ function overwriteSheet(sheet, headers, dataArray) {
                 detailHtml: `
                     <div><b>Nama Alumni:</b> ${updatedPayload.nama} (Angk. ${updatedPayload.angkatan})</div>
                     <div><b>Status Iuran:</b> ${updatedPayload.ikutIuran ? 'Ikut Iuran Kas' : 'Tidak Ikut Iuran'}</div>
-                    <div><b>Domisili:</b> ${updatedPayload.kabkota}, ${updatedPayload.provinsi}</div>
+                    <div><b>Asal Daerah:</b> ${updatedPayload.asalDaerah || '-'}</div>
+                    <div><b>Domisili Saat Ini:</b> ${updatedPayload.kabkota}, ${updatedPayload.provinsi}</div>
                     <div><b>Keluarga:</b> Pasangan: ${updatedPayload.pasangan} • Anak: ${updatedPayload.jmlAnak}</div>
                 `,
-                warningText: 'Perubahan biodata alumni akan langsung tersimpan dan disinkronkan ke Google Sheets.',
+                warningText: 'Perubahan biodata alumni akan langsung tersimpan dan disinkronkan ke Server Pusat.',
                 confirmLabel: 'Ya, Simpan Perubahan',
                 onConfirm: () => {
                     state.alumni[idx] = updatedPayload;
