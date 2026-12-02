@@ -188,7 +188,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1"> Angkatan *</label>
-                            <input type="text" id="reg-angkatan" required placeholder="Contoh: SPP angk.9 / SUPM-24 / SMKP-12"
+                            <input type="text" id="reg-angkatan" required placeholder="Contoh: SUPP-9 / SUPM-24 / SMKP-12"
                                 class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
                         </div>
                     </div>
@@ -489,11 +489,11 @@
                         </div>
 
                         <div class="p-5 space-y-5">
-                            <!-- Ringkasan Alumni & Peserta Iuran Kas per Jenjang (SPP, SUPM, SMKP) -->
+                            <!-- Ringkasan Alumni & Peserta Iuran Kas per Jenjang (SUPP, SUPM, SMKP) -->
                             <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
                                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                                     <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                                        <i class="fa-solid fa-graduation-cap text-ocean-600"></i> Rekap Alumni & Peserta Iuran Kas per Jenjang (SPP, SUPM, SMKP)
+                                        <i class="fa-solid fa-graduation-cap text-ocean-600"></i> Rekap Alumni & Peserta Iuran Kas per Jenjang (SUPP, SUPM, SMKP)
                                     </span>
                                     <span id="kas-jenjang-total-badge" class="text-[11px] font-bold text-ocean-800 bg-ocean-100/80 px-2.5 py-0.5 rounded-full">0 Total Alumni</span>
                                 </div>
@@ -864,12 +864,12 @@
                         </div>
                     </div>
 
-                    <!-- Rekapan Jumlah Alumni per Jenjang (SPP, SUPM, SMKP) -->
+                    <!-- Rekapan Jumlah Alumni per Jenjang (SUPP, SUPM, SMKP) -->
                     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                             <div>
                                 <h3 class="font-display font-bold text-sm text-slate-800 flex items-center gap-2">
-                                    <i class="fa-solid fa-graduation-cap text-ocean-600"></i> Rekapan Alumni per Jenjang Lulusan (SPP, SUPM, SMKP)
+                                    <i class="fa-solid fa-graduation-cap text-ocean-600"></i> Rekapan Alumni per Jenjang Lulusan (SUPP, SUPM, SMKP)
                                 </h3>
                                 <p class="text-[11px] text-slate-500">Rekap otomatis jumlah alumni di direktori beserta kepesertaan iuran dana kas untuk masing-masing jenjang</p>
                             </div>
@@ -957,7 +957,7 @@
                                 </select>
                                 <select id="filter-jenjang" onchange="renderAlumniTable()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500">
                                     <option value="ALL">Semua Jenjang</option>
-                                    <option value="SPP">Jenjang SPP</option>
+                                    <option value="SUPP">Jenjang SUPP</option>
                                     <option value="SUPM">Jenjang SUPM</option>
                                     <option value="SMKP">Jenjang SMKP</option>
                                     <option value="LAINNYA">Lainnya / Belum Tercantum</option>
@@ -3130,7 +3130,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             const raw = String(alm?.angkatan || '').toUpperCase().trim();
             if (/\bSMKP\b|SMK\s*P|SMK\s*PERIKANAN/.test(raw)) return 'SMKP';
             if (/\bSUPM\b/.test(raw)) return 'SUPM';
-            if (/\bSPP\b/.test(raw)) return 'SPP';
+            if (/\bSUPP\b/.test(raw)) return 'SUPP';
             return 'LAINNYA';
         }
 
@@ -3144,7 +3144,7 @@ function overwriteSheet(sheet, headers, dataArray) {
 
         function computeJenjangRecapData(alumniList) {
             const categories = [
-                { key: 'SPP', label: 'SPP Perikanan', desc: 'Sekolah Pertanian Pembangunan', color: 'sky', icon: 'fa-school' },
+                { key: 'SUPP', label: 'SUPP Perikanan', desc: 'Sekolah Pertanian Pembangunan', color: 'sky', icon: 'fa-school' },
                 { key: 'SUPM', label: 'SUPM Dumai', desc: 'Sekolah Usaha Perikanan Menengah', color: 'teal', icon: 'fa-ship' },
                 { key: 'SMKP', label: 'SMK Perikanan', desc: 'SMK Perikanan Dumai', color: 'indigo', icon: 'fa-graduation-cap' },
                 { key: 'LAINNYA', label: 'Lainnya / Umum', desc: 'Format angkatan tanpa label jenjang', color: 'slate', icon: 'fa-user-graduate' }
@@ -3233,7 +3233,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 kasBadge.textContent = `${allAlumni.length} Direktori • ${totalIkutAll} Ikut Kas`;
             }
             if (kasGrid) {
-                const mainThree = recapList.filter(r => ['SPP', 'SUPM', 'SMKP'].includes(r.key));
+                const mainThree = recapList.filter(r => ['SUPP', 'SUPM', 'SMKP'].includes(r.key));
                 const lainnyaItem = recapList.find(r => r.key === 'LAINNYA');
                 kasGrid.innerHTML = mainThree.map(item => {
                     const extraNote = (item.key === 'SUPM' && lainnyaItem && lainnyaItem.totalDirektori > 0)
@@ -4077,7 +4077,7 @@ function overwriteSheet(sheet, headers, dataArray) {
 
             const jenjangRecap = computeJenjangRecapData(alumniOnly);
             const rows = [
-                ['REKAPAN ALUMNI PER JENJANG (SPP, SUPM, SMKP)'],
+                ['REKAPAN ALUMNI PER JENJANG (SUPP, SUPM, SMKP)'],
                 ['Jenjang', 'Jumlah di Direktori', 'Ikut Dana Kas', 'Tidak Ikut Dana Kas', 'Total Jiwa Keluarga'],
                 ...jenjangRecap.map(j => [j.key, j.totalDirektori, j.ikutKas, j.tidakIkutKas, j.totalJiwa]),
                 [],
