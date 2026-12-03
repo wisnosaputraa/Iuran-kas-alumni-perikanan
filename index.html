@@ -12,7 +12,34 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <!-- MODAL 6: JENDELA KONFIRMASI ADMIN/PENGURUS -->
+    
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc',
+                            400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1',
+                            800: '#075985', 900: '#0c4a6e', 950: '#082f49',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .ocean-gradient { background: linear-gradient(135deg, #082f49 0%, #0369a1 55%, #0f766e 100%); }
+        @media print { .no-print { display: none !important; } }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased selection:bg-ocean-200 selection:text-ocean-950">
+  <!-- MODAL 6: JENDELA KONFIRMASI ADMIN/PENGURUS -->
     <div id="modal-admin-confirm" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-[70] hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 transform transition-all">
             <div id="admin-confirm-header" class="bg-ocean-900 text-white px-6 py-4 flex items-center justify-between">
@@ -51,33 +78,7 @@
         </div>
     </div>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        display: ['Outfit', 'sans-serif'],
-                    },
-                    colors: {
-                        ocean: {
-                            50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc',
-                            400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1',
-                            800: '#075985', 900: '#0c4a6e', 950: '#082f49',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .ocean-gradient { background: linear-gradient(135deg, #082f49 0%, #0369a1 55%, #0f766e 100%); }
-        @media print { .no-print { display: none !important; } }
-    </style>
-</head>
-<body class="bg-slate-100 text-slate-800 antialiased selection:bg-ocean-200 selection:text-ocean-950">
-
-    <div id="global-sync-loader" class="hidden fixed inset-0 bg-ocean-950/80 backdrop-blur-sm z-50 flex flex-col items-center justify-center text-white p-4">
+        <div id="global-sync-loader" class="hidden fixed inset-0 bg-ocean-950/80 backdrop-blur-sm z-50 flex flex-col items-center justify-center text-white p-4">
         <div class="w-12 h-12 rounded-full border-4 border-ocean-400 border-t-amber-300 animate-spin mb-3"></div>
         <p class="font-display font-bold text-base">Menyinkronkan Data Pusat...</p>
         <p class="text-xs text-ocean-200 mt-1">Mohon tunggu sebentar</p>
@@ -1836,38 +1837,71 @@ function overwriteSheet(sheet, headers, dataArray) {
             showMainApp();
         }
 
-        function handleRegister(e) {
-            e.preventDefault();
-            const nama = document.getElementById('reg-nama').value.trim();
-            const angkatan = document.getElementById('reg-angkatan').value.trim();
-            const asaldaerah = document.getElementById('reg-asaldaerah').value.trim();
-            const hp = document.getElementById('reg-hp').value.trim();
-            const username = document.getElementById('reg-username').value.trim().replace(/\s+/g, '');
-            const password = document.getElementById('reg-password').value.trim();
-            const ikutIuran = (document.querySelector('input[name="reg-ikut-iuran"]:checked')?.value || 'YA') === 'YA';
+    async function handleRegister(e) {
+    e.preventDefault();
+    const nama = document.getElementById('reg-nama').value.trim();
+    const angkatan = document.getElementById('reg-angkatan').value.trim();
+    const asaldaerah = document.getElementById('reg-asaldaerah').value.trim();
+    const hp = document.getElementById('reg-hp').value.trim();
+    const username = document.getElementById('reg-username').value.trim().replace(/\s+/g, '');
+    const password = document.getElementById('reg-password').value.trim();
+    const ikutIuran = (document.querySelector('input[name="reg-ikut-iuran"]:checked')?.value || 'YA') === 'YA';
 
-            if (state.alumni.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-                return showToast('Username sudah digunakan!', 'error');
-            }
+    if (!nama || !angkatan || !asaldaerah || !username || !password) {
+        return showToast('Mohon lengkapi seluruh kolom bertanda *!', 'warning');
+    }
 
-            const newAlumni = normalizeAlumniAddress({
-                id: 'ALM-' + Date.now().toString().slice(-5),
-                username, password, role: 'alumni',
-                nama, angkatan, asaldaerah,
-                hp: hp || '-', pekerjaan: '-', ikutIuran,
-                desa: '-', kecamatan: '-', kabkota: asaldaerah || 'Belum Diisi', provinsi: '-', alamat: '-',
-                lat: null, lng: null, pasangan: '-', jmlAnak: 0, namaAnak: '-',
-                updatedAt: new Date().toISOString().split('T')[0]
-            });
+    if (state.alumni.some(u => String(u.username).toLowerCase() === username.toLowerCase())) {
+        return showToast('Username sudah digunakan!', 'error');
+    }
 
-            state.alumni.push(newAlumni);
-            state.currentUser = newAlumni;
-            localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(newAlumni));
-            recordLoginActivity(newAlumni, 'Registrasi Akun Baru');
-            showToast('Pendaftaran berhasil! Silakan lengkapi profil Anda.', 'success');
-            showMainApp();
-            switchSection('profil');
-        }
+    const newAlumni = normalizeAlumniAddress({
+        id: 'ALM-' + Date.now().toString().slice(-5),
+        username,
+        password,
+        role: 'alumni',
+        isPrimaryAdmin: false,
+        jabatan: '',
+        nama,
+        angkatan,
+        asaldaerah,
+        hp: hp || '-',
+        pekerjaan: '-',
+        ikutIuran,
+        desa: '-',
+        kecamatan: '-',
+        kabkota: asaldaerah || 'Belum Diisi',
+        provinsi: '-',
+        alamat: '-',
+        lat: null,
+        lng: null,
+        pasangan: '-',
+        jmlAnak: 0,
+        namaAnak: '-',
+        updatedAt: new Date().toISOString().split('T')[0]
+    });
+
+    state.alumni.push(newAlumni);
+    state.currentUser = newAlumni;
+    localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(newAlumni));
+
+    const now = new Date();
+    state.loginLogs.unshift({
+        id: 'LOG-' + Date.now().toString().slice(-6),
+        waktu: formatIndonesianTimestamp(now),
+        username: newAlumni.username,
+        nama: newAlumni.nama,
+        angkatan: newAlumni.angkatan || '-',
+        perangkat: detectDeviceInfo(),
+        keterangan: 'Registrasi Akun Baru [Alumni]'
+    });
+    if (state.loginLogs.length > 250) state.loginLogs = state.loginLogs.slice(0, 250);
+
+    await syncToGoogleSheets(false);
+    showToast('Pendaftaran berhasil! Silakan lengkapi profil Anda.', 'success');
+    showMainApp();
+    switchSection('profil');
+}
 
         function handleLogout() {
             state.currentUser = null;
