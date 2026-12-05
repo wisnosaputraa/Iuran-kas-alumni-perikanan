@@ -2230,7 +2230,7 @@ function doPost(e) {
 function updateAndCountOnlineUsers(sessionId, userInfo) {
   var cache = CacheService.getScriptCache();
   var now = Date.now();
-  var ACTIVE_WINDOW_MS = 65000;
+  var ACTIVE_WINDOW_MS = 25000;
 
   var raw = cache.get("ONLINE_SESSIONS");
   var sessions = {};
