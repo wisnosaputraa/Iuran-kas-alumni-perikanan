@@ -87,6 +87,7 @@
     <div id="toast-container" class="fixed top-4 right-4 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- AUTHENTICATION VIEW -->
+
     <div id="auth-view" class="min-h-screen ocean-gradient flex items-center justify-center p-4 sm:p-6">
         <div class="max-w-4xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             <div class="lg:col-span-5 bg-ocean-950 text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
@@ -99,10 +100,9 @@
                         <div>
                             <h1 class="font-display font-extrabold text-base sm:text-lg leading-tight">IKA SP-DUMAI</h1>
                             <span class="text-xs text-ocean-300 font-medium">SUPP/SUPM/SMK PERIKANAN DUMAI</span>
-                        </div>
+			</div>
                     </div>
-
-                    <!-- Header Judul & Info Admin -->
+<!-- Header Judul & Info Admin -->
 <div class="mb-4">
   
   <h2 class="font-display text-lg sm:text-xl font-extrabold leading-snug text-white mb-1.5">
@@ -276,6 +276,10 @@
     </div>
 
     <!-- MAIN APPLICATION VIEW -->
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+  <span>Online: <strong class="online-count-value">1</strong> orang</span>
+</div>
     <div id="app-view" class="hidden min-h-screen flex flex-col">
         <aside class="hidden lg:flex fixed inset-y-0 left-0 w-72 bg-ocean-950 text-white flex-col z-30 no-print">
             <div class="p-5 border-b border-ocean-800/80 flex items-center gap-3">
@@ -346,6 +350,12 @@
                 <div>
                     <h1 id="page-title" class="font-display text-xl font-extrabold text-slate-800">Dashboard Kas Alumni Sekolah Perikanan - Dumai</h1>
                     <p id="page-subtitle" class="text-xs text-slate-500">Iuran Sosial Rp10.000/bulan untuk Santunan Meninggal & Rawat Inap (Min. 3 Hari)</p>
+<div class="flex justify-left mb-3">
+  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold shadow-sm">
+    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+    <span>Sedang Online: <strong class="online-count-value">1</strong> orang</span>
+  </div>
+</div>
                 </div>
                 <div class="flex items-center gap-4">
                     <button type="button" onclick="syncFromGoogleSheets(true)" class="px-3.5 py-2 bg-ocean-50 hover:bg-ocean-100 text-ocean-700 border border-ocean-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
@@ -1797,92 +1807,209 @@ function overwriteSheet(sheet, headers, dataArray) {
         }
 
         function pushAllToGoogleSheets() {
-            if (!isCloudConfigured()) return showToast('Pasang GOOGLE_SCRIPT_URL terlebih dahulu!', 'warning');
-            syncToGoogleSheets(false);
-        }
+    if (!isCloudConfigured()) return showToast('https://script.google.com/macros/s/AKfycbyF8HdUQX3ddyqatYz1LriOgfGJkOLsDd8vXnDM5UzZqZI3skqCMMFtrFvyooEImeTscg/exec', 'warning');
+    syncToGoogleSheets(false);
+}
 
-        function copyAppsScriptCode() {
-            const codeText = document.getElementById('gas-code-block').innerText;
-            const textarea = document.createElement('textarea');
-            textarea.value = codeText;
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textarea);
-            showToast('Kode Code.gs berhasil disalin!', 'success');
-        }
+function copyAppsScriptCode() {
+    const codeText = document.getElementById('gas-code-block').innerText;
+    const textarea = document.createElement('textarea');
+    textarea.value = codeText;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    showToast('Kode Code.gs berhasil disalin!', 'success');
+}
 
-        function renderWiseQuote() {
-            const q = WISE_QUOTES[currentQuoteIndex];
-            document.getElementById('wise-quote-text').textContent = `"${q.text}"`;
-            document.getElementById('wise-quote-author').textContent = `— ${q.author}`;
-        }
+function renderWiseQuote() {
+    const q = WISE_QUOTES[currentQuoteIndex];
+    document.getElementById('wise-quote-text').textContent = `"${q.text}"`;
+    document.getElementById('wise-quote-author').textContent = `— ${q.author}`;
+}
 
-        function nextWiseQuote() {
-            currentQuoteIndex = (currentQuoteIndex + 1) % WISE_QUOTES.length;
-            renderWiseQuote();
-        }
+function nextWiseQuote() {
+    currentQuoteIndex = (currentQuoteIndex + 1) % WISE_QUOTES.length;
+    renderWiseQuote();
+}
 
-        function detectDeviceInfo() {
-            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '') ? 'HP / Mobile' : 'Laptop / Desktop';
-        }
+function detectDeviceInfo() {
+    return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '') ? 'HP / Mobile' : 'Laptop / Desktop';
+}
 
-        function formatIndonesianTimestamp(dateObj = new Date()) {
-            const pad = (n) => String(n).padStart(2, '0');
-            return `${pad(dateObj.getDate())}/${pad(dateObj.getMonth() + 1)}/${dateObj.getFullYear()}, ${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}:${pad(dateObj.getSeconds())} WIB`;
-        }
+function formatIndonesianTimestamp(dateObj = new Date()) {
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${pad(dateObj.getDate())}/${pad(dateObj.getMonth() + 1)}/${dateObj.getFullYear()}, ${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}:${pad(dateObj.getSeconds())} WIB`;
+}
 
-        function recordLoginActivity(user, keterangan = 'Login Berhasil') {
-            const now = new Date();
-            const roleLabel = isAdminUser(user) ? (user.jabatan || 'Pengurus / Admin') : 'Alumni';
-            state.loginLogs.unshift({
-                id: 'LOG-' + Date.now().toString().slice(-6),
-                waktu: formatIndonesianTimestamp(now),
-                username: user.username,
-                nama: user.nama,
-                angkatan: user.angkatan || '-',
-                perangkat: detectDeviceInfo(),
-                keterangan: `${keterangan} [${roleLabel}]`
-            });
-            if (state.loginLogs.length > 250) state.loginLogs = state.loginLogs.slice(0, 250);
-            syncToGoogleSheets(true);
-        }
+function recordLoginActivity(user, keterangan = 'Login Berhasil') {
+    const now = new Date();
+    const roleLabel = isAdminUser(user) ? (user.jabatan || 'Pengurus / Admin') : 'Alumni';
+    const entry = {
+        id: 'LOG-' + Date.now().toString().slice(-6),
+        waktu: formatIndonesianTimestamp(now),
+        username: user.username,
+        nama: user.nama,
+        angkatan: user.angkatan || '-',
+        perangkat: detectDeviceInfo(),
+        keterangan: `${keterangan} [${roleLabel}]`
+    };
 
-        function switchAuthTab(tab) {
-            const btnLogin = document.getElementById('tab-login');
-            const btnReg = document.getElementById('tab-register');
-            const formLogin = document.getElementById('form-login');
-            const formReg = document.getElementById('form-register');
-            if (tab === 'login') {
-                btnLogin.className = 'py-3.5 text-sm font-bold text-ocean-700 border-b-2 border-ocean-600 bg-white transition';
-                btnReg.className = 'py-3.5 text-sm font-semibold text-slate-500 hover:text-ocean-700 transition';
-                formLogin.classList.remove('hidden');
-                formReg.classList.add('hidden');
-            } else {
-                btnReg.className = 'py-3.5 text-sm font-bold text-teal-700 border-b-2 border-teal-600 bg-white transition';
-                btnLogin.className = 'py-3.5 text-sm font-semibold text-slate-500 hover:text-ocean-700 transition';
-                formReg.classList.remove('hidden');
-                formLogin.classList.add('hidden');
-            }
-        }
+    state.loginLogs.unshift(entry);
+    if (state.loginLogs.length > 250) state.loginLogs = state.loginLogs.slice(0, 250);
+    syncToGoogleSheets(true);
+}
 
-        function togglePassword(inputId) {
-            const input = document.getElementById(inputId);
-            input.type = input.type === 'password' ? 'text' : 'password';
-        }
+// ==========================================
+// AUTO LOGOUT SAAT TIDAK AKTIF (3 MENIT)
+// ==========================================
+const AUTO_LOGOUT_MS = 3 * 60 * 1000;
+let autoLogoutTimer = null;
 
-        function handleLogin(e) {
-            e.preventDefault();
-            const username = document.getElementById('login-username').value.trim();
-            const password = document.getElementById('login-password').value.trim();
-            const foundUser = state.alumni.find(u => u.username.toLowerCase() === username.toLowerCase() && String(u.password) === password);
-            if (!foundUser) return showToast('Username atau Password salah!', 'error');
-            state.currentUser = foundUser;
-            localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(foundUser));
-            recordLoginActivity(foundUser, isAdminUser(foundUser) ? 'Login Pengurus/Admin' : 'Login Berhasil');
-            showToast(`Selamat datang, ${foundUser.nama}!`, 'success');
-            showMainApp();
+function clearAutoLogoutTimer() {
+    if (autoLogoutTimer) {
+        clearTimeout(autoLogoutTimer);
+        autoLogoutTimer = null;
+    }
+}
+
+function resetAutoLogoutTimer() {
+    clearAutoLogoutTimer();
+    if (!state.currentUser) return;
+
+    autoLogoutTimer = setTimeout(() => {
+        if (!state.currentUser) return;
+        const activeUser = state.currentUser;
+        recordLoginActivity(activeUser, 'Auto-Logout Tidak Aktif (3 Menit)');
+        state.currentUser = null;
+        localStorage.removeItem(STORAGE_KEYS.SESSION);
+        if (typeof showToast === 'function') {
+            showToast('Sesi berakhir otomatis karena tidak ada aktivitas.', 'warning');
         }
+        if (typeof showAuthView === 'function') {
+            showAuthView();
+        } else {
+            location.reload();
+        }
+    }, AUTO_LOGOUT_MS);
+}
+
+function initAutoLogoutWatcher() {
+    const events = ['mousemove', 'mousedown', 'keydown', 'click', 'scroll', 'touchstart'];
+    events.forEach((evt) => {
+        window.addEventListener(evt, resetAutoLogoutTimer, { passive: true });
+    });
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && state.currentUser) {
+            resetAutoLogoutTimer();
+        }
+    });
+}
+initAutoLogoutWatcher();
+
+// ==========================================
+// KONFIRMASI USERNAME GANDA (SAAT SIMPAN/DAFTAR)
+// ==========================================
+function confirmDuplicateUsernameIfNeeded(username, excludeId = null) {
+    const clean = String(username || '').trim().toLowerCase();
+    if (!clean) return true;
+
+    const exists = (state.alumni || []).some((u) => {
+        const sameUsername = String(u.username || '').trim().toLowerCase() === clean;
+        const notSelf = excludeId === null || excludeId === '' || String(u.id) !== String(excludeId);
+        return sameUsername && notSelf;
+    });
+
+    if (!exists) return true;
+    return window.confirm(`Username "${username.trim()}" sudah digunakan pada data lain. Tetap lanjutkan?`);
+}
+
+// ==========================================
+// LOGIN + DETEKSI PASSWORD SALAH & LOCKOUT
+// ==========================================
+const MAX_WRONG_PW = 3;
+const PW_LOCK_MS = 60 * 1000;
+
+function getPwLockInfo(username) {
+    const key = 'pw_lock_' + String(username || '').trim().toLowerCase();
+    try {
+        return JSON.parse(localStorage.getItem(key)) || { count: 0, until: 0 };
+    } catch (_) {
+        return { count: 0, until: 0 };
+    }
+}
+
+function setPwLockInfo(username, data) {
+    const key = 'pw_lock_' + String(username || '').trim().toLowerCase();
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
+function clearPwLockInfo(username) {
+    const key = 'pw_lock_' + String(username || '').trim().toLowerCase();
+    localStorage.removeItem(key);
+}
+
+function switchAuthTab(tab) {
+    const btnLogin = document.getElementById('tab-login');
+    const btnReg = document.getElementById('tab-register');
+    const formLogin = document.getElementById('form-login');
+    const formReg = document.getElementById('form-register');
+    if (tab === 'login') {
+        btnLogin.className = 'py-3.5 text-sm font-bold text-ocean-700 border-b-2 border-ocean-600 bg-white transition';
+        btnReg.className = 'py-3.5 text-sm font-semibold text-slate-500 hover:text-ocean-700 transition';
+        formLogin.classList.remove('hidden');
+        formReg.classList.add('hidden');
+    } else {
+        btnReg.className = 'py-3.5 text-sm font-bold text-teal-700 border-b-2 border-teal-600 bg-white transition';
+        btnLogin.className = 'py-3.5 text-sm font-semibold text-slate-500 hover:text-ocean-700 transition';
+        formReg.classList.remove('hidden');
+        formLogin.classList.add('hidden');
+    }
+}
+
+function togglePassword(inputId) {
+    const input = document.getElementById(inputId);
+    input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+function handleLogin(e) {
+    e.preventDefault();
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value.trim();
+
+    const now = Date.now();
+    const lockInfo = getPwLockInfo(username);
+    if (lockInfo.until && now < lockInfo.until) {
+        const sisa = Math.ceil((lockInfo.until - now) / 1000);
+        return showToast(`Terlalu banyak password salah. Coba lagi dalam ${sisa} detik.`, 'error');
+    }
+
+    const userByUsername = state.alumni.find(
+        (u) => String(u.username || '').toLowerCase() === username.toLowerCase()
+    );
+
+    if (!userByUsername) {
+        return showToast('Username tidak ditemukan!', 'error');
+    }
+
+    if (String(userByUsername.password) !== password) {
+        const nextCount = (lockInfo.until && now >= lockInfo.until ? 0 : lockInfo.count) + 1;
+        if (nextCount >= MAX_WRONG_PW) {
+            setPwLockInfo(username, { count: nextCount, until: now + PW_LOCK_MS });
+            return showToast(`Password salah ${MAX_WRONG_PW} kali! Dikunci sementara ${PW_LOCK_MS / 1000} detik.`, 'error');
+        }
+        setPwLockInfo(username, { count: nextCount, until: 0 });
+        return showToast(`Password salah! Sisa percobaan: ${MAX_WRONG_PW - nextCount} kali.`, 'error');
+    }
+
+    clearPwLockInfo(username);
+    state.currentUser = userByUsername;
+    localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(userByUsername));
+    recordLoginActivity(userByUsername, isAdminUser(userByUsername) ? 'Login Pengurus/Admin' : 'Login Berhasil');
+    showToast(`Selamat datang, ${userByUsername.nama}!`, 'success');
+    showMainApp();
+    resetAutoLogoutTimer();
+}
 
     async function handleRegister(e) {
     e.preventDefault();
@@ -1947,6 +2074,237 @@ function overwriteSheet(sheet, headers, dataArray) {
     await syncToGoogleSheets(false);
     showToast('Pendaftaran berhasil! Silakan lengkapi profil Anda.', 'success');
     showMainApp();
+
+var ALUMNI_HEADERS = [
+  "id", "username", "password", "role", "isPrimaryAdmin", "jabatan",
+  "nama", "angkatan", "hp", "pekerjaan", "ikutIuran", "desa",
+  "kecamatan", "kabkota", "provinsi", "alamat", "lat", "lng",
+  "pasangan", "jmlAnak", "namaAnak", "updatedAt"
+];
+
+var IURAN_HEADERS = [
+  "id", "tanggal", "kategori", "alumniId", "namaPenerima",
+  "bulan", "tahun", "nominal", "keterangan"
+];
+
+var SANTUNAN_HEADERS = [
+  "id", "tanggal", "kategori", "namaPenerima", "nominal", "keterangan"
+];
+
+var LOG_HEADERS = [
+  "id", "waktu", "username", "nama", "angkatan", "perangkat", "keterangan"
+];
+
+function doGet(e) {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheetAlumni = getOrCreateSheet(ss, "Alumni", ALUMNI_HEADERS);
+    var sheetIuran = getOrCreateSheet(ss, "Iuran", IURAN_HEADERS);
+    var sheetSantunan = getOrCreateSheet(ss, "Santunan", SANTUNAN_HEADERS);
+    var sheetLogs = getOrCreateSheet(ss, "Log_Login", LOG_HEADERS);
+
+    var alumniData = sheetToObjects(sheetAlumni);
+    var iuranData = sheetToObjects(sheetIuran).map(function(r) {
+      r.jenis = "MASUK";
+      return r;
+    });
+    var santunanData = sheetToObjects(sheetSantunan).map(function(r) {
+      r.jenis = "KELUAR";
+      r.alumniId = "SANTUNAN";
+      return r;
+    });
+    var logsData = sheetToObjects(sheetLogs);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        status: "success",
+        alumni: alumniData,
+        transaksi: iuranData.concat(santunanData),
+        loginLogs: logsData
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        status: "error",
+        message: err && err.message ? err.message : String(err)
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  var hasLock = false;
+
+  try {
+    hasLock = lock.tryLock(15000);
+    if (!hasLock) {
+      return ContentService
+        .createTextOutput(JSON.stringify({
+          status: "error",
+          message: "Server sedang sibuk memproses permintaan lain. Coba beberapa saat lagi."
+        }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var rawBody = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
+    var payload = JSON.parse(rawBody);
+
+    var sheetAlumni = getOrCreateSheet(ss, "Alumni", ALUMNI_HEADERS);
+    var sheetIuran = getOrCreateSheet(ss, "Iuran", IURAN_HEADERS);
+    var sheetSantunan = getOrCreateSheet(ss, "Santunan", SANTUNAN_HEADERS);
+    var sheetLogs = getOrCreateSheet(ss, "Log_Login", LOG_HEADERS);
+
+    if (payload.action === "HEARTBEAT") {
+      var onlineCount = updateAndCountOnlineUsers(payload.sessionId, payload.user);
+      return ContentService
+        .createTextOutput(JSON.stringify({
+          status: "success",
+          action: "HEARTBEAT",
+          onlineCount: onlineCount
+        }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (payload.action === "SYNC_ALL") {
+      var transaksiList = Array.isArray(payload.transaksi) ? payload.transaksi : [];
+      var iuranList = transaksiList.filter(function(t) { return t.jenis === "MASUK"; });
+      var santunanList = transaksiList.filter(function(t) { return t.jenis === "KELUAR"; });
+
+      overwriteSheet(sheetAlumni, ALUMNI_HEADERS, payload.alumni || []);
+      overwriteSheet(sheetIuran, IURAN_HEADERS, iuranList);
+      overwriteSheet(sheetSantunan, SANTUNAN_HEADERS, santunanList);
+
+      if (payload.loginLogs !== undefined) {
+        overwriteSheet(sheetLogs, LOG_HEADERS, payload.loginLogs || []);
+      }
+
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: "success", action: "SYNC_ALL" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (payload.action === "LOG_EVENT" && payload.entry) {
+      var row = payload.entry;
+      var eventLabel = row.event || "";
+      var detailLabel = row.detail || "";
+      var gabunganKeterangan = eventLabel && detailLabel
+        ? "[" + eventLabel + "] " + detailLabel
+        : (eventLabel || detailLabel);
+
+      sheetLogs.appendRow([
+        row.id || ("LOG-" + Date.now()),
+        row.waktu || row.timestamp || new Date().toISOString(),
+        row.username || "",
+        row.nama || "",
+        row.angkatan || "",
+        row.perangkat || "",
+        row.keterangan || gabunganKeterangan
+      ]);
+
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: "success", action: "LOG_EVENT" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "ignored", reason: "unknown action" }))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        status: "error",
+        message: err && err.message ? err.message : String(err)
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    if (hasLock) {
+      lock.releaseLock();
+    }
+  }
+}
+
+function updateAndCountOnlineUsers(sessionId, userInfo) {
+  var cache = CacheService.getScriptCache();
+  var now = Date.now();
+  var ACTIVE_WINDOW_MS = 65000;
+
+  var raw = cache.get("ONLINE_SESSIONS");
+  var sessions = {};
+  if (raw) {
+    try {
+      sessions = JSON.parse(raw);
+    } catch (e) {
+      sessions = {};
+    }
+  }
+
+  var cleaned = {};
+  Object.keys(sessions).forEach(function(key) {
+    if (now - sessions[key].lastSeen <= ACTIVE_WINDOW_MS) {
+      cleaned[key] = sessions[key];
+    }
+  });
+
+  if (sessionId) {
+    cleaned[sessionId] = {
+      lastSeen: now,
+      nama: (userInfo && userInfo.nama) ? userInfo.nama : "Pengunjung",
+      role: (userInfo && userInfo.role) ? userInfo.role : "guest"
+    };
+  }
+
+  var activeCount = Object.keys(cleaned).length;
+  cache.put("ONLINE_SESSIONS", JSON.stringify(cleaned), 300);
+  return activeCount;
+}
+
+function getOrCreateSheet(ss, name, headers) {
+  var sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    sheet = ss.insertSheet(name);
+    sheet.appendRow(headers);
+    sheet.getRange(1, 1, 1, headers.length)
+      .setFontWeight("bold")
+      .setBackground("#0c4a6e")
+      .setFontColor("#ffffff");
+  }
+  return sheet;
+}
+
+function sheetToObjects(sheet) {
+  var rows = sheet.getDataRange().getValues();
+  if (rows.length <= 1) return [];
+  var headers = rows[0];
+  var result = [];
+  for (var i = 1; i < rows.length; i++) {
+    var obj = {};
+    for (var j = 0; j < headers.length; j++) {
+      obj[headers[j]] = rows[i][j];
+    }
+    result.push(obj);
+  }
+  return result;
+}
+
+function overwriteSheet(sheet, headers, dataArray) {
+  sheet.clearContents();
+  sheet.appendRow(headers);
+  sheet.getRange(1, 1, 1, headers.length)
+    .setFontWeight("bold")
+    .setBackground("#0c4a6e")
+    .setFontColor("#ffffff");
+  if (!dataArray || dataArray.length === 0) return;
+  var rows = dataArray.map(function(item) {
+    return headers.map(function(h) {
+      return (item[h] !== undefined && item[h] !== null) ? item[h] : "";
+    });
+  });
+  sheet.getRange(2, 1, rows.length, headers.length).setValues(rows);
+}
     switchSection('profil');
 }
 
