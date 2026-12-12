@@ -2332,7 +2332,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             autoLogoutTimer = setTimeout(() => {
                 if (!state.currentUser) return;
                 const activeUser = state.currentUser;
-                recordLoginActivity(activeUser, 'Auto-Logout Tidak Aktif (3 Menit)');
+                recordLoginActivity(activeUser, 'Auto-Logout Tidak Aktif (10 Menit)');
                 state.currentUser = null;
                 localStorage.removeItem(STORAGE_KEYS.SESSION);
                 document.getElementById('app-view').classList.add('hidden');
