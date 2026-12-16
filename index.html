@@ -34,6 +34,15 @@
     <style>
         .ocean-gradient { background: linear-gradient(135deg, #082f49 0%, #0369a1 55%, #0f766e 100%); }
         @media print { .no-print { display: none !important; } }
+@media print {
+    body > *:not(#print-laporan-area) {
+        display: none !important;
+    }
+    #print-laporan-area {
+        display: block !important;
+        width: 100%;
+    }
+}
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased selection:bg-ocean-200 selection:text-ocean-950">
@@ -428,11 +437,9 @@
             <div class="p-4 m-4 rounded-2xl bg-ocean-900/60 border border-ocean-800/80 text-xs">
                 <div class="flex items-center justify-between mb-1.5">
                     <span class="font-semibold text-ocean-200">Server Pusat</span>
-                    <span id="sidebar-sync-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300">Demo Lokal</span>
+                    <span id="sidebar-sync-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300">Online</span>
                 </div>
-                <p id="sidebar-sync-desc" class="text-[11px] text-ocean-300 leading-relaxed mb-2.5">
-                    Pasang GOOGLE_SCRIPT_URL di kode agar otomatis sinkron di semua perangkat.
-                </p>
+                
                 <button type="button" onclick="syncFromGoogleSheets(true)" class="w-full py-2 px-3 bg-ocean-800 hover:bg-ocean-700 text-white rounded-xl font-semibold transition flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-rotate"></i> Sinkronkan Ulang Data
                 </button>
@@ -509,12 +516,9 @@
                     <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <h2 class="font-display font-bold text-base text-slate-800">Ringkasan Kas &amp; Transparansi Dana Sosial</h2>
-                            <p class="text-xs text-slate-500">Iuran wajib Rp10.000/bulan &bull; Santunan Meninggal &amp; Rawat Inap (Min. 3 Hari)</p>
+                            
                         </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="switchSection('matriks')" class="px-3.5 py-2 bg-ocean-700 hover:bg-ocean-800 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-table-cells"></i> Buka Matriks Jan–Des
-                            </button>
+                        
                             <button type="button" onclick="exportKasRekapCSV()" class="px-3.5 py-2 bg-ocean-50 hover:bg-ocean-100 text-ocean-800 border border-ocean-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
                                 <i class="fa-solid fa-file-csv text-ocean-600"></i> Ekspor Rekap Kas (CSV)
                             </button>
@@ -525,6 +529,12 @@
                                 <button type="button" onclick="openModal('modal-santunan')" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5">
                                     <i class="fa-solid fa-hand-holding-heart"></i> Catat Santunan
                                 </button>
+<div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="openCetakLaporanModal()"
+    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-ocean-950 font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+    <i class="fa-solid fa-print"></i>
+    <span>Cetak Laporan Kas / Donasi</span>
+</button>
                             </div>
                         </div>
                     </div>
@@ -1816,6 +1826,70 @@ function overwriteSheet(sheet, headers, dataArray) {
             </form>
         </div>
     </div>
+<!-- Modal Cetak Laporan -->
+<div id="cetak-laporan-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 print:hidden">
+    <div class="bg-ocean-900 border border-white/15 rounded-2xl w-full max-w-lg text-slate-100 shadow-2xl overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
+            <h3 class="font-bold text-sm sm:text-base text-amber-400 flex items-center gap-2">
+                <i class="fa-solid fa-file-lines"></i> Cetak Laporan Keuangan DPP IKA-SPD
+            </h3>
+            <button type="button" onclick="closeCetakLaporanModal()" class="text-slate-300 hover:text-white text-lg leading-none cursor-pointer">&times;</button>
+        </div>
+
+        <form id="form-cetak-laporan" onsubmit="renderPreviewLaporan(event)" class="p-5 space-y-4 text-xs sm:text-sm">
+            <div>
+                <label class="block font-semibold text-slate-200 mb-1.5">Jenis Laporan</label>
+                <select id="lap-jenis" class="w-full rounded-xl bg-ocean-950 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+                    <option value="semua">Rekap Dana Masuk &amp; Keluar</option>
+                    <option value="masuk">Laporan Dana Masuk (Iuran / Donasi)</option>
+                    <option value="keluar">Laporan Dana Keluar (Penyaluran Tali Kasih)</option>
+                </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block font-semibold text-slate-200 mb-1.5">Periode Laporan</label>
+                    <select id="lap-periode" onchange="updateRentangPeriode()" class="w-full rounded-xl bg-ocean-950 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+                        <option value="bulanan">Bulanan</option>
+                        <option value="triwulan">Triwulan</option>
+                        <option value="semester">Semester</option>
+                        <option value="tahunan" selected>Tahunan</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-slate-200 mb-1.5">Tahun</label>
+                    <input type="number" id="lap-tahun" value="2027" min="2020" max="2099"
+                        class="w-full rounded-xl bg-ocean-950 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+                </div>
+            </div>
+
+            <div id="wrap-subperiode">
+                <label id="label-subperiode" class="block font-semibold text-slate-200 mb-1.5">Bagian Periode</label>
+                <select id="lap-subperiode" class="w-full rounded-xl bg-ocean-950 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400"></select>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-white/10">
+                <button type="button" onclick="closeCetakLaporanModal()"
+                    class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-semibold cursor-pointer">
+                    Batal
+                </button>
+                <button type="submit"
+                    class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-ocean-950 font-bold cursor-pointer">
+                    Tampilkan &amp; Cetak
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Wadah Hasil Cetak (Tampil saat dicetak via window.print()) -->
+<div id="print-laporan-area" class="hidden print:block bg-white text-black p-8 font-sans"></div>
+
+
+
+
+
 
     <script>
         let pendingAdminConfirmAction = null;
@@ -2181,26 +2255,45 @@ function overwriteSheet(sheet, headers, dataArray) {
             if (document.getElementById('filter-tahun-iuran')) document.getElementById('filter-tahun-iuran').value = String(nowObj.getFullYear());
             if (document.getElementById('matriks-tahun-select')) document.getElementById('matriks-tahun-select').value = String(nowObj.getFullYear());
 
-            document.getElementById('current-date-display').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            const dateEl = document.getElementById('current-date-display');
+            if (dateEl) {
+                dateEl.textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            }
             renderWiseQuote();
             updateSyncStatusUI();
 
             if (isCloudConfigured()) {
                 const loader = document.getElementById('global-sync-loader');
-                loader.classList.remove('hidden');
+                if (loader) loader.classList.remove('hidden');
                 await syncFromGoogleSheets(false);
-                loader.classList.add('hidden');
+                if (loader) loader.classList.add('hidden');
+                window.dataTransaksi = Array.isArray(state.transaksi) ? state.transaksi : [];
             }
 
             const savedSession = localStorage.getItem(STORAGE_KEYS.SESSION);
             if (savedSession) {
-                const parsedUser = JSON.parse(savedSession);
-                const freshUser = state.alumni.find(u => u.id === parsedUser.id);
-                if (freshUser) {
-                    state.currentUser = freshUser;
-                    showMainApp();
-                    resetAutoLogoutTimer();
-                    return;
+                try {
+                    const parsedSession = JSON.parse(savedSession);
+                    const sessionUser = parsedSession && parsedSession.user ? parsedSession.user : parsedSession;
+                    const targetId = sessionUser && sessionUser.id !== undefined ? String(sessionUser.id).trim() : '';
+
+                    if (targetId) {
+                        const freshUser = state.alumni.find(u => u && String(u.id).trim() === targetId) || sessionUser;
+                        if (freshUser) {
+                            state.currentUser = freshUser;
+                            localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({
+                                user: freshUser,
+                                savedAt: Date.now()
+                            }));
+                            showMainApp();
+                            if (typeof resetAutoLogoutTimer === 'function') {
+                                resetAutoLogoutTimer();
+                            }
+                            return;
+                        }
+                    }
+                } catch (err) {
+                    localStorage.removeItem(STORAGE_KEYS.SESSION);
                 }
             }
 
@@ -2212,6 +2305,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             localStorage.setItem(STORAGE_KEYS.ALUMNI, JSON.stringify(state.alumni));
             localStorage.setItem(STORAGE_KEYS.TRANSAKSI, JSON.stringify(state.transaksi));
             localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(state.loginLogs));
+            window.dataTransaksi = Array.isArray(state.transaksi) ? state.transaksi : [];
         }
 
         function updateSyncStatusUI() {
@@ -2239,25 +2333,26 @@ function overwriteSheet(sheet, headers, dataArray) {
         }
 
         async function syncToGoogleSheets(silent = false) {
-            saveLocalData();
-            if (!isCloudConfigured()) return;
-            try {
-                await fetch(GOOGLE_SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        action: 'SYNC_ALL',
-                        alumni: state.alumni,
-                        transaksi: state.transaksi,
-                        loginLogs: state.loginLogs
-                    })
-                });
-                if (!silent) showToast('Data tersimpan & disinkronkan ke Google Spreadsheet!', 'success');
-            } catch (err) {
-                if (!silent) showToast('Tersimpan lokal. Gagal mengirim ke server pusat.', 'warning');
-            }
-        }
+    saveLocalData();
+    window.dataTransaksi = Array.isArray(state.transaksi) ? state.transaksi : [];
+    if (!isCloudConfigured()) return;
+    try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                action: 'SYNC_ALL',
+                alumni: state.alumni,
+                transaksi: state.transaksi,
+                loginLogs: state.loginLogs
+            })
+        });
+        if (!silent) showToast('Data tersimpan & disinkronkan ke Google Spreadsheet!', 'success');
+    } catch (err) {
+        if (!silent) showToast('Tersimpan lokal. Gagal mengirim ke server pusat.', 'warning');
+    }
+}
 
         async function syncFromGoogleSheets(showNotification = true) {
             if (!isCloudConfigured()) {
@@ -3855,6 +3950,257 @@ function fallbackCopy(text, callback) {
         document.body.removeChild(tempInput);
     }
 }
+
+const OPSI_SUBPERIODE = {
+    bulanan: [
+        { val: '01', label: 'Januari' }, { val: '02', label: 'Februari' },
+        { val: '03', label: 'Maret' }, { val: '04', label: 'April' },
+        { val: '05', label: 'Mei' }, { val: '06', label: 'Juni' },
+        { val: '07', label: 'Juli' }, { val: '08', label: 'Agustus' },
+        { val: '09', label: 'September' }, { val: '10', label: 'Oktober' },
+        { val: '11', label: 'November' }, { val: '12', label: 'Desember' }
+    ],
+    triwulan: [
+        { val: 'TW1', label: 'Triwulan I (Jan – Mar)' },
+        { val: 'TW2', label: 'Triwulan II (Apr – Jun)' },
+        { val: 'TW3', label: 'Triwulan III (Jul – Sep)' },
+        { val: 'TW4', label: 'Triwulan IV (Okt – Des)' }
+    ],
+    semester: [
+        { val: 'S1', label: 'Semester I (Jan – Jun)' },
+        { val: 'S2', label: 'Semester II (Jul – Des)' }
+    ],
+    tahunan: []
+};
+
+function openCetakLaporanModal() {
+    updateRentangPeriode();
+    const modal = document.getElementById('cetak-laporan-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+}
+
+function closeCetakLaporanModal() {
+    const modal = document.getElementById('cetak-laporan-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+}
+
+function updateRentangPeriode() {
+    const periode = document.getElementById('lap-periode').value;
+    const wrap = document.getElementById('wrap-subperiode');
+    const select = document.getElementById('lap-subperiode');
+    const label = document.getElementById('label-subperiode');
+
+    const items = OPSI_SUBPERIODE[periode] || [];
+    if (items.length === 0) {
+        wrap.classList.add('hidden');
+        select.innerHTML = '';
+        return;
+    }
+
+    wrap.classList.remove('hidden');
+    label.textContent = `Pilih ${periode.charAt(0).toUpperCase() + periode.slice(1)}`;
+    select.innerHTML = items.map(it => `<option value="${it.val}">${it.label}</option>`).join('');
+}
+
+
+
+// 1. Pastikan saat menerima respons fetch dari Apps Script, Anda menyimpan:
+// window.dataTransaksi = result.transaksi || [];
+
+function parseAngkaNominal(raw) {
+    if (typeof raw === 'number') return isFinite(raw) ? raw : 0;
+    const cleaned = String(raw ?? '').replace(/[^\d-]/g, '');
+    const num = Number(cleaned);
+    return isFinite(num) ? num : 0;
+}
+
+function formatRupiah(angka) {
+    return 'Rp ' + Number(angka || 0).toLocaleString('id-ID');
+}
+
+function ambilBulanTahun(item) {
+    // Prioritaskan kolom bulan & tahun eksplisit jika ada (umum pada sheet Iuran)
+    const b = parseInt(item.bulan, 10);
+    const t = parseInt(item.tahun, 10);
+    if (!isNaN(b) && b >= 1 && b <= 12 && !isNaN(t)) {
+        return { bulan: b, tahun: t };
+    }
+
+    // Jika tidak ada (misalnya pada sheet Santunan), ambil dari kolom tanggal
+    if (!item.tanggal) return null;
+    const d = new Date(item.tanggal);
+    if (!isNaN(d)) {
+        return { bulan: d.getMonth() + 1, tahun: d.getFullYear() };
+    }
+
+    const m = String(item.tanggal).trim().match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+    if (m) {
+        return { bulan: Number(m[2]), tahun: Number(m[3]) };
+    }
+    return null;
+}
+
+function cocokPeriodeItem(item, periode, tahunTarget, subVal) {
+    const bt = ambilBulanTahun(item);
+    if (!bt || bt.tahun !== Number(tahunTarget)) return false;
+
+    if (periode === 'tahunan') return true;
+    if (periode === 'bulanan') return bt.bulan === Number(subVal);
+    if (periode === 'triwulan') {
+        const mapTW = { TW1: [1, 2, 3], TW2: [4, 5, 6], TW3: [7, 8, 9], TW4: [10, 11, 12] };
+        return (mapTW[subVal] || []).includes(bt.bulan);
+    }
+    if (periode === 'semester') {
+        return subVal === 'S1' ? (bt.bulan >= 1 && bt.bulan <= 6) : (bt.bulan >= 7 && bt.bulan <= 12);
+    }
+    return true;
+}
+
+function formatTanggalTampil(raw) {
+    if (!raw) return '-';
+    const d = new Date(raw);
+    if (!isNaN(d)) {
+        return d.toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+    return String(raw);
+}
+
+function renderPreviewLaporan(e) {
+    e.preventDefault();
+
+    const jenis = document.getElementById('lap-jenis').value;
+    const periode = document.getElementById('lap-periode').value;
+    const tahun = document.getElementById('lap-tahun').value || new Date().getFullYear();
+    const subVal = document.getElementById('lap-subperiode').value;
+
+    const labelJenis = {
+        semua: 'LAPORAN REKAPITULASI DANA MASUK & KELUAR',
+        masuk: 'LAPORAN DANA MASUK (IURAN / DONASI)',
+        keluar: 'LAPORAN DANA KELUAR (PENYALURAN TALI KASIH)'
+    }[jenis];
+
+    const subItem = (OPSI_SUBPERIODE[periode] || []).find(x => x.val === subVal);
+    const labelPeriode = periode === 'tahunan'
+        ? `Tahunan — Tahun ${tahun}`
+        : `${periode.toUpperCase()} (${subItem ? subItem.label : ''}) — Tahun ${tahun}`;
+
+    // Ambil dari variabel state aplikasi Anda (sesuaikan jika nama variabel state Anda berbeda, mis. state.transaksi)
+    const semuaTransaksi = Array.isArray(window.dataTransaksi)
+        ? window.dataTransaksi
+        : (typeof state !== 'undefined' && Array.isArray(state.transaksi) ? state.transaksi : []);
+
+    const rowsMasuk = semuaTransaksi.filter(t => t.jenis === 'MASUK' && cocokPeriodeItem(t, periode, tahun, subVal));
+    const rowsKeluar = semuaTransaksi.filter(t => t.jenis === 'KELUAR' && cocokPeriodeItem(t, periode, tahun, subVal));
+
+    const totalMasuk = rowsMasuk.reduce((sum, t) => sum + parseAngkaNominal(t.nominal), 0);
+    const totalKeluar = rowsKeluar.reduce((sum, t) => sum + parseAngkaNominal(t.nominal), 0);
+
+    const buildRowsHtml = (list, tipe) => {
+        if (!list.length) {
+            return `<tr><td colspan="5" style="border:1px solid #cbd5e1;padding:8px;text-align:center;color:#64748b;">Belum ada data ${tipe} untuk periode ini.</td></tr>`;
+        }
+        return list.map((item, idx) => {
+            const uraian = [item.namaPenerima, item.kategori, item.keterangan].filter(Boolean).join(' — ') || '-';
+            return `
+                <tr>
+                    <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:center;">${idx + 1}</td>
+                    <td style="border:1px solid #cbd5e1;padding:6px 8px;">${formatTanggalTampil(item.tanggal)}</td>
+                    <td style="border:1px solid #cbd5e1;padding:6px 8px;">${uraian}</td>
+                    <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;">${formatRupiah(parseAngkaNominal(item.nominal))}</td>
+                </tr>
+            `;
+        }).join('');
+    };
+
+    const tabelMasukHtml = (jenis === 'masuk' || jenis === 'semua') ? `
+        <h4 style="margin:16px 0 6px;font-size:13px;font-weight:700;">A. Dana Masuk</h4>
+        <table style="width:100%;border-collapse:collapse;font-size:12px;">
+            <thead>
+                <tr style="background:#f1f5f9;">
+                    <th style="border:1px solid #cbd5e1;padding:6px 8px;width:40px;">No</th>
+                    <th style="border:1px solid #cbd5e1;padding:6px 8px;width:105px;">Tanggal</th>
+                    <th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:left;">Nama / Kategori / Keterangan</th>
+                    <th style="border:1px solid #cbd5e1;padding:6px 8px;width:130px;text-align:right;">Jumlah</th>
+                </tr>
+            </thead>
+            <tbody>${buildRowsHtml(rowsMasuk, 'dana masuk')}</tbody>
+            <tfoot>
+                <tr style="background:#f8fafc;font-weight:700;">
+                    <td colspan="3" style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;">Total Dana Masuk</td>
+                    <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;">${formatRupiah(totalMasuk)}</td>
+                </tr>
+            </tfoot>
+        </table>
+    ` : '';
+
+    const tabelKeluarHtml = (jenis === 'keluar' || jenis === 'semua') ? `
+        <h4 style="margin:16px 0 6px;font-size:13px;font-weight:700;">B. Dana Keluar</h4>
+        <table style="width:100%;border-collapse:collapse;font-size:12px;">
+            <thead>
+                <tr style="background:#f1f5f9;">
+                    <th style="border:1px solid #cbd5e1;padding:6px 8px;width:40px;">No</th>
+                    <th style="border:1px solid #cbd5e1;padding:6px 8px;width:105px;">Tanggal</th>
+                    <th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:left;">Penerima / Kategori / Keterangan</th>
+                    <th style="border:1px solid #cbd5e1;padding:6px 8px;width:130px;text-align:right;">Jumlah</th>
+                </tr>
+            </thead>
+            <tbody>${buildRowsHtml(rowsKeluar, 'dana keluar')}</tbody>
+            <tfoot>
+                <tr style="background:#f8fafc;font-weight:700;">
+                    <td colspan="3" style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;">Total Dana Keluar</td>
+                    <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;">${formatRupiah(totalKeluar)}</td>
+                </tr>
+            </tfoot>
+        </table>
+    ` : '';
+
+    const ringkasanSaldoHtml = (jenis === 'semua') ? `
+        <div style="margin-top:12px;padding:8px 12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:12px;display:flex;justify-content:space-between;font-weight:700;">
+            <span>Selisih / Saldo Periode Ini (Masuk - Keluar)</span>
+            <span>${formatRupiah(totalMasuk - totalKeluar)}</span>
+        </div>
+    ` : '';
+
+    const tanggalCetak = new Date().toLocaleDateString('id-ID', {
+        day: 'numeric', month: 'long', year: 'numeric'
+    });
+
+    const printArea = document.getElementById('print-laporan-area');
+    printArea.innerHTML = `
+        <div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:14px;">
+            <div style="font-size:15px;font-weight:800;letter-spacing:0.5px;">DPP IKATAN KELUARGA ALUMNI SEKOLAH PERIKANAN DUMAI (IKA-SPD)</div>
+            <div style="font-size:12px;font-weight:700;margin-top:4px;">${labelJenis}</div>
+            <div style="font-size:11px;color:#334155;margin-top:2px;">Periode: ${labelPeriode}</div>
+        </div>
+
+        ${tabelMasukHtml}
+        ${tabelKeluarHtml}
+        ${ringkasanSaldoHtml}
+
+        <div style="margin-top:36px;display:flex;justify-content:space-between;font-size:12px;">
+            <div style="width:45%;text-align:center;">
+                <div>Mengetahui,</div>
+                <div style="font-weight:700;">Ketua DPP IKA-SPD</div>
+                <div style="height:64px;"></div>
+                <div style="font-weight:700;text-decoration:underline;">DARMAWI</div>
+            </div>
+            <div style="width:45%;text-align:center;">
+                <div>Dumai, ${tanggalCetak}</div>
+                <div style="font-weight:700;">Bendahara DPP IKA-SPD</div>
+                <div style="height:64px;"></div>
+                <div style="font-weight:700;text-decoration:underline;">DWI MERDEKAWATI, M.H</div>
+            </div>
+        </div>
+    `;
+
+    closeCetakLaporanModal();
+    setTimeout(() => window.print(), 150);
+}
+
+
+
 
         window.onload = initApp;
     </script>
