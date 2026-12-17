@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kas Alumni Sekolah Perikanan - Dumai</title>
+    <title>Kas Alumni Sekolah Perikanan - Dumai (IKA SP-DUMAI)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,20 +33,16 @@
     </script>
     <style>
         .ocean-gradient { background: linear-gradient(135deg, #082f49 0%, #0369a1 55%, #0f766e 100%); }
-        @media print { .no-print { display: none !important; } }
-@media print {
-    body > *:not(#print-laporan-area) {
-        display: none !important;
-    }
-    #print-laporan-area {
-        display: block !important;
-        width: 100%;
-    }
-}
+        @media print {
+            .no-print { display: none !important; }
+            body > *:not(#print-laporan-area) { display: none !important; }
+            #print-laporan-area { display: block !important; width: 100%; }
+        }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased selection:bg-ocean-200 selection:text-ocean-950">
-    <!-- MODAL 6: JENDELA KONFIRMASI ADMIN/PENGURUS -->
+
+    <!-- MODAL KONFIRMASI ADMIN / PENGURUS -->
     <div id="modal-admin-confirm" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-[70] hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 transform transition-all">
             <div id="admin-confirm-header" class="bg-ocean-900 text-white px-6 py-4 flex items-center justify-between">
@@ -85,12 +81,14 @@
         </div>
     </div>
 
+    <!-- LOADER SINKRONISASI -->
     <div id="global-sync-loader" class="hidden fixed inset-0 bg-ocean-950/80 backdrop-blur-sm z-50 flex flex-col items-center justify-center text-white p-4">
         <div class="w-12 h-12 rounded-full border-4 border-ocean-400 border-t-amber-300 animate-spin mb-3"></div>
         <p class="font-display font-bold text-base">Menyinkronkan Data Pusat...</p>
         <p class="text-xs text-ocean-200 mt-1">Mohon tunggu sebentar</p>
     </div>
 
+    <!-- TOAST NOTIFICATIONS -->
     <div id="toast-container" class="fixed top-4 right-4 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- AUTHENTICATION VIEW Gambar Logo Depan -->
@@ -111,39 +109,34 @@
         <i class="fa-solid fa-anchor"></i>
     </div>
                         <div>
+
                             <h1 class="font-display font-extrabold text-base sm:text-lg leading-tight">IKA SP-DUMAI</h1>
                             <span class="text-xs text-ocean-300 font-medium">SUPP/SUPM/SMK PERIKANAN DUMAI</span>
                         </div>
                     </div>
 
                     <div class="mb-4">
-                        <h2 class="font-display text-center  sm:text-xl font-extrabold leading-snug text-white mb-1.5" >
-			DONASI TALI KASIH ALUMNI &amp; GURU                              
+                        <h2 class="font-display text-center text-base sm:text-xl font-extrabold leading-snug text-white mb-1.5">
+                            DONASI TALI KASIH ALUMNI &amp; GURU
                         </h2>
-                        
                     </div>
 
                     <div class="mt-3.5 bg-white/5 border border-white/15 rounded-xl p-4 space-y-2.5 text-xs sm:text-sm text-slate-100 backdrop-blur-sm">
                         <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
                             <h3 class="font-bold text-amber-400 uppercase tracking-wide text-xs flex items-center gap-1.5">
-                                <i class="fa-solid fa-hand-holding-heart"></i> INFORMASI RESMI IURAN KAS DANA SOSIAL TALI KASIH ALUMNI &amp; GURU
-
+                                <i class="fa-solid fa-hand-holding-heart"></i> INFORMASI RESMI IURAN KAS DANA SOSIAL TALI KASIH
                             </h3>
-                            
                         </div>
-
-                            </span>
                         <p class="text-[11px] text-slate-300 leading-relaxed">
                             Penerima manfaat: <strong class="text-white">Alumni, Suami/Istri, Anak Kandung (Pelajar), &amp; Guru</strong>.
                         </p>
-
                         <ul class="space-y-1.5 text-slate-200 text-xs pt-0.5">
                             <li class="flex items-start justify-between gap-3">
                                 <span class="leading-snug"><i class="fa-solid fa-circle-dot text-[10px] text-amber-400 mr-1.5"></i>Meninggal dunia</span>
                                 <span class="font-bold text-amber-300 whitespace-nowrap">Rp 2.000.000</span>
                             </li>
                             <li class="flex items-start justify-between gap-3">
-                                <span class="leading-snug"><i class="fa-solid fa-circle-dot text-[10px] text-amber-400 mr-1.5"></i>Sakit kronis/parah, kecelakaan, atau operasi besar lebih 3 hari rawat inap (non-melahirkan)</span>
+                                <span class="leading-snug"><i class="fa-solid fa-circle-dot text-[10px] text-amber-400 mr-1.5"></i>Sakit kronis/parah, kecelakaan, atau operasi besar &ge;3 hari rawat inap (non-melahirkan)</span>
                                 <span class="font-bold text-amber-300 whitespace-nowrap">Rp 1.500.000</span>
                             </li>
                             <li class="flex items-start justify-between gap-3">
@@ -151,29 +144,29 @@
                                 <span class="font-bold text-amber-300 whitespace-nowrap">Rp 1.500.000</span>
                             </li>
                             <li class="flex items-start justify-between gap-3">
-                                <span class="leading-snug"><i class="fa-solid fa-circle-dot text-[10px] text-amber-400 mr-1.5"></i>Sakit lainnya lebih 3 hari rawat inap</span>
+                                <span class="leading-snug"><i class="fa-solid fa-circle-dot text-[10px] text-amber-400 mr-1.5"></i>Sakit lainnya &ge;3 hari rawat inap</span>
                                 <span class="font-bold text-amber-300 whitespace-nowrap">Rp 750.000</span>
                             </li>
                             <li class="flex items-start justify-between gap-3">
-                                <span class="leading-snug"><i class="fa-solid fa-circle-dot text-[10px] text-amber-400 mr-1.5"></i>Alumni menikah </span>
+                                <span class="leading-snug"><i class="fa-solid fa-circle-dot text-[10px] text-amber-400 mr-1.5"></i>Alumni menikah</span>
                                 <span class="font-bold text-amber-300 whitespace-nowrap">Rp 500.000</span>
                             </li>
                         </ul>
                     </div>
 
-<div class="mt-3.5 bg-white/5 border border-white/15 rounded-xl p-4 space-y-3 text-xs sm:text-sm text-slate-100 backdrop-blur-sm">
+                    <div class="mt-3.5 bg-white/5 border border-white/15 rounded-xl p-4 space-y-3 text-xs sm:text-sm text-slate-100 backdrop-blur-sm">
                         <div>
                             <h3 class="font-bold text-amber-400 uppercase tracking-wide text-xs mb-2 flex items-center gap-1.5">
                                 <i class="fa-solid fa-users-gear"></i> Pengurus DPP IKA SUPP-SUPM-SMKP
                             </h3>
-                            <div class="space-y-0.5 text-slate-400 pl-1">
+                            <div class="space-y-1 text-slate-300 pl-1">
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="text-ocean-400">KETUA</span>
-                                    <span class="font-bold text-white text-right">DARMAWI</span>
+                                    <span class="text-ocean-300 text-xs">KETUA</span>
+                                    <span class="font-bold text-white text-right text-xs">DARMAWI</span>
                                 </div>
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="text-ocean-400">BENDAHARA</span>
-                                    <span class="font-bold text-white text-right">DWI MERDEKAWATI, M.H</span>
+                                    <span class="text-ocean-300 text-xs">BENDAHARA</span>
+                                    <span class="font-bold text-white text-right text-xs">DWI MERDEKAWATI, M.H</span>
                                 </div>
                             </div>
                         </div>
@@ -200,16 +193,12 @@
                                 </span>
                             </a>
                         </div>
-                    </div>				
-
-                          
- 
-                   
+                    </div>
                 </div>
 
                 <div class="relative z-10 mt-6 pt-4 border-t border-white/10 flex items-center gap-2 text-xs text-ocean-200">
                     <span id="auth-sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                    <span id="auth-sync-text"> Server Online</span>
+                    <span id="auth-sync-text">Server Online</span>
                 </div>
             </div>
 
@@ -258,8 +247,7 @@
 
                 <form id="form-register" onsubmit="handleRegister(event)" class="hidden space-y-4 max-h-[75vh] overflow-y-auto pr-1">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-
-			<div>
+                        <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Username *</label>
                             <input type="text" id="reg-username" required placeholder="Tanpa spasi"
                                 class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-ocean-500">
@@ -309,10 +297,6 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        
-                    </div>
-
                     <div class="border-t border-slate-200 pt-3.5 space-y-3">
                         <h3 class="font-display font-bold text-xs uppercase tracking-wider text-ocean-900 flex items-center gap-1.5">
                             <i class="fa-solid fa-location-dot text-ocean-600"></i> Alamat Domisili Lengkap
@@ -354,7 +338,7 @@
                             <div class="flex items-center gap-2">
                                 <input type="text" id="reg-maps-link"
                                     oninput="syncMapsLinkToCoordFields(this.value, 'reg-lat', 'reg-lng', 'reg-coord-status')"
-                                    placeholder="Tempel link Google Maps (contoh: https://www.google.com/maps/@1.6695,101.4478,16z)"
+                                    placeholder="Tempel link Google Maps"
                                     class="flex-1 min-w-0 px-3 py-2 bg-white border border-ocean-200 rounded-lg text-xs font-mono focus:outline-none focus:ring-2 focus:ring-ocean-500">
                                 <button type="button" onclick="openMapsInputLink('reg-maps-link')"
                                     class="px-3 py-2 bg-ocean-700 hover:bg-ocean-800 text-white font-bold rounded-lg text-xs shrink-0 transition flex items-center gap-1.5">
@@ -417,9 +401,10 @@
         <i class="fa-solid fa-anchor"></i>
     </div>
                 <div class="min-w-0">
+
                     <h1 class="font-display font-extrabold text-sm tracking-tight leading-tight truncate">IKA-SP DUMAI</h1>
                     <span class="text-[10px] text-ocean-300 font-medium block truncate">SUPP/SUPM/SMK PERIKANAN - DUMAI</span>
-                    <span class="text-[10px] text-ocean-300 font-medium block truncate">Kas Dana Sosial &amp; Data Keluarga Alumni</span>
+                    <span class="text-[10px] text-ocean-300 font-medium block truncate">Kas Dana Sosial &amp; Data Keluarga</span>
                 </div>
             </div>
 
@@ -434,11 +419,11 @@
             <nav id="desktop-nav" class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto"></nav>
 
             <div class="p-4 m-4 rounded-2xl bg-ocean-900/60 border border-ocean-800/80 text-xs">
-                <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center justify-between mb-1">
                     <span class="font-semibold text-ocean-200">Server Pusat</span>
                     <span id="sidebar-sync-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300">Online</span>
                 </div>
-                
+                <p id="sidebar-sync-desc" class="text-[10px] text-ocean-300 mb-2">Tersinkron otomatis dengan Server pusat.</p>
                 <button type="button" onclick="syncFromGoogleSheets(true)" class="w-full py-2 px-3 bg-ocean-800 hover:bg-ocean-700 text-white rounded-xl font-semibold transition flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-rotate"></i> Sinkronkan Ulang Data
                 </button>
@@ -466,19 +451,7 @@
  </div>
 
                 <div class="min-w-0">
-                    
-                    
-                    <span class="text-[10px] text-ocean-300 font-medium block truncate">Kas Dana Sosial &amp; Data Keluarga Alumni</span>
-                </div>
-            </div>
-
-
-
-
-               
-                <div class="min-w-0">
                     <h1 class="font-display font-extrabold text-sm tracking-tight leading-tight truncate">IKA-SP DUMAI</h1>
-<span class="text-[10px] text-ocean-300 font-medium block truncate">SUPP/SUPM/SMK PERIKANAN - DUMAI</span>
                     <span id="mobile-header-role" class="text-[10px] text-amber-300 font-semibold block truncate mt-0.5">Dashboard</span>
                 </div>
             </div>
@@ -515,9 +488,8 @@
                     <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <h2 class="font-display font-bold text-base text-slate-800">Ringkasan Kas &amp; Transparansi Dana Sosial</h2>
-                            
                         </div>
-                        
+                        <div class="flex flex-wrap items-center gap-2">
                             <button type="button" onclick="exportKasRekapCSV()" class="px-3.5 py-2 bg-ocean-50 hover:bg-ocean-100 text-ocean-800 border border-ocean-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
                                 <i class="fa-solid fa-file-csv text-ocean-600"></i> Ekspor Rekap Kas (CSV)
                             </button>
@@ -528,12 +500,11 @@
                                 <button type="button" onclick="openModal('modal-santunan')" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5">
                                     <i class="fa-solid fa-hand-holding-heart"></i> Catat Santunan
                                 </button>
-<div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="openCetakLaporanModal()"
-    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-ocean-950 font-bold text-xs sm:text-sm shadow transition cursor-pointer">
-    <i class="fa-solid fa-print"></i>
-    <span>Cetak Laporan</span>
-</button>
+                                <button type="button" onclick="openCetakLaporanModal()"
+                                    class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-ocean-950 font-bold text-xs shadow transition cursor-pointer">
+                                    <i class="fa-solid fa-print"></i>
+                                    <span>Cetak Laporan Kas</span>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -709,7 +680,7 @@
                     </div>
                 </section>
 
-                <!-- SECTION 2: PROFIL ALUMNI + ASAL DAERAH -->
+                <!-- SECTION 2: PROFIL ALUMNI -->
                 <section id="sec-profil" class="hidden space-y-6">
                     <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden max-w-3xl mx-auto">
                         <div class="ocean-gradient p-6 text-white">
@@ -800,7 +771,7 @@
                                     <div class="flex items-center gap-2">
                                         <input type="text" id="prof-maps-link"
                                             oninput="syncMapsLinkToCoordFields(this.value, 'prof-lat', 'prof-lng', 'prof-coord-status')"
-                                            placeholder="Tempel link Google Maps (contoh: https://www.google.com/maps/@1.6695,101.4478,16z)"
+                                            placeholder="Tempel link Google Maps"
                                             class="flex-1 min-w-0 px-3.5 py-2.5 bg-white border border-ocean-200 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-ocean-500">
                                         <button type="button" onclick="openMapsInputLink('prof-maps-link')"
                                             class="px-3.5 py-2.5 bg-ocean-700 hover:bg-ocean-800 text-white font-bold rounded-xl text-xs shrink-0 transition flex items-center gap-1.5">
@@ -848,11 +819,9 @@
                 <section id="sec-alumni" class="hidden space-y-6">
                     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                            <div>
-                                <h3 class="font-display font-bold text-sm text-slate-800 flex items-center gap-2">
-                                    <i class="fa-solid fa-hand-holding-dollar text-emerald-600"></i> Rekapan Kepesertaan Iuran Dana Kas Sosial
-                                </h3>
-                            </div>
+                            <h3 class="font-display font-bold text-sm text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-hand-holding-dollar text-emerald-600"></i> Rekapan Kepesertaan Iuran Dana Kas Sosial
+                            </h3>
                             <div class="flex flex-wrap items-center gap-2">
                                 <button type="button" onclick="selectIuranStatusFilter('ALL')" id="btn-filter-iuran-ALL" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-ocean-700 text-white border-ocean-700">
                                     Semua (<span id="count-iuran-all">0</span>)
@@ -917,9 +886,7 @@
 
                     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                         <div class="p-5 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <div>
-                                <h3 class="font-display font-bold text-base text-slate-800">Daftar Nama Alumni &amp; Anggota Keluarga</h3>
-                            </div>
+                            <h3 class="font-display font-bold text-base text-slate-800">Daftar Nama Alumni &amp; Anggota Keluarga</h3>
                             <div class="flex flex-wrap items-center gap-2">
                                 <input type="text" id="search-alumni" onkeyup="renderAlumniTable()" placeholder="Cari nama / asal daerah / kota..." class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
                                 <select id="filter-kabkota" onchange="renderAlumniTable()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700"><option value="ALL">Semua Kabupaten/Kota</option></select>
@@ -963,7 +930,7 @@
                         <div id="maps-region-pills" class="flex flex-wrap gap-2"></div>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <span id="maps-active-filter-label" class="text-xs font-bold text-slate-700">Menampilkan Semua Wilayah</span>
-                            <div class="flex gap-2">
+                            <div class="flex flex-wrap gap-2">
                                 <select id="maps-tile-style" onchange="changeMapTileStyle(this.value)" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
                                     <option value="voyager">Satelit (Esri)</option>
                                     <option value="positron">Terang (Gray Canvas)</option>
@@ -1008,7 +975,7 @@
                         </div>
                     </div>
 
-                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider border-b border-slate-200">
@@ -1215,331 +1182,11 @@
                                         Salin Kode Code.gs
                                     </button>
                                 </div>
-                                <pre id="gas-code-block" class="bg-slate-900 text-emerald-300 p-4 rounded-b-2xl text-xs font-mono overflow-x-auto leading-relaxed max-h-96">var ALUMNI_HEADERS = [
-  "id", "username", "password", "role", "isPrimaryAdmin", "jabatan",
-  "nama", "angkatan", "asaldaerah", "hp", "pekerjaan", "ikutIuran",
-  "desa", "kecamatan", "kabkota", "provinsi", "alamat",
-  "lat", "lng", "pasangan", "jmlAnak", "namaAnak", "updatedAt"
-];
-
-var IURAN_HEADERS = [
-  "id", "tanggal", "kategori", "alumniId", "namaPenerima",
-  "bulan", "tahun", "nominal", "keterangan"
-];
-
-var SANTUNAN_HEADERS = [
-  "id", "tanggal", "kategori", "namaPenerima", "nominal", "keterangan"
-];
-
-var LOG_HEADERS = [
-  "id", "waktu", "username", "nama", "angkatan", "perangkat", "keterangan"
-];
-
-function jsonResponse(obj) {
-  return ContentService
-    .createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function normalizeIuranKey(alumniId, bulan, tahun) {
-  var aid = String(alumniId || "").trim().toLowerCase();
-  var m = parseInt(bulan, 10);
-  var y = parseInt(tahun, 10);
-  if (!aid || isNaN(m) || isNaN(y) || m &lt; 1 || m &gt; 12) return "";
-  return aid + "|" + y + "|" + m;
-}
-
-function hasDuplicateIuranRow(sheetIuran, alumniId, bulan, tahun, excludeId) {
-  var targetKey = normalizeIuranKey(alumniId, bulan, tahun);
-  if (!targetKey) return null;
-
-  var existing = sheetToObjects(sheetIuran);
-  for (var i = 0; i &lt; existing.length; i++) {
-    var row = existing[i];
-    if (excludeId &amp;&amp; String(row.id || "").trim() === String(excludeId).trim()) continue;
-    var rowKey = normalizeIuranKey(row.alumniId, row.bulan, row.tahun);
-    if (rowKey === targetKey) {
-      return row;
-    }
-  }
-  return null;
-}
-
-function dedupeIuranRows(iuranList) {
-  if (!Array.isArray(iuranList)) return [];
-  var seen = {};
-  var result = [];
-
-  for (var i = 0; i &lt; iuranList.length; i++) {
-    var item = iuranList[i] || {};
-    var key = normalizeIuranKey(item.alumniId, item.bulan, item.tahun);
-    if (!key) {
-      result.push(item);
-      continue;
-    }
-    if (seen[key]) continue;
-    seen[key] = true;
-    result.push(item);
-  }
-  return result;
-}
-
-function doGet(e) {
-  try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheetAlumni = ensureHeaders(getOrCreateSheet(ss, "Alumni", ALUMNI_HEADERS), ALUMNI_HEADERS);
-    var sheetIuran = ensureHeaders(getOrCreateSheet(ss, "Iuran", IURAN_HEADERS), IURAN_HEADERS);
-    var sheetSantunan = ensureHeaders(getOrCreateSheet(ss, "Santunan", SANTUNAN_HEADERS), SANTUNAN_HEADERS);
-    var sheetLogs = ensureHeaders(getOrCreateSheet(ss, "Log_Login", LOG_HEADERS), LOG_HEADERS);
-
-    var alumniData = sheetToObjects(sheetAlumni);
-    var iuranData = sheetToObjects(sheetIuran).map(function(r) {
-      r.jenis = "MASUK";
-      return r;
-    });
-    var santunanData = sheetToObjects(sheetSantunan).map(function(r) {
-      r.jenis = "KELUAR";
-      r.alumniId = "SANTUNAN";
-      return r;
-    });
-    var logsData = sheetToObjects(sheetLogs);
-
-    return jsonResponse({
-      status: "success",
-      alumni: alumniData,
-      transaksi: iuranData.concat(santunanData),
-      loginLogs: logsData
-    });
-  } catch (err) {
-    return jsonResponse({
-      status: "error",
-      message: err &amp;&amp; err.message ? err.message : String(err)
-    });
-  }
-}
-
-function doPost(e) {
-  var lock = LockService.getScriptLock();
-  var hasLock = false;
-
-  try {
-    hasLock = lock.tryLock(15000);
-    if (!hasLock) {
-      return jsonResponse({
-        status: "error",
-        message: "Server sedang sibuk memproses permintaan lain. Coba beberapa saat lagi."
-      });
-    }
-
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var rawBody = (e &amp;&amp; e.postData &amp;&amp; e.postData.contents) ? e.postData.contents : "{}";
-    var payload = JSON.parse(rawBody);
-
-    var sheetAlumni = ensureHeaders(getOrCreateSheet(ss, "Alumni", ALUMNI_HEADERS), ALUMNI_HEADERS);
-    var sheetIuran = ensureHeaders(getOrCreateSheet(ss, "Iuran", IURAN_HEADERS), IURAN_HEADERS);
-    var sheetSantunan = ensureHeaders(getOrCreateSheet(ss, "Santunan", SANTUNAN_HEADERS), SANTUNAN_HEADERS);
-    var sheetLogs = ensureHeaders(getOrCreateSheet(ss, "Log_Login", LOG_HEADERS), LOG_HEADERS);
-
-    if (payload.action === "HEARTBEAT") {
-      var onlineCount = updateAndCountOnlineUsers(payload.sessionId, payload.user);
-      return jsonResponse({
-        status: "success",
-        action: "HEARTBEAT",
-        onlineCount: onlineCount
-      });
-    }
-
-    if (payload.action === "ADD_IURAN" &amp;&amp; payload.iuran) {
-      var trx = payload.iuran;
-      var dup = hasDuplicateIuranRow(sheetIuran, trx.alumniId, trx.bulan, trx.tahun, trx.id);
-      if (dup) {
-        return jsonResponse({
-          status: "duplicate",
-          action: "ADD_IURAN",
-          message: "Iuran bulanan untuk alumni dan periode tersebut sudah tercatat.",
-          existing: dup
-        });
-      }
-
-      var newRow = IURAN_HEADERS.map(function(h) {
-        return (trx[h] !== undefined &amp;&amp; trx[h] !== null) ? trx[h] : "";
-      });
-      sheetIuran.appendRow(newRow);
-
-      return jsonResponse({
-        status: "success",
-        action: "ADD_IURAN",
-        id: trx.id || ""
-      });
-    }
-
-    if (payload.action === "SYNC_ALL") {
-      var transaksiList = Array.isArray(payload.transaksi) ? payload.transaksi : [];
-      var iuranList = dedupeIuranRows(
-        transaksiList.filter(function(t) { return t.jenis === "MASUK"; })
-      );
-      var santunanList = transaksiList.filter(function(t) { return t.jenis === "KELUAR"; });
-
-      overwriteSheet(sheetAlumni, ALUMNI_HEADERS, payload.alumni || []);
-      overwriteSheet(sheetIuran, IURAN_HEADERS, iuranList);
-      overwriteSheet(sheetSantunan, SANTUNAN_HEADERS, santunanList);
-
-      if (payload.loginLogs !== undefined) {
-        overwriteSheet(sheetLogs, LOG_HEADERS, payload.loginLogs || []);
-      }
-
-      return jsonResponse({ status: "success", action: "SYNC_ALL" });
-    }
-
-    if (payload.action === "LOG_EVENT" &amp;&amp; payload.entry) {
-      var row = payload.entry;
-      var eventLabel = row.event || "";
-      var detailLabel = row.detail || "";
-      var gabunganKeterangan = eventLabel &amp;&amp; detailLabel
-        ? "[" + eventLabel + "] " + detailLabel
-        : (eventLabel || detailLabel);
-
-      sheetLogs.appendRow([
-        row.id || ("LOG-" + Date.now()),
-        row.waktu || row.timestamp || new Date().toISOString(),
-        row.username || "",
-        row.nama || "",
-        row.angkatan || "",
-        row.perangkat || "",
-        row.keterangan || gabunganKeterangan
-      ]);
-
-      return jsonResponse({ status: "success", action: "LOG_EVENT" });
-    }
-
-    return jsonResponse({ status: "ignored", reason: "unknown action" });
-
-  } catch (err) {
-    return jsonResponse({
-      status: "error",
-      message: err &amp;&amp; err.message ? err.message : String(err)
-    });
-  } finally {
-    if (hasLock) {
-      lock.releaseLock();
-    }
-  }
-}
-
-function updateAndCountOnlineUsers(sessionId, userInfo) {
-  var cache = CacheService.getScriptCache();
-  var now = Date.now();
-  var ACTIVE_WINDOW_MS = 25000;
-
-  var raw = cache.get("ONLINE_SESSIONS");
-  var sessions = {};
-  if (raw) {
-    try {
-      sessions = JSON.parse(raw) || {};
-    } catch (e) {
-      sessions = {};
-    }
-  }
-
-  var cleaned = {};
-  Object.keys(sessions).forEach(function(key) {
-    var item = sessions[key];
-    if (item &amp;&amp; typeof item.lastSeen === "number" &amp;&amp; (now - item.lastSeen) &lt;= ACTIVE_WINDOW_MS) {
-      cleaned[key] = {
-        lastSeen: item.lastSeen,
-        nama: String(item.nama || "Pengunjung").slice(0, 60),
-        role: String(item.role || "guest").slice(0, 30)
-      };
-    }
-  });
-
-  if (sessionId) {
-    var cleanSid = String(sessionId).slice(0, 80);
-    cleaned[cleanSid] = {
-      lastSeen: now,
-      nama: (userInfo &amp;&amp; userInfo.nama) ? String(userInfo.nama).slice(0, 60) : "Pengunjung",
-      role: (userInfo &amp;&amp; userInfo.role) ? String(userInfo.role).slice(0, 30) : "guest"
-    };
-  }
-
-  var activeCount = Object.keys(cleaned).length;
-  var serialized = JSON.stringify(cleaned);
-
-  if (serialized.length &lt; 95000) {
-    cache.put("ONLINE_SESSIONS", serialized, 300);
-  }
-
-  return activeCount;
-}
-
-function getOrCreateSheet(ss, name, headers) {
-  var sheet = ss.getSheetByName(name);
-  if (!sheet) {
-    sheet = ss.insertSheet(name);
-    sheet.appendRow(headers);
-    sheet.getRange(1, 1, 1, headers.length)
-      .setFontWeight("bold")
-      .setBackground("#0c4a6e")
-      .setFontColor("#ffffff");
-  }
-  return sheet;
-}
-
-function ensureHeaders(sheet, headers) {
-  if (!sheet) return sheet;
-  var lastCol = sheet.getLastColumn();
-  if (lastCol === 0) {
-    sheet.appendRow(headers);
-    sheet.getRange(1, 1, 1, headers.length)
-      .setFontWeight("bold")
-      .setBackground("#0c4a6e")
-      .setFontColor("#ffffff");
-    return sheet;
-  }
-  var currentHeaders = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
-  var isSame = currentHeaders.length === headers.length &amp;&amp; headers.every(function(h, idx) {
-    return currentHeaders[idx] === h;
-  });
-  if (!isSame) {
-    sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
-    sheet.getRange(1, 1, 1, headers.length)
-      .setFontWeight("bold")
-      .setBackground("#0c4a6e")
-      .setFontColor("#ffffff");
-  }
-  return sheet;
-}
-
-function sheetToObjects(sheet) {
-  var rows = sheet.getDataRange().getValues();
-  if (rows.length &lt;= 1) return [];
-  var headers = rows[0];
-  var result = [];
-  for (var i = 1; i &lt; rows.length; i++) {
-    var obj = {};
-    for (var j = 0; j &lt; headers.length; j++) {
-      obj[headers[j]] = rows[i][j];
-    }
-    result.push(obj);
-  }
-  return result;
-}
-
-function overwriteSheet(sheet, headers, dataArray) {
-  sheet.clearContents();
-  sheet.appendRow(headers);
-  sheet.getRange(1, 1, 1, headers.length)
-    .setFontWeight("bold")
-    .setBackground("#0c4a6e")
-    .setFontColor("#ffffff");
-  if (!dataArray || dataArray.length === 0) return;
-  var rows = dataArray.map(function(item) {
-    return headers.map(function(h) {
-      return (item[h] !== undefined &amp;&amp; item[h] !== null) ? item[h] : "";
-    });
-  });
-  sheet.getRange(2, 1, rows.length, headers.length).setValues(rows);
-}</pre>
+                                <pre id="gas-code-block" class="bg-slate-900 text-emerald-300 p-4 rounded-b-2xl text-xs font-mono overflow-x-auto leading-relaxed max-h-96">// Gunakan Code.gs IKA-SPD yang sudah aktif pada Google Apps Script Anda.
+// Header Alumni: id, username, password, role, isPrimaryAdmin, jabatan, nama, angkatan, hp, pekerjaan, ikutIuran, asaldaerah, desa, kecamatan, kabkota, provinsi, alamat, lat, lng, pasangan, jmlAnak, namaAnak, updatedAt
+// Header Iuran: id, tanggal, kategori, alumniId, namaPenerima, bulan, tahun, nominal, keterangan
+// Header Santunan: id, tanggal, kategori, namaPenerima, nominal, keterangan
+// Header Log_Login: id, waktu, username, nama, angkatan, perangkat, keterangan</pre>
                             </div>
                         </div>
                     </div>
@@ -1612,6 +1259,8 @@ function overwriteSheet(sheet, headers, dataArray) {
                     <select id="santunan-kategori" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold">
                         <option value="Santunan Meninggal Dunia">Santunan Meninggal Dunia</option>
                         <option value="Santunan Sakit / Rawat Inap (Min. 3 Hari)">Santunan Sakit / Rawat Inap (Min. 3 Hari)</option>
+                        <option value="Musibah Kebakaran Rumah Pribadi">Musibah Kebakaran Rumah Pribadi</option>
+                        <option value="Alumni Menikah">Alumni Menikah</option>
                     </select>
                 </div>
                 <div>
@@ -1640,7 +1289,7 @@ function overwriteSheet(sheet, headers, dataArray) {
         </div>
     </div>
 
-    <!-- MODAL 3: ADMIN EDIT DATA ALUMNI + ASAL DAERAH -->
+    <!-- MODAL 3: ADMIN EDIT DATA ALUMNI -->
     <div id="modal-edit-alumni" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl my-8">
             <div class="bg-ocean-900 text-white px-6 py-4 flex items-center justify-between">
@@ -1672,7 +1321,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Asal Daerah *</label>
-                        <input type="text" id="edit-asaldaerah" required placeholder="Contoh: Dumai / Bengkalis" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                        <input type="text" id="edit-asaldaerah" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">No. HP / WA</label>
@@ -1718,13 +1367,11 @@ function overwriteSheet(sheet, headers, dataArray) {
                         <input type="text" id="edit-alamat" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
                     </div>
                     <div class="bg-ocean-50/70 p-3 rounded-xl border border-ocean-200/80 space-y-2">
-                        <label for="edit-maps-link" class="block text-[11px] font-bold text-ocean-900">
-                            Link Google Maps Rumah
-                        </label>
+                        <label for="edit-maps-link" class="block text-[11px] font-bold text-ocean-900">Link Google Maps Rumah</label>
                         <div class="flex items-center gap-2">
                             <input type="text" id="edit-maps-link"
                                 oninput="syncMapsLinkToCoordFields(this.value, 'edit-lat', 'edit-lng', 'edit-coord-status')"
-                                placeholder="Tempel link Google Maps (contoh: https://www.google.com/maps/@1.6695,101.4478,16z)"
+                                placeholder="Tempel link Google Maps"
                                 class="flex-1 min-w-0 px-3 py-2 bg-white border border-ocean-200 rounded-lg text-xs font-mono focus:outline-none focus:ring-2 focus:ring-ocean-500">
                             <button type="button" onclick="openMapsInputLink('edit-maps-link')"
                                 class="px-3 py-2 bg-ocean-700 hover:bg-ocean-800 text-white font-bold rounded-lg text-xs shrink-0 transition flex items-center gap-1.5">
@@ -1825,70 +1472,66 @@ function overwriteSheet(sheet, headers, dataArray) {
             </form>
         </div>
     </div>
-<!-- Modal Cetak Laporan -->
-<div id="cetak-laporan-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 print:hidden">
-    <div class="bg-ocean-900 border border-white/15 rounded-2xl w-full max-w-lg text-slate-100 shadow-2xl overflow-hidden">
-        <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
-            <h3 class="font-bold text-sm sm:text-base text-amber-400 flex items-center gap-2">
-                <i class="fa-solid fa-file-lines"></i> Cetak Laporan Keuangan DPP IKA-SPD
-            </h3>
-            <button type="button" onclick="closeCetakLaporanModal()" class="text-slate-300 hover:text-white text-lg leading-none cursor-pointer">&times;</button>
-        </div>
 
-        <form id="form-cetak-laporan" onsubmit="renderPreviewLaporan(event)" class="p-5 space-y-4 text-xs sm:text-sm">
-            <div>
-                <label class="block font-semibold text-slate-200 mb-1.5">Jenis Laporan</label>
-                <select id="lap-jenis" class="w-full rounded-xl bg-ocean-950 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
-                    <option value="semua">Rekap Dana Masuk &amp; Keluar</option>
-                    <option value="masuk">Laporan Dana Masuk (Iuran / Donasi)</option>
-                    <option value="keluar">Laporan Dana Keluar (Penyaluran Tali Kasih)</option>
-                </select>
+    <!-- MODAL 6: CETAK LAPORAN KEUANGAN -->
+    <div id="cetak-laporan-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4 print:hidden">
+        <div class="bg-ocean-900 border border-white/15 rounded-2xl w-full max-w-lg text-slate-100 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
+                <h3 class="font-bold text-sm sm:text-base text-amber-400 flex items-center gap-2">
+                    <i class="fa-solid fa-file-lines"></i> Cetak Laporan Keuangan DPP IKA-SPD
+                </h3>
+                <button type="button" onclick="closeCetakLaporanModal()" class="text-slate-300 hover:text-white text-lg leading-none cursor-pointer">&times;</button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <form id="form-cetak-laporan" onsubmit="renderPreviewLaporan(event)" class="p-5 space-y-4 text-xs sm:text-sm">
                 <div>
-                    <label class="block font-semibold text-slate-200 mb-1.5">Periode Laporan</label>
-                    <select id="lap-periode" onchange="updateRentangPeriode()" class="w-full rounded-xl bg-ocean-950 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
-                        <option value="bulanan">Bulanan</option>
-                        <option value="triwulan">Triwulan</option>
-                        <option value="semester">Semester</option>
-                        <option value="tahunan" selected>Tahunan</option>
+                    <label class="block font-semibold text-slate-200 mb-1.5">Jenis Laporan</label>
+                    <select id="lap-jenis" class="w-full rounded-xl bg-ocean-950 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+                        <option value="semua">Rekap Dana Masuk &amp; Keluar</option>
+                        <option value="masuk">Laporan Dana Masuk (Iuran / Donasi)</option>
+                        <option value="keluar">Laporan Dana Keluar (Penyaluran Tali Kasih)</option>
                     </select>
                 </div>
 
-                <div>
-                    <label class="block font-semibold text-slate-200 mb-1.5">Tahun</label>
-                    <input type="number" id="lap-tahun" value="2027" min="2020" max="2099"
-                        class="w-full rounded-xl bg-ocean-950 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-200 mb-1.5">Periode Laporan</label>
+                        <select id="lap-periode" onchange="updateRentangPeriode()" class="w-full rounded-xl bg-ocean-950 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+                            <option value="bulanan">Bulanan</option>
+                            <option value="triwulan">Triwulan</option>
+                            <option value="semester">Semester</option>
+                            <option value="tahunan" selected>Tahunan</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block font-semibold text-slate-200 mb-1.5">Tahun</label>
+                        <input type="number" id="lap-tahun" value="2026" min="2020" max="2099"
+                            class="w-full rounded-xl bg-ocean-950 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+                    </div>
                 </div>
-            </div>
 
-            <div id="wrap-subperiode">
-                <label id="label-subperiode" class="block font-semibold text-slate-200 mb-1.5">Bagian Periode</label>
-                <select id="lap-subperiode" class="w-full rounded-xl bg-ocean-950 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400"></select>
-            </div>
+                <div id="wrap-subperiode" class="hidden">
+                    <label id="label-subperiode" class="block font-semibold text-slate-200 mb-1.5">Bagian Periode</label>
+                    <select id="lap-subperiode" class="w-full rounded-xl bg-ocean-950 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400"></select>
+                </div>
 
-            <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-white/10">
-                <button type="button" onclick="closeCetakLaporanModal()"
-                    class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-semibold cursor-pointer">
-                    Batal
-                </button>
-                <button type="submit"
-                    class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-ocean-950 font-bold cursor-pointer">
-                    Tampilkan &amp; Cetak
-                </button>
-            </div>
-        </form>
+                <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-white/10">
+                    <button type="button" onclick="closeCetakLaporanModal()"
+                        class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-semibold cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit"
+                        class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-ocean-950 font-bold cursor-pointer">
+                        Tampilkan &amp; Cetak
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
-</div>
 
-<!-- Wadah Hasil Cetak (Tampil saat dicetak via window.print()) -->
-<div id="print-laporan-area" class="hidden print:block bg-white text-black p-8 font-sans"></div>
-
-
-
-
-
+    <!-- WADAH HASIL CETAK -->
+    <div id="print-laporan-area" class="hidden print:block bg-white text-black p-8 font-sans"></div>
 
     <script>
         let pendingAdminConfirmAction = null;
@@ -1999,23 +1642,22 @@ function overwriteSheet(sheet, headers, dataArray) {
             SESSION: 'perikanan_current_session_v3'
         };
 
-        
-        let currentQuoteIndex = 0;
-
         const NAMA_BULAN = ["", "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 
+        // Admin Utama diperbaiki dengan id 'ADM-001' dan username 'admin'
         const DEFAULT_ALUMNI = [
             {
-                id: 'null', username: '', password: '', role: 'admin',
+                id: 'ADM-001', username: 'admin', password: 'admin123', role: 'admin',
                 isPrimaryAdmin: true, jabatan: 'Administrator Utama',
-                nama: 'Wisno Saputra', angkatan: 'null', asaldaerah: 'null',
-                hp: 'null', pekerjaan: 'null', ikutIuran: false,
-                desa: 'null', kecamatan: 'null', kabkota: 'null', provinsi: 'null',
-                alamat: 'null', lat:null, lng:null,
-                pasangan: 'null', jmlAnak: null, namaAnak: 'null', updatedAt: 'null'
+                nama: 'Wisno Saputra', angkatan: '2012', asaldaerah: 'Kota Dumai',
+                hp: '081200000001', pekerjaan: 'Pengurus DPP IKA-SPD', ikutIuran: false,
+                desa: '-', kecamatan: 'Dumai Kota', kabkota: 'Kota Dumai', provinsi: 'Riau',
+                alamat: 'Sekretariat Jl. Cenderawasih No. 1 Dumai', lat: 1.6695, lng: 101.4478,
+                pasangan: '-', jmlAnak: 0, namaAnak: '-', updatedAt: '2026-02-10'
             },
             {
                 id: 'ALM-101', username: 'budi_ikan', password: '123456789', role: 'alumni',
+                isPrimaryAdmin: false, jabatan: '',
                 nama: 'Budi Santoso, S.Pi', angkatan: '2012', asaldaerah: 'Kota Dumai',
                 hp: '081234567801', pekerjaan: 'Dinas Kelautan & Perikanan', ikutIuran: true,
                 desa: 'Purnama', kecamatan: 'Dumai Barat', kabkota: 'Kota Dumai', provinsi: 'Riau',
@@ -2031,6 +1673,33 @@ function overwriteSheet(sheet, headers, dataArray) {
         let state = { alumni: [], transaksi: [], loginLogs: [], currentUser: null, activeTab: 'dashboard' };
         let alumniMap = null, activeTileLayer = null, currentTileStyleKey = 'voyager', alumniMarkersLayer = null, markerByAlumniId = {}, selectedMapKabKota = 'ALL';
 
+        // Helper sesi persisten yang konsisten
+        function writeSessionStorage(user) {
+            if (!user || user.id === undefined || user.id === null || String(user.id).trim() === '') return;
+            try {
+                localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({
+                    id: String(user.id).trim(),
+                    user: user,
+                    savedAt: Date.now()
+                }));
+            } catch (e) {}
+        }
+
+        function readSessionStorage() {
+            const raw = localStorage.getItem(STORAGE_KEYS.SESSION);
+            if (!raw) return null;
+            try {
+                const parsed = JSON.parse(raw);
+                const userObj = parsed && parsed.user ? parsed.user : parsed;
+                const idVal = userObj && userObj.id !== undefined ? String(userObj.id).trim() : '';
+                if (!userObj || !idVal) return null;
+                return { id: idVal, user: userObj };
+            } catch (_) {
+                localStorage.removeItem(STORAGE_KEYS.SESSION);
+                return null;
+            }
+        }
+
         function parseBoolFlag(val) {
             return val === true || String(val).toLowerCase() === 'true' || String(val) === '1';
         }
@@ -2038,7 +1707,7 @@ function overwriteSheet(sheet, headers, dataArray) {
         function isPrimaryAdminAccount(user) {
             if (!user) return false;
             return (
-                user.id === 'ADM-001' ||
+                String(user.id || '').trim() === 'ADM-001' ||
                 parseBoolFlag(user.isPrimaryAdmin) ||
                 String(user.username || '').trim().toLowerCase() === 'admin'
             );
@@ -2080,29 +1749,21 @@ function overwriteSheet(sheet, headers, dataArray) {
         function openMapsInputLink(inputId) {
             const inputEl = document.getElementById(inputId);
             if (!inputEl) return;
-
             const rawUrl = String(inputEl.value || '').trim();
-            if (!rawUrl) {
-                return showToast('Tempelkan link Google Maps terlebih dahulu.', 'warning');
-            }
-            if (!isSafeExternalHttpUrl(rawUrl)) {
-                return showToast('Link tidak valid. Pastikan URL diawali http:// atau https://.', 'warning');
-            }
-
+            if (!rawUrl) return showToast('Tempelkan link Google Maps terlebih dahulu.', 'warning');
+            if (!isSafeExternalHttpUrl(rawUrl)) return showToast('Link tidak valid. Pastikan URL diawali http:// atau https://.', 'warning');
             window.open(rawUrl, '_blank', 'noopener,noreferrer');
         }
 
         function extractLatLngFromMapsInput(raw) {
             if (!raw) return null;
             const text = decodeURIComponent(String(raw).trim());
-
             const patterns = [
                 /@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/,
                 /[?&](?:q|query|ll|center)=(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/i,
                 /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/,
                 /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/
             ];
-
             for (const regex of patterns) {
                 const match = text.match(regex);
                 if (match) {
@@ -2156,9 +1817,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                     statusEl.className = 'text-[11px] text-amber-700 font-semibold';
                     statusEl.textContent = 'Link pendek terdeteksi. Buka link ini di browser, lalu salin URL lengkapnya dari address bar.';
                 }
-                if (notifyShortLink) {
-                    showToast('Buka link pendek di browser terlebih dahulu, lalu salin URL lengkapnya.', 'warning');
-                }
+                if (notifyShortLink) showToast('Buka link pendek di browser terlebih dahulu, lalu salin URL lengkapnya.', 'warning');
             } else if (/google\.com\/maps|maps\.google\./i.test(trimmed)) {
                 if (statusEl) {
                     statusEl.className = 'text-[11px] text-amber-700 font-semibold';
@@ -2219,7 +1878,6 @@ function overwriteSheet(sheet, headers, dataArray) {
             const targetAlumniId = String(alumniId || '').trim();
             const targetBulan = Number(bulan);
             const targetTahun = Number(tahun);
-
             return state.transaksi.find(t =>
                 t.jenis === 'MASUK' &&
                 String(t.alumniId || '').trim() === targetAlumniId &&
@@ -2230,35 +1888,54 @@ function overwriteSheet(sheet, headers, dataArray) {
         }
 
         async function initApp() {
-            const savedAlumni = localStorage.getItem(STORAGE_KEYS.ALUMNI);
-            state.alumni = (savedAlumni ? JSON.parse(savedAlumni) : [...DEFAULT_ALUMNI]).map(normalizeAlumniAddress);
+            try {
+                const savedAlumni = localStorage.getItem(STORAGE_KEYS.ALUMNI);
+                state.alumni = (savedAlumni ? JSON.parse(savedAlumni) : [...DEFAULT_ALUMNI]).map(normalizeAlumniAddress);
+            } catch (_) {
+                state.alumni = [...DEFAULT_ALUMNI].map(normalizeAlumniAddress);
+            }
 
-            const adminIdx = state.alumni.findIndex(u => isPrimaryAdminAccount(u));
-            if (adminIdx === -1) {
+            if (state.alumni.findIndex(u => isPrimaryAdminAccount(u)) === -1) {
                 state.alumni.unshift(normalizeAlumniAddress({ ...DEFAULT_ALUMNI[0] }));
             }
 
-            const savedTransaksi = localStorage.getItem(STORAGE_KEYS.TRANSAKSI);
-            state.transaksi = savedTransaksi ? JSON.parse(savedTransaksi) : [...DEFAULT_TRANSAKSI];
+            try {
+                const savedTransaksi = localStorage.getItem(STORAGE_KEYS.TRANSAKSI);
+                state.transaksi = savedTransaksi ? JSON.parse(savedTransaksi) : [...DEFAULT_TRANSAKSI];
+            } catch (_) {
+                state.transaksi = [...DEFAULT_TRANSAKSI];
+            }
 
-            const savedLogs = localStorage.getItem(STORAGE_KEYS.LOGS);
-            state.loginLogs = savedLogs ? JSON.parse(savedLogs) : [];
+            try {
+                const savedLogs = localStorage.getItem(STORAGE_KEYS.LOGS);
+                state.loginLogs = savedLogs ? JSON.parse(savedLogs) : [];
+            } catch (_) {
+                state.loginLogs = [];
+            }
 
+            window.dataTransaksi = Array.isArray(state.transaksi) ? state.transaksi : [];
             saveLocalData();
 
             const nowObj = new Date();
             const today = nowObj.toISOString().split('T')[0];
-            if (document.getElementById('iuran-tanggal')) document.getElementById('iuran-tanggal').value = today;
-            if (document.getElementById('santunan-tanggal')) document.getElementById('santunan-tanggal').value = today;
-            if (document.getElementById('rekap-bulanan-bulan')) document.getElementById('rekap-bulanan-bulan').value = String(nowObj.getMonth() + 1);
-            if (document.getElementById('filter-tahun-iuran')) document.getElementById('filter-tahun-iuran').value = String(nowObj.getFullYear());
-            if (document.getElementById('matriks-tahun-select')) document.getElementById('matriks-tahun-select').value = String(nowObj.getFullYear());
+            const elIuranTgl = document.getElementById('iuran-tanggal');
+            const elSantunanTgl = document.getElementById('santunan-tanggal');
+            const elRekapBulan = document.getElementById('rekap-bulanan-bulan');
+            const elFilterTahun = document.getElementById('filter-tahun-iuran');
+            const elMatriksTahun = document.getElementById('matriks-tahun-select');
+            const elLapTahun = document.getElementById('lap-tahun');
+            const elDateDisplay = document.getElementById('current-date-display');
 
-            const dateEl = document.getElementById('current-date-display');
-            if (dateEl) {
-                dateEl.textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            if (elIuranTgl) elIuranTgl.value = today;
+            if (elSantunanTgl) elSantunanTgl.value = today;
+            if (elRekapBulan) elRekapBulan.value = String(nowObj.getMonth() + 1);
+            if (elFilterTahun) elFilterTahun.value = String(nowObj.getFullYear());
+            if (elMatriksTahun) elMatriksTahun.value = String(nowObj.getFullYear());
+            if (elLapTahun) elLapTahun.value = String(nowObj.getFullYear());
+            if (elDateDisplay) {
+                elDateDisplay.textContent = nowObj.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
             }
-            renderWiseQuote();
+
             updateSyncStatusUI();
 
             if (isCloudConfigured()) {
@@ -2269,41 +1946,30 @@ function overwriteSheet(sheet, headers, dataArray) {
                 window.dataTransaksi = Array.isArray(state.transaksi) ? state.transaksi : [];
             }
 
-            const savedSession = localStorage.getItem(STORAGE_KEYS.SESSION);
-            if (savedSession) {
-                try {
-                    const parsedSession = JSON.parse(savedSession);
-                    const sessionUser = parsedSession && parsedSession.user ? parsedSession.user : parsedSession;
-                    const targetId = sessionUser && sessionUser.id !== undefined ? String(sessionUser.id).trim() : '';
-
-                    if (targetId) {
-                        const freshUser = state.alumni.find(u => u && String(u.id).trim() === targetId) || sessionUser;
-                        if (freshUser) {
-                            state.currentUser = freshUser;
-                            localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({
-                                user: freshUser,
-                                savedAt: Date.now()
-                            }));
-                            showMainApp();
-                            if (typeof resetAutoLogoutTimer === 'function') {
-                                resetAutoLogoutTimer();
-                            }
-                            return;
-                        }
-                    }
-                } catch (err) {
-                    localStorage.removeItem(STORAGE_KEYS.SESSION);
+            const sessionData = readSessionStorage();
+            if (sessionData) {
+                const freshUser = state.alumni.find(u => u && String(u.id).trim() === sessionData.id) || sessionData.user;
+                if (freshUser) {
+                    state.currentUser = freshUser;
+                    writeSessionStorage(freshUser);
+                    showMainApp();
+                    resetAutoLogoutTimer();
+                    return;
                 }
             }
 
-            document.getElementById('auth-view').classList.remove('hidden');
-            document.getElementById('app-view').classList.add('hidden');
+            const authView = document.getElementById('auth-view');
+            const appView = document.getElementById('app-view');
+            if (authView) authView.classList.remove('hidden');
+            if (appView) appView.classList.add('hidden');
         }
 
         function saveLocalData() {
-            localStorage.setItem(STORAGE_KEYS.ALUMNI, JSON.stringify(state.alumni));
-            localStorage.setItem(STORAGE_KEYS.TRANSAKSI, JSON.stringify(state.transaksi));
-            localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(state.loginLogs));
+            try {
+                localStorage.setItem(STORAGE_KEYS.ALUMNI, JSON.stringify(state.alumni));
+                localStorage.setItem(STORAGE_KEYS.TRANSAKSI, JSON.stringify(state.transaksi));
+                localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(state.loginLogs));
+            } catch (_) {}
             window.dataTransaksi = Array.isArray(state.transaksi) ? state.transaksi : [];
         }
 
@@ -2311,8 +1977,8 @@ function overwriteSheet(sheet, headers, dataArray) {
             const isConnected = isCloudConfigured();
             const authDot = document.getElementById('auth-sync-dot');
             const authText = document.getElementById('auth-sync-text');
-            authDot.className = isConnected ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-            authText.textContent = isConnected ? 'Status Online (Terhubung ke Server Pusat)' : 'Mode Demo Lokal (URL Server Pusat Belum Dipasang)';
+            if (authDot) authDot.className = isConnected ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+            if (authText) authText.textContent = isConnected ? 'Status Online (Terhubung ke Server Pusat)' : 'Mode Demo Lokal (URL Server Pusat Belum Dipasang)';
 
             const sbBadge = document.getElementById('sidebar-sync-badge');
             const sbDesc = document.getElementById('sidebar-sync-desc');
@@ -2321,9 +1987,11 @@ function overwriteSheet(sheet, headers, dataArray) {
             if (constDisplay) constDisplay.textContent = `"${GOOGLE_SCRIPT_URL}"`;
 
             if (isConnected) {
-                sbBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300';
-                sbBadge.textContent = 'Online';
-                sbDesc.textContent = 'Tersinkron otomatis dengan Server pusat.';
+                if (sbBadge) {
+                    sbBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300';
+                    sbBadge.textContent = 'Online';
+                }
+                if (sbDesc) sbDesc.textContent = 'Tersinkron otomatis dengan Server pusat.';
                 if (gasLabel) {
                     gasLabel.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
                     gasLabel.textContent = 'Aktif & Terhubung ke Server Pusat';
@@ -2332,26 +2000,25 @@ function overwriteSheet(sheet, headers, dataArray) {
         }
 
         async function syncToGoogleSheets(silent = false) {
-    saveLocalData();
-    window.dataTransaksi = Array.isArray(state.transaksi) ? state.transaksi : [];
-    if (!isCloudConfigured()) return;
-    try {
-        await fetch(GOOGLE_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                action: 'SYNC_ALL',
-                alumni: state.alumni,
-                transaksi: state.transaksi,
-                loginLogs: state.loginLogs
-            })
-        });
-        if (!silent) showToast('Data tersimpan & disinkronkan ke Google Spreadsheet!', 'success');
-    } catch (err) {
-        if (!silent) showToast('Tersimpan lokal. Gagal mengirim ke server pusat.', 'warning');
-    }
-}
+            saveLocalData();
+            if (!isCloudConfigured()) return;
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'SYNC_ALL',
+                        alumni: state.alumni,
+                        transaksi: state.transaksi,
+                        loginLogs: state.loginLogs
+                    })
+                });
+                if (!silent) showToast('Data tersimpan & disinkronkan ke Google Spreadsheet!', 'success');
+            } catch (err) {
+                if (!silent) showToast('Tersimpan lokal. Gagal mengirim ke server pusat.', 'warning');
+            }
+        }
 
         async function syncFromGoogleSheets(showNotification = true) {
             if (!isCloudConfigured()) {
@@ -2362,9 +2029,12 @@ function overwriteSheet(sheet, headers, dataArray) {
                 if (showNotification) showToast('Menarik data terbaru dari Google Spreadsheet...', 'info');
                 const response = await fetch(GOOGLE_SCRIPT_URL);
                 const data = await response.json();
-                if (data.status === 'success') {
-                    if (Array.isArray(data.alumni) && data.alumni.length > 0) {
+                if (data && data.status === 'success') {
+                    if (Array.isArray(data.alumni)) {
                         state.alumni = data.alumni.map(normalizeAlumniAddress);
+                        if (state.alumni.findIndex(u => isPrimaryAdminAccount(u)) === -1) {
+                            state.alumni.unshift(normalizeAlumniAddress({ ...DEFAULT_ALUMNI[0] }));
+                        }
                     }
                     if (Array.isArray(data.transaksi)) {
                         state.transaksi = data.transaksi;
@@ -2372,13 +2042,16 @@ function overwriteSheet(sheet, headers, dataArray) {
                     if (Array.isArray(data.loginLogs)) {
                         state.loginLogs = data.loginLogs;
                     }
+                    window.dataTransaksi = Array.isArray(state.transaksi) ? state.transaksi : [];
                     saveLocalData();
+
+                    const activeSession = readSessionStorage() || (state.currentUser ? { id: String(state.currentUser.id).trim(), user: state.currentUser } : null);
+                    if (activeSession) {
+                        const refreshed = state.alumni.find(u => u && String(u.id).trim() === activeSession.id) || activeSession.user;
+                        state.currentUser = refreshed;
+                        writeSessionStorage(refreshed);
+                    }
                     if (state.currentUser) {
-                        const refreshed = state.alumni.find(u => u.id === state.currentUser.id);
-                        if (refreshed) {
-                            state.currentUser = refreshed;
-                            localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(refreshed));
-                        }
                         renderAllViews();
                     }
                     if (showNotification) showToast('Seluruh data Google Spreadsheet berhasil disinkronkan!', 'success');
@@ -2389,42 +2062,15 @@ function overwriteSheet(sheet, headers, dataArray) {
         }
 
         function pushAllToGoogleSheets() {
-            if (!isCloudConfigured()) {
-                return showToast('URL Google Apps Script belum terkonfigurasi.', 'warning');
-            }
+            if (!isCloudConfigured()) return showToast('URL Google Apps Script belum terkonfigurasi.', 'warning');
             syncToGoogleSheets(false);
         }
 
         function copyAppsScriptCode() {
-            const codeText = document.getElementById('gas-code-block').innerText;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(codeText).then(() => {
-                    showToast('Kode Code.gs berhasil disalin!', 'success');
-                }).catch(() => fallbackCopyText(codeText));
-            } else {
-                fallbackCopyText(codeText);
-            }
-        }
-
-        function fallbackCopyText(text) {
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textarea);
-            showToast('Kode Code.gs berhasil disalin!', 'success');
-        }
-
-        function renderWiseQuote() {
-            const q = WISE_QUOTES[currentQuoteIndex];
-            document.getElementById('wise-quote-text').textContent = `"${q.text}"`;
-            document.getElementById('wise-quote-author').textContent = `— ${q.author}`;
-        }
-
-        function nextWiseQuote() {
-            currentQuoteIndex = (currentQuoteIndex + 1) % WISE_QUOTES.length;
-            renderWiseQuote();
+            const codeEl = document.getElementById('gas-code-block');
+            if (!codeEl) return;
+            const codeText = codeEl.innerText;
+            fallbackCopy(codeText, () => showToast('Kode Code.gs berhasil disalin!', 'success'));
         }
 
         function detectDeviceInfo() {
@@ -2448,13 +2094,12 @@ function overwriteSheet(sheet, headers, dataArray) {
                 perangkat: detectDeviceInfo(),
                 keterangan: `${keterangan} [${roleLabel}]`
             };
-
             state.loginLogs.unshift(entry);
             if (state.loginLogs.length > 250) state.loginLogs = state.loginLogs.slice(0, 250);
             syncToGoogleSheets(true);
         }
 
-        const AUTO_LOGOUT_MS = 3 * 60 * 1000;
+        const AUTO_LOGOUT_MS = 30 * 60 * 1000; // 30 Menit
         let autoLogoutTimer = null;
 
         function clearAutoLogoutTimer() {
@@ -2467,29 +2112,24 @@ function overwriteSheet(sheet, headers, dataArray) {
         function resetAutoLogoutTimer() {
             clearAutoLogoutTimer();
             if (!state.currentUser) return;
-
             autoLogoutTimer = setTimeout(() => {
                 if (!state.currentUser) return;
                 const activeUser = state.currentUser;
-                recordLoginActivity(activeUser, 'Auto-Logout Tidak Aktif (10 Menit)');
+                recordLoginActivity(activeUser, 'Auto-Logout Tidak Aktif (30 Menit)');
                 state.currentUser = null;
                 localStorage.removeItem(STORAGE_KEYS.SESSION);
                 document.getElementById('app-view').classList.add('hidden');
                 document.getElementById('auth-view').classList.remove('hidden');
                 document.getElementById('form-login').reset();
-                showToast('Sesi berakhir otomatis karena tidak ada aktivitas.', 'warning');
+                showToast('Sesi berakhir otomatis karena tidak ada aktivitas selama 30 menit.', 'warning');
             }, AUTO_LOGOUT_MS);
         }
 
         function initAutoLogoutWatcher() {
             const events = ['mousemove', 'mousedown', 'keydown', 'click', 'scroll', 'touchstart'];
-            events.forEach((evt) => {
-                window.addEventListener(evt, resetAutoLogoutTimer, { passive: true });
-            });
+            events.forEach(evt => window.addEventListener(evt, resetAutoLogoutTimer, { passive: true }));
             document.addEventListener('visibilitychange', () => {
-                if (!document.hidden && state.currentUser) {
-                    resetAutoLogoutTimer();
-                }
+                if (!document.hidden && state.currentUser) resetAutoLogoutTimer();
             });
         }
         initAutoLogoutWatcher();
@@ -2499,21 +2139,14 @@ function overwriteSheet(sheet, headers, dataArray) {
 
         function getPwLockInfo(username) {
             const key = 'pw_lock_' + String(username || '').trim().toLowerCase();
-            try {
-                return JSON.parse(localStorage.getItem(key)) || { count: 0, until: 0 };
-            } catch (_) {
-                return { count: 0, until: 0 };
-            }
+            try { return JSON.parse(localStorage.getItem(key)) || { count: 0, until: 0 }; }
+            catch (_) { return { count: 0, until: 0 }; }
         }
-
         function setPwLockInfo(username, data) {
-            const key = 'pw_lock_' + String(username || '').trim().toLowerCase();
-            localStorage.setItem(key, JSON.stringify(data));
+            localStorage.setItem('pw_lock_' + String(username || '').trim().toLowerCase(), JSON.stringify(data));
         }
-
         function clearPwLockInfo(username) {
-            const key = 'pw_lock_' + String(username || '').trim().toLowerCase();
-            localStorage.removeItem(key);
+            localStorage.removeItem('pw_lock_' + String(username || '').trim().toLowerCase());
         }
 
         function switchAuthTab(tab) {
@@ -2536,7 +2169,7 @@ function overwriteSheet(sheet, headers, dataArray) {
 
         function togglePassword(inputId) {
             const input = document.getElementById(inputId);
-            input.type = input.type === 'password' ? 'text' : 'password';
+            if (input) input.type = input.type === 'password' ? 'text' : 'password';
         }
 
         function handleLogin(e) {
@@ -2552,12 +2185,10 @@ function overwriteSheet(sheet, headers, dataArray) {
             }
 
             const userByUsername = state.alumni.find(
-                (u) => String(u.username || '').toLowerCase() === username.toLowerCase()
+                u => String(u.username || '').toLowerCase() === username.toLowerCase()
             );
 
-            if (!userByUsername) {
-                return showToast('Username tidak ditemukan!', 'error');
-            }
+            if (!userByUsername) return showToast('Username tidak ditemukan!', 'error');
 
             if (String(userByUsername.password) !== password) {
                 const nextCount = (lockInfo.until && now >= lockInfo.until ? 0 : lockInfo.count) + 1;
@@ -2571,7 +2202,7 @@ function overwriteSheet(sheet, headers, dataArray) {
 
             clearPwLockInfo(username);
             state.currentUser = userByUsername;
-            localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(userByUsername));
+            writeSessionStorage(userByUsername);
             recordLoginActivity(userByUsername, isAdminUser(userByUsername) ? 'Login Pengurus/Admin' : 'Login Berhasil');
             showToast(`Selamat datang, ${userByUsername.nama}!`, 'success');
             showMainApp();
@@ -2588,7 +2219,6 @@ function overwriteSheet(sheet, headers, dataArray) {
             const username = document.getElementById('reg-username').value.trim().replace(/\s+/g, '');
             const password = document.getElementById('reg-password').value.trim();
             const ikutIuran = document.getElementById('reg-ikut-iuran').value === 'YA';
-
             const desa = document.getElementById('reg-desa').value.trim();
             const kecamatan = document.getElementById('reg-kecamatan').value.trim();
             const kabkota = document.getElementById('reg-kabkota').value.trim();
@@ -2607,49 +2237,28 @@ function overwriteSheet(sheet, headers, dataArray) {
             if (!nama || !angkatan || !asaldaerah || !hp || !username || !password || !desa || !kecamatan || !kabkota || !provinsi || !alamat) {
                 return showToast('Mohon lengkapi seluruh kolom bertanda *!', 'warning');
             }
-
             if (state.alumni.some(u => String(u.username).toLowerCase() === username.toLowerCase())) {
                 return showToast('Username sudah digunakan!', 'error');
             }
 
             const newAlumni = normalizeAlumniAddress({
                 id: 'ALM-' + Date.now().toString().slice(-5),
-                username,
-                password,
-                role: 'alumni',
-                isPrimaryAdmin: false,
-                jabatan: '',
-                nama,
-                angkatan,
-                asaldaerah,
-                hp,
-                pekerjaan: pekerjaan || '-',
-                ikutIuran,
-                desa,
-                kecamatan,
-                kabkota,
-                provinsi,
-                alamat,
-                lat,
-                lng,
-                pasangan: pasangan || '-',
-                jmlAnak,
-                namaAnak: namaAnak || '-',
+                username, password, role: 'alumni', isPrimaryAdmin: false, jabatan: '',
+                nama, angkatan, asaldaerah, hp, pekerjaan: pekerjaan || '-', ikutIuran,
+                desa, kecamatan, kabkota, provinsi, alamat, lat, lng,
+                pasangan: pasangan || '-', jmlAnak, namaAnak: namaAnak || '-',
                 updatedAt: new Date().toISOString().split('T')[0]
             });
 
             state.alumni.push(newAlumni);
             state.currentUser = newAlumni;
-            localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(newAlumni));
+            writeSessionStorage(newAlumni);
 
-            const now = new Date();
             state.loginLogs.unshift({
                 id: 'LOG-' + Date.now().toString().slice(-6),
-                waktu: formatIndonesianTimestamp(now),
-                username: newAlumni.username,
-                nama: newAlumni.nama,
-                angkatan: newAlumni.angkatan || '-',
-                perangkat: detectDeviceInfo(),
+                waktu: formatIndonesianTimestamp(new Date()),
+                username: newAlumni.username, nama: newAlumni.nama,
+                angkatan: newAlumni.angkatan || '-', perangkat: detectDeviceInfo(),
                 keterangan: 'Registrasi Akun Baru [Alumni]'
             });
             if (state.loginLogs.length > 250) state.loginLogs = state.loginLogs.slice(0, 250);
@@ -2667,7 +2276,6 @@ function overwriteSheet(sheet, headers, dataArray) {
             document.getElementById('app-view').classList.add('hidden');
             document.getElementById('auth-view').classList.remove('hidden');
             document.getElementById('form-login').reset();
-            nextWiseQuote();
         }
 
         function showMainApp() {
@@ -2678,7 +2286,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             const isAdmin = isAdminUser(user);
             const isPrimaryAdmin = isAdmin && isPrimaryAdminAccount(user);
 
-            const initials = user.nama.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            const initials = String(user.nama || 'AD').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
             document.getElementById('sidebar-avatar').textContent = initials;
             document.getElementById('sidebar-user-name').textContent = user.nama;
             document.getElementById('sidebar-user-role').textContent = isAdmin ? (user.jabatan || 'Pengurus') : `Alumni Angk. ${user.angkatan}`;
@@ -2755,7 +2363,6 @@ function overwriteSheet(sheet, headers, dataArray) {
             ['dashboard', 'matriks', 'transaksi', 'profil', 'alumni', 'maps', 'struktur', 'logs', 'pengurus', 'spreadsheet'].forEach(sec => {
                 const el = document.getElementById(`sec-${sec}`);
                 if (el) el.classList.toggle('hidden', sec !== sectionId);
-
                 const deskBtn = document.getElementById(`nav-desk-${sec}`);
                 if (deskBtn) {
                     deskBtn.className = sec === sectionId
@@ -2789,13 +2396,22 @@ function overwriteSheet(sheet, headers, dataArray) {
             }
         }
 
-        function formatRupiah(angka) { return 'Rp ' + Number(angka || 0).toLocaleString('id-ID'); }
+        function parseAngkaNominal(raw) {
+            if (typeof raw === 'number') return isFinite(raw) ? raw : 0;
+            const cleaned = String(raw ?? '').replace(/[^\d-]/g, '');
+            const num = Number(cleaned);
+            return isFinite(num) ? num : 0;
+        }
+
+        function formatRupiah(angka) {
+            return 'Rp ' + Number(parseAngkaNominal(angka)).toLocaleString('id-ID');
+        }
 
         function renderDashboardStats() {
             const masukList = state.transaksi.filter(t => t.jenis === 'MASUK');
             const keluarList = state.transaksi.filter(t => t.jenis === 'KELUAR');
-            const totalMasuk = masukList.reduce((sum, t) => sum + Number(t.nominal), 0);
-            const totalKeluar = keluarList.reduce((sum, t) => sum + Number(t.nominal), 0);
+            const totalMasuk = masukList.reduce((sum, t) => sum + parseAngkaNominal(t.nominal), 0);
+            const totalKeluar = keluarList.reduce((sum, t) => sum + parseAngkaNominal(t.nominal), 0);
             const alumniOnly = state.alumni.filter(a => a.role === 'alumni');
             const totalPasangan = alumniOnly.filter(a => a.pasangan && a.pasangan !== '-' && a.pasangan.trim() !== '').length;
             const totalAnak = alumniOnly.reduce((sum, a) => sum + Number(a.jmlAnak || 0), 0);
@@ -2903,7 +2519,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                     const cursorClass = isAdmin ? 'cursor-pointer hover:bg-ocean-100/60' : '';
                     const clickAttr = isAdmin ? `onclick="toggleMatrixCell('${alm.id}', ${m}, ${tahunFilter})"` : '';
                     if (paid) {
-                        totalSetorTahun += Number(paid.nominal || TARIF_IURAN_BULANAN);
+                        totalSetorTahun += parseAngkaNominal(paid.nominal || TARIF_IURAN_BULANAN);
                         cells += `<td ${clickAttr} class="py-2.5 px-2 text-center ${highlightClass} ${cursorClass} transition"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px]"><i class="fa-solid fa-check"></i></span></td>`;
                     } else {
                         cells += `<td ${clickAttr} class="py-2.5 px-2 text-center ${highlightClass} ${cursorClass} transition"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-300 text-[10px]">&bull;</span></td>`;
@@ -2935,7 +2551,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 else belumBayar.push(alm);
             });
 
-            const totalTerkumpul = sudahBayar.reduce((sum, item) => sum + Number(item.trx.nominal || TARIF_IURAN_BULANAN), 0);
+            const totalTerkumpul = sudahBayar.reduce((sum, item) => sum + parseAngkaNominal(item.trx.nominal || TARIF_IURAN_BULANAN), 0);
             document.getElementById('rekap-bulan-total-peserta').textContent = `${pesertaIuran.length} Orang`;
             document.getElementById('rekap-bulan-sudah-count').textContent = `${sudahBayar.length} Orang`;
             document.getElementById('rekap-bulan-belum-count').textContent = `${belumBayar.length} Orang`;
@@ -2950,7 +2566,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                     <div class="px-4 py-2.5 flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <div class="font-bold text-slate-800 truncate">${idx + 1}. ${item.alm.nama}</div>
-                            <div class="text-[11px] text-slate-500">Angk. ${item.alm.angkatan} &bull; ${item.alm.asaldaerah || '-'} &bull; ${item.trx.tanggal}</div>
+                            <div class="text-[11px] text-slate-500">Angk. ${item.alm.angkatan} &bull; ${item.alm.asaldaerah || '-'} &bull; ${formatTanggalTampil(item.trx.tanggal)}</div>
                         </div>
                         <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-[11px] shrink-0">${formatRupiah(item.trx.nominal)}</span>
                     </div>
@@ -2994,7 +2610,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                     : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">Santunan</span>`;
                 return `
                     <tr class="hover:bg-slate-50 transition">
-                        <td class="py-3.5 px-4 whitespace-nowrap text-slate-600 font-medium">${trx.tanggal}</td>
+                        <td class="py-3.5 px-4 whitespace-nowrap text-slate-600 font-medium">${formatTanggalTampil(trx.tanggal)}</td>
                         <td class="py-3.5 px-4 whitespace-nowrap">${badge}</td>
                         <td class="py-3.5 px-4"><div class="font-bold text-slate-800">${trx.kategori}</div><div class="text-xs text-slate-500">${trx.keterangan || '-'}</div></td>
                         <td class="py-3.5 px-4 font-semibold text-slate-700">${trx.namaPenerima}</td>
@@ -3116,8 +2732,8 @@ function overwriteSheet(sheet, headers, dataArray) {
             if (angkatanFilter !== 'ALL') list = list.filter(a => String(a.angkatan) === angkatanFilter);
             if (keyword) {
                 list = list.filter(a =>
-                    a.nama.toLowerCase().includes(keyword) ||
-                    String(a.angkatan).toLowerCase().includes(keyword) ||
+                    String(a.nama || '').toLowerCase().includes(keyword) ||
+                    String(a.angkatan || '').toLowerCase().includes(keyword) ||
                     String(a.asaldaerah || '').toLowerCase().includes(keyword) ||
                     String(a.kabkota || '').toLowerCase().includes(keyword) ||
                     String(a.alamat || '').toLowerCase().includes(keyword)
@@ -3215,9 +2831,9 @@ function overwriteSheet(sheet, headers, dataArray) {
             if (idx === -1) return;
 
             state.alumni[idx] = normalizeAlumniAddress({ ...state.alumni[idx], lat, lng, updatedAt: new Date().toISOString().split('T')[0] });
-            if (state.currentUser && state.currentUser.id === id) {
+            if (state.currentUser && String(state.currentUser.id).trim() === String(id).trim()) {
                 state.currentUser = state.alumni[idx];
-                localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(state.currentUser));
+                writeSessionStorage(state.currentUser);
             }
             syncToGoogleSheets();
             renderAllViews();
@@ -3333,7 +2949,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             document.getElementById('struktur-total-count').textContent = `${admins.length} Orang`;
             document.getElementById('struktur-pengurus-grid').innerHTML = admins.map(adm => {
                 const isPrimary = isPrimaryAdminAccount(adm);
-                const initials = adm.nama.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                const initials = String(adm.nama || 'AD').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
                 const waUrl = formatWhatsAppLink(adm.hp);
                 return `
                     <div class="bg-white rounded-3xl border ${isPrimary ? 'border-amber-200' : 'border-slate-200/80'} shadow-sm p-6 flex flex-col justify-between gap-4">
@@ -3367,7 +2983,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             document.getElementById('log-stat-total').textContent = `${state.loginLogs.length} Riwayat`;
             if (state.loginLogs.length > 0) {
                 document.getElementById('log-stat-last-user').textContent = `${state.loginLogs[0].nama} (@${state.loginLogs[0].username})`;
-                document.getElementById('log-stat-last-time').textContent = `${state.loginLogs[0].waktu} &bull; ${state.loginLogs[0].perangkat}`;
+                document.getElementById('log-stat-last-time').textContent = `${state.loginLogs[0].waktu} • ${state.loginLogs[0].perangkat}`;
             }
             const filtered = keyword ? state.loginLogs.filter(l => String(l.nama).toLowerCase().includes(keyword) || String(l.username).toLowerCase().includes(keyword)) : state.loginLogs;
             tbody.innerHTML = filtered.length === 0
@@ -3445,18 +3061,12 @@ function overwriteSheet(sheet, headers, dataArray) {
 
         function handleAddPengurus(e) {
             e.preventDefault();
-            if (!state.currentUser || !isPrimaryAdminAccount(state.currentUser)) {
-                return showToast('Hanya Admin Utama yang dapat menambah pengurus!', 'error');
-            }
-            if (getAdditionalAdmins().length >= MAX_ADDITIONAL_ADMINS) {
-                return showToast('Maksimal 3 akun pengurus tambahan!', 'warning');
-            }
+            if (!state.currentUser || !isPrimaryAdminAccount(state.currentUser)) return showToast('Hanya Admin Utama yang dapat menambah pengurus!', 'error');
+            if (getAdditionalAdmins().length >= MAX_ADDITIONAL_ADMINS) return showToast('Maksimal 3 akun pengurus tambahan!', 'warning');
 
             const username = document.getElementById('pengurus-username').value.trim().replace(/\s+/g, '');
             if (!username) return showToast('Username wajib diisi!', 'error');
-            if (state.alumni.some(u => String(u.username).toLowerCase() === username.toLowerCase())) {
-                return showToast('Username sudah digunakan!', 'error');
-            }
+            if (state.alumni.some(u => String(u.username).toLowerCase() === username.toLowerCase())) return showToast('Username sudah digunakan!', 'error');
 
             const nama = document.getElementById('pengurus-nama').value.trim();
             const jabatan = document.getElementById('pengurus-jabatan').value.trim();
@@ -3470,19 +3080,9 @@ function overwriteSheet(sheet, headers, dataArray) {
                 type: 'save',
                 title: 'Konfirmasi Tambah Akun Pengurus',
                 message: 'Pastikan data akun pengurus tambahan berikut sudah benar:',
-                detailHtml: `
-                    <div><b>Nama Pengurus:</b> ${nama}</div>
-                    <div><b>Jabatan:</b> ${jabatan}</div>
-                    <div><b>Asal Daerah:</b> ${asaldaerah}</div>
-                    <div><b>Username:</b> <span class="font-mono">${username}</span></div>
-                    <div><b>Angkatan / WA:</b> Angk. ${angkatan} &bull; ${hp}</div>
-                `,
-                warningText: 'Akun pengurus akan langsung tersimpan & disinkronkan ke Google Spreadsheet.',
+                detailHtml: `<div><b>Nama:</b> ${nama}</div><div><b>Jabatan:</b> ${jabatan}</div><div><b>Asal:</b> ${asaldaerah}</div><div><b>Username:</b> <span class="font-mono">${username}</span></div>`,
                 confirmLabel: 'Ya, Simpan Pengurus',
                 onConfirm: async () => {
-                    if (getAdditionalAdmins().length >= MAX_ADDITIONAL_ADMINS) {
-                        return showToast('Kuota pengurus tambahan sudah penuh!', 'warning');
-                    }
                     const newPengurus = normalizeAlumniAddress({
                         id: 'PGR-' + Date.now().toString().slice(-5),
                         username, password, role: 'admin', isPrimaryAdmin: false,
@@ -3517,9 +3117,7 @@ function overwriteSheet(sheet, headers, dataArray) {
 
         function handleUpdatePengurus(e) {
             e.preventDefault();
-            if (!state.currentUser || !isPrimaryAdminAccount(state.currentUser)) {
-                return showToast('Hanya Admin Utama yang dapat mengedit pengurus!', 'error');
-            }
+            if (!state.currentUser || !isPrimaryAdminAccount(state.currentUser)) return showToast('Hanya Admin Utama yang dapat mengedit pengurus!', 'error');
             const id = document.getElementById('edit-pengurus-id').value;
             const idx = state.alumni.findIndex(u => u.id === id && !isPrimaryAdminAccount(u));
             if (idx === -1) return;
@@ -3536,14 +3134,12 @@ function overwriteSheet(sheet, headers, dataArray) {
                 type: 'edit',
                 title: 'Konfirmasi Simpan Perubahan Pengurus',
                 message: 'Pastikan perubahan data akun pengurus berikut sudah benar:',
-                detailHtml: `<div><b>Nama:</b> ${nama}</div><div><b>Jabatan:</b> ${jabatan}</div><div><b>Asal Daerah:</b> ${asaldaerah}</div><div><b>Username:</b> <span class="font-mono">${username}</span></div>`,
+                detailHtml: `<div><b>Nama:</b> ${nama}</div><div><b>Jabatan:</b> ${jabatan}</div><div><b>Username:</b> <span class="font-mono">${username}</span></div>`,
                 confirmLabel: 'Ya, Simpan Perubahan',
                 onConfirm: async () => {
                     state.alumni[idx] = normalizeAlumniAddress({
-                        ...state.alumni[idx],
-                        nama, jabatan, username, password, angkatan, asaldaerah, hp,
-                        kabkota: asaldaerah,
-                        updatedAt: new Date().toISOString().split('T')[0]
+                        ...state.alumni[idx], nama, jabatan, username, password, angkatan, asaldaerah, hp,
+                        kabkota: asaldaerah, updatedAt: new Date().toISOString().split('T')[0]
                     });
                     await syncToGoogleSheets(false);
                     renderAllViews();
@@ -3554,9 +3150,7 @@ function overwriteSheet(sheet, headers, dataArray) {
         }
 
         function deletePengurus(id) {
-            if (!state.currentUser || !isPrimaryAdminAccount(state.currentUser)) {
-                return showToast('Hanya Admin Utama yang dapat menghapus pengurus!', 'error');
-            }
+            if (!state.currentUser || !isPrimaryAdminAccount(state.currentUser)) return showToast('Hanya Admin Utama yang dapat menghapus pengurus!', 'error');
             const target = state.alumni.find(u => u.id === id && !isPrimaryAdminAccount(u));
             if (!target) return;
 
@@ -3564,7 +3158,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 type: 'delete',
                 title: 'Konfirmasi Hapus Akun Pengurus',
                 message: `Apakah Anda yakin ingin menghapus akun pengurus "${target.nama}"?`,
-                detailHtml: `<div><b>Nama:</b> ${target.nama}</div><div><b>Jabatan:</b> ${target.jabatan || '-'}</div><div><b>Username:</b> <span class="font-mono">${target.username}</span></div>`,
+                detailHtml: `<div><b>Nama:</b> ${target.nama}</div><div><b>Jabatan:</b> ${target.jabatan || '-'}</div>`,
                 confirmLabel: 'Ya, Hapus Akun',
                 onConfirm: async () => {
                     state.alumni = state.alumni.filter(u => !(u.id === id && !isPrimaryAdminAccount(u)));
@@ -3597,7 +3191,7 @@ function overwriteSheet(sheet, headers, dataArray) {
             const rows = [
                 ['LAPORAN KAS ALUMNI SEKOLAH PERIKANAN'],
                 ['Tanggal', 'Jenis', 'Kategori', 'Nama', 'Nominal', 'Keterangan'],
-                ...state.transaksi.map(t => [t.tanggal, t.jenis, t.kategori, t.namaPenerima, Number(t.nominal || 0), t.keterangan || '-'])
+                ...state.transaksi.map(t => [t.tanggal, t.jenis, t.kategori, t.namaPenerima, parseAngkaNominal(t.nominal), t.keterangan || '-'])
             ];
             triggerCSVDownload(rows.map(r => r.map(escapeCSVCell).join(',')).join('\r\n'), 'Rekap_Kas_Alumni.csv');
         }
@@ -3678,7 +3272,7 @@ function overwriteSheet(sheet, headers, dataArray) {
 
             state.alumni[idx] = updated;
             state.currentUser = updated;
-            localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(updated));
+            writeSessionStorage(updated);
             syncToGoogleSheets();
             renderAllViews();
             showToast('Profil & asal daerah berhasil disimpan dan disinkronkan!', 'success');
@@ -3703,10 +3297,7 @@ function overwriteSheet(sheet, headers, dataArray) {
 
             const existingTrx = hasDuplicateIuran(alumniId, bulan, tahun);
             if (existingTrx) {
-                return showToast(
-                    `${alm.nama} sudah tercatat membayar iuran ${NAMA_BULAN[bulan]} ${tahun} (${formatRupiah(existingTrx.nominal)} pada ${existingTrx.tanggal}).`,
-                    'warning'
-                );
+                return showToast(`${alm.nama} sudah tercatat membayar iuran ${NAMA_BULAN[bulan]} ${tahun}.`, 'warning');
             }
 
             openAdminConfirmModal({
@@ -3716,10 +3307,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 detailHtml: `<div><b>Nama:</b> ${alm.nama}</div><div><b>Periode:</b> ${NAMA_BULAN[bulan]} ${tahun}</div><div><b>Nominal:</b> ${formatRupiah(nominal)}</div>`,
                 confirmLabel: 'Ya, Simpan Iuran',
                 onConfirm: () => {
-                    if (hasDuplicateIuran(alumniId, bulan, tahun)) {
-                        return showToast(`Iuran ${alm.nama} untuk ${NAMA_BULAN[bulan]} ${tahun} sudah tercatat!`, 'warning');
-                    }
-
+                    if (hasDuplicateIuran(alumniId, bulan, tahun)) return showToast(`Iuran sudah tercatat!`, 'warning');
                     state.transaksi.push({
                         id: 'TRX-' + Date.now().toString().slice(-6),
                         tanggal, jenis: 'MASUK', kategori: `Iuran Bulanan (${NAMA_BULAN[bulan]} ${tahun})`,
@@ -3770,7 +3358,7 @@ function overwriteSheet(sheet, headers, dataArray) {
                 type: 'delete',
                 title: 'Konfirmasi Hapus Riwayat Transaksi',
                 message: 'Apakah Anda yakin ingin menghapus catatan transaksi kas ini?',
-                detailHtml: `<div><b>Tanggal:</b> ${trx.tanggal}</div><div><b>Nama:</b> ${trx.namaPenerima}</div><div><b>Nominal:</b> ${formatRupiah(trx.nominal)}</div>`,
+                detailHtml: `<div><b>Tanggal:</b> ${formatTanggalTampil(trx.tanggal)}</div><div><b>Nama:</b> ${trx.namaPenerima}</div><div><b>Nominal:</b> ${formatRupiah(trx.nominal)}</div>`,
                 confirmLabel: 'Ya, Hapus Transaksi',
                 onConfirm: () => {
                     state.transaksi = state.transaksi.filter(t => t.id !== trxId);
@@ -3891,317 +3479,240 @@ function overwriteSheet(sheet, headers, dataArray) {
             container.appendChild(toast);
             setTimeout(() => toast.remove(), 3500);
         }
-function copyNomorRekening(noRek, el) {
-    const badge = el ? el.querySelector('.copy-badge') : null;
 
-    const onSuccess = () => {
-        if (badge) {
-            if (!badge.dataset.originalHtml) {
-                badge.dataset.originalHtml = badge.innerHTML;
+        function copyNomorRekening(noRek, el) {
+            const badge = el ? el.querySelector('.copy-badge') : null;
+            const onSuccess = () => {
+                if (badge) {
+                    if (!badge.dataset.originalHtml) badge.dataset.originalHtml = badge.innerHTML;
+                    if (badge._resetTimer) clearTimeout(badge._resetTimer);
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i> <span>Tersalin!</span>';
+                    badge.classList.remove('bg-amber-400/15', 'text-amber-300');
+                    badge.classList.add('bg-emerald-500', 'text-white');
+                    badge._resetTimer = setTimeout(() => {
+                        badge.innerHTML = badge.dataset.originalHtml;
+                        badge.classList.add('bg-amber-400/15', 'text-amber-300');
+                        badge.classList.remove('bg-emerald-500', 'text-white');
+                    }, 2000);
+                }
+                showToast('Nomor rekening ' + noRek + ' berhasil disalin!', 'success');
+            };
+            fallbackCopy(noRek, onSuccess);
+        }
+
+        function fallbackCopy(text, callback) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'fixed';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, text.length);
+            try {
+                const ok = document.execCommand('copy');
+                if (ok && callback) callback();
+                else showToast('Salin manual: ' + text, 'info');
+            } catch (err) {
+                showToast('Salin manual: ' + text, 'info');
+            } finally {
+                document.body.removeChild(tempInput);
             }
-            if (badge._resetTimer) {
-                clearTimeout(badge._resetTimer);
+        }
+
+        // CETAK LAPORAN KEUANGAN DPP IKA-SPD
+        const OPSI_SUBPERIODE = {
+            bulanan: [
+                { val: '01', label: 'Januari' }, { val: '02', label: 'Februari' },
+                { val: '03', label: 'Maret' }, { val: '04', label: 'April' },
+                { val: '05', label: 'Mei' }, { val: '06', label: 'Juni' },
+                { val: '07', label: 'Juli' }, { val: '08', label: 'Agustus' },
+                { val: '09', label: 'September' }, { val: '10', label: 'Oktober' },
+                { val: '11', label: 'November' }, { val: '12', label: 'Desember' }
+            ],
+            triwulan: [
+                { val: 'TW1', label: 'Triwulan I (Januari - Maret)', bulan: [1, 2, 3] },
+                { val: 'TW2', label: 'Triwulan II (April - Juni)', bulan: [4, 5, 6] },
+                { val: 'TW3', label: 'Triwulan III (Juli - September)', bulan: [7, 8, 9] },
+                { val: 'TW4', label: 'Triwulan IV (Oktober - Desember)', bulan: [10, 11, 12] }
+            ],
+            semester: [
+                { val: 'S1', label: 'Semester I (Januari - Juni)', bulan: [1, 2, 3, 4, 5, 6] },
+                { val: 'S2', label: 'Semester II (Juli - Desember)', bulan: [7, 8, 9, 10, 11, 12] }
+            ]
+        };
+
+        function openCetakLaporanModal() {
+            const modal = document.getElementById('cetak-laporan-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            updateRentangPeriode();
+        }
+
+        function closeCetakLaporanModal() {
+            const modal = document.getElementById('cetak-laporan-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateRentangPeriode() {
+            const periode = document.getElementById('lap-periode').value;
+            const wrap = document.getElementById('wrap-subperiode');
+            const select = document.getElementById('lap-subperiode');
+            const label = document.getElementById('label-subperiode');
+
+            if (periode === 'tahunan') {
+                wrap.classList.add('hidden');
+                select.innerHTML = '';
+                return;
+            }
+            wrap.classList.remove('hidden');
+            label.textContent = periode === 'bulanan' ? 'Pilih Bulan' : (periode === 'triwulan' ? 'Pilih Triwulan' : 'Pilih Semester');
+            select.innerHTML = OPSI_SUBPERIODE[periode].map(o => `<option value="${o.val}">${o.label}</option>`).join('');
+        }
+
+        function formatTanggalTampil(tgl) {
+            if (!tgl) return '-';
+            const str = String(tgl).trim();
+            if (/^\d{4}-\d{2}-\d{2}/.test(str)) {
+                const [y, m, d] = str.substring(0, 10).split('-');
+                return `${d}/${m}/${y}`;
+            }
+            return str;
+        }
+
+        function renderPreviewLaporan(e) {
+            e.preventDefault();
+            const jenis = document.getElementById('lap-jenis').value;
+            const periode = document.getElementById('lap-periode').value;
+            const tahun = parseInt(document.getElementById('lap-tahun').value, 10);
+            const subVal = document.getElementById('lap-subperiode').value;
+
+            let labelPeriode = `TAHUN ${tahun}`;
+            let daftarBulan = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+            if (periode === 'bulanan') {
+                const obj = OPSI_SUBPERIODE.bulanan.find(o => o.val === subVal);
+                daftarBulan = [parseInt(subVal, 10)];
+                labelPeriode = `BULAN ${obj.label.toUpperCase()} ${tahun}`;
+            } else if (periode === 'triwulan' || periode === 'semester') {
+                const obj = OPSI_SUBPERIODE[periode].find(o => o.val === subVal);
+                daftarBulan = obj.bulan;
+                labelPeriode = `${obj.label.toUpperCase()} ${tahun}`;
             }
 
-            badge.innerHTML = '<i class="fa-solid fa-check"></i> <span>Tersalin!</span>';
-            badge.classList.remove('bg-amber-400/15', 'text-amber-300');
-            badge.classList.add('bg-emerald-500', 'text-white');
+            const sumberData = (Array.isArray(window.dataTransaksi) && window.dataTransaksi.length > 0)
+                ? window.dataTransaksi
+                : (Array.isArray(state.transaksi) ? state.transaksi : []);
 
-            badge._resetTimer = setTimeout(() => {
-                badge.innerHTML = badge.dataset.originalHtml;
-                badge.classList.add('bg-amber-400/15', 'text-amber-300');
-                badge.classList.remove('bg-emerald-500', 'text-white');
-            }, 2000);
-        }
+            const hasil = sumberData.filter(item => {
+                let itemYear = parseInt(item.tahun, 10);
+                let itemMonth = parseInt(item.bulan, 10);
+                if ((!itemYear || !itemMonth) && item.tanggal) {
+                    const str = String(item.tanggal).trim();
+                    const iso = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+                    const dmy = str.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);
+                    if (iso) { itemYear = parseInt(iso[1], 10); itemMonth = parseInt(iso[2], 10); }
+                    else if (dmy) { itemYear = parseInt(dmy[3], 10); itemMonth = parseInt(dmy[2], 10); }
+                }
+                if (itemYear !== tahun || !daftarBulan.includes(itemMonth)) return false;
 
-        if (typeof showToast === 'function') {
-            showToast('Nomor rekening ' + noRek + ' berhasil disalin!', 'success');
-        }
-    };
+                const isMasuk = String(item.jenis || '').toUpperCase() === 'MASUK';
+                const isKeluar = String(item.jenis || '').toUpperCase() === 'KELUAR';
+                if (jenis === 'masuk') return isMasuk;
+                if (jenis === 'keluar') return isKeluar;
+                return isMasuk || isKeluar;
+            });
 
-    if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(noRek).then(onSuccess).catch(() => fallbackCopy(noRek, onSuccess));
-    } else {
-        fallbackCopy(noRek, onSuccess);
-    }
-}
+            let totalMasuk = 0;
+            let totalKeluar = 0;
+            hasil.forEach(item => {
+                const nom = parseAngkaNominal(item.nominal);
+                if (String(item.jenis || '').toUpperCase() === 'MASUK') totalMasuk += nom;
+                else if (String(item.jenis || '').toUpperCase() === 'KELUAR') totalKeluar += nom;
+            });
 
-function fallbackCopy(text, callback) {
-    const tempInput = document.createElement('textarea');
-    tempInput.value = text;
-    tempInput.setAttribute('readonly', '');
-    tempInput.style.position = 'fixed';
-    tempInput.style.left = '-9999px';
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    tempInput.setSelectionRange(0, text.length);
+            const judulJenis = jenis === 'masuk' ? 'LAPORAN DANA MASUK (IURAN & DONASI)'
+                : jenis === 'keluar' ? 'LAPORAN DANA KELUAR (PENYALURAN TALI KASIH)'
+                : 'LAPORAN REKAPITULASI DANA MASUK & KELUAR';
 
-    try {
-        const ok = document.execCommand('copy');
-        if (ok && callback) {
-            callback();
-        } else if (!ok) {
-            alert('Nomor Rekening: ' + text);
-        }
-    } catch (err) {
-        alert('Nomor Rekening: ' + text);
-    } finally {
-        document.body.removeChild(tempInput);
-    }
-}
+            const rowsHtml = hasil.length === 0
+                ? `<tr><td colspan="5" style="text-align:center; padding:16px; border:1px solid #333;">Tidak ada transaksi pada periode ${labelPeriode}.</td></tr>`
+                : hasil.map((item, idx) => {
+                    const isMasuk = String(item.jenis || '').toUpperCase() === 'MASUK';
+                    const nom = parseAngkaNominal(item.nominal);
+                    return `
+                        <tr>
+                            <td style="border:1px solid #333; padding:6px; text-align:center;">${idx + 1}</td>
+                            <td style="border:1px solid #333; padding:6px; text-align:center;">${formatTanggalTampil(item.tanggal)}</td>
+                            <td style="border:1px solid #333; padding:6px;">${item.namaPenerima || '-'} — ${item.kategori || ''} ${item.keterangan ? '(' + item.keterangan + ')' : ''}</td>
+                            <td style="border:1px solid #333; padding:6px; text-align:center;">${isMasuk ? 'Masuk' : 'Keluar'}</td>
+                            <td style="border:1px solid #333; padding:6px; text-align:right; font-weight:bold;">${formatRupiah(nom)}</td>
+                        </tr>
+                    `;
+                }).join('');
 
-const OPSI_SUBPERIODE = {
-    bulanan: [
-        { val: '01', label: 'Januari' }, { val: '02', label: 'Februari' },
-        { val: '03', label: 'Maret' }, { val: '04', label: 'April' },
-        { val: '05', label: 'Mei' }, { val: '06', label: 'Juni' },
-        { val: '07', label: 'Juli' }, { val: '08', label: 'Agustus' },
-        { val: '09', label: 'September' }, { val: '10', label: 'Oktober' },
-        { val: '11', label: 'November' }, { val: '12', label: 'Desember' }
-    ],
-    triwulan: [
-        { val: 'TW1', label: 'Triwulan I (Jan – Mar)' },
-        { val: 'TW2', label: 'Triwulan II (Apr – Jun)' },
-        { val: 'TW3', label: 'Triwulan III (Jul – Sep)' },
-        { val: 'TW4', label: 'Triwulan IV (Okt – Des)' }
-    ],
-    semester: [
-        { val: 'S1', label: 'Semester I (Jan – Jun)' },
-        { val: 'S2', label: 'Semester II (Jul – Des)' }
-    ],
-    tahunan: []
-};
+            const tglCetak = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            document.getElementById('print-laporan-area').innerHTML = `
+                <div style="text-align:center; border-bottom:3px double #000; padding-bottom:10px; margin-bottom:16px;">
+                    <h1 style="font-size:16px; font-weight:bold; margin:0; text-transform:uppercase;">DEWAN PENGURUS PUSAT (DPP)</h1>
+                    <h2 style="font-size:18px; font-weight:800; margin:2px 0; text-transform:uppercase;">IKA SUPP / SUPM / SMKP - DUMAI</h2>
+                    <p style="font-size:11px; margin:2px 0;">Sekretariat: Jl. Cenderawasih No. 1 Dumai &bull; Rekening Kas Sosial: 5443901035398531 a.n. DWI MERDEKAWATI</p>
+                </div>
 
-function openCetakLaporanModal() {
-    updateRentangPeriode();
-    const modal = document.getElementById('cetak-laporan-modal');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-}
+                <div style="text-align:center; margin-bottom:14px;">
+                    <h3 style="font-size:14px; font-weight:bold; margin:0; text-decoration:underline;">${judulJenis}</h3>
+                    <p style="font-size:12px; font-weight:bold; margin:4px 0 0 0;">PERIODE: ${labelPeriode}</p>
+                </div>
 
-function closeCetakLaporanModal() {
-    const modal = document.getElementById('cetak-laporan-modal');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-}
+                <table style="width:100%; border-collapse:collapse; font-size:11px; margin-bottom:16px;">
+                    <thead>
+                        <tr style="background:#f1f5f9;">
+                            <th style="border:1px solid #333; padding:7px; width:36px;">No</th>
+                            <th style="border:1px solid #333; padding:7px; width:90px;">Tanggal</th>
+                            <th style="border:1px solid #333; padding:7px; text-align:left;">Uraian / Nama Alumni / Keterangan</th>
+                            <th style="border:1px solid #333; padding:7px; width:75px;">Jenis</th>
+                            <th style="border:1px solid #333; padding:7px; width:125px; text-align:right;">Nominal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rowsHtml}
+                        ${jenis !== 'keluar' ? `
+                        <tr style="background:#ecfdf5;">
+                            <td colspan="4" style="border:1px solid #333; padding:7px; text-align:right; font-weight:bold;">TOTAL DANA MASUK</td>
+                            <td style="border:1px solid #333; padding:7px; text-align:right; font-weight:bold;">${formatRupiah(totalMasuk)}</td>
+                        </tr>` : ''}
+                        ${jenis !== 'masuk' ? `
+                        <tr style="background:#fff1f2;">
+                            <td colspan="4" style="border:1px solid #333; padding:7px; text-align:right; font-weight:bold;">TOTAL DANA KELUAR</td>
+                            <td style="border:1px solid #333; padding:7px; text-align:right; font-weight:bold;">${formatRupiah(totalKeluar)}</td>
+                        </tr>` : ''}
+                        ${jenis === 'semua' ? `
+                        <tr style="background:#e0f2fe;">
+                            <td colspan="4" style="border:1px solid #333; padding:7px; text-align:right; font-weight:bold;">SELISIH / SALDO PERIODE</td>
+                            <td style="border:1px solid #333; padding:7px; text-align:right; font-weight:bold;">${formatRupiah(totalMasuk - totalKeluar)}</td>
+                        </tr>` : ''}
+                    </tbody>
+                </table>
 
-function updateRentangPeriode() {
-    const periode = document.getElementById('lap-periode').value;
-    const wrap = document.getElementById('wrap-subperiode');
-    const select = document.getElementById('lap-subperiode');
-    const label = document.getElementById('label-subperiode');
-
-    const items = OPSI_SUBPERIODE[periode] || [];
-    if (items.length === 0) {
-        wrap.classList.add('hidden');
-        select.innerHTML = '';
-        return;
-    }
-
-    wrap.classList.remove('hidden');
-    label.textContent = `Pilih ${periode.charAt(0).toUpperCase() + periode.slice(1)}`;
-    select.innerHTML = items.map(it => `<option value="${it.val}">${it.label}</option>`).join('');
-}
-
-
-
-// 1. Pastikan saat menerima respons fetch dari Apps Script, Anda menyimpan:
-// window.dataTransaksi = result.transaksi || [];
-
-function parseAngkaNominal(raw) {
-    if (typeof raw === 'number') return isFinite(raw) ? raw : 0;
-    const cleaned = String(raw ?? '').replace(/[^\d-]/g, '');
-    const num = Number(cleaned);
-    return isFinite(num) ? num : 0;
-}
-
-function formatRupiah(angka) {
-    return 'Rp ' + Number(angka || 0).toLocaleString('id-ID');
-}
-
-function ambilBulanTahun(item) {
-    // Prioritaskan kolom bulan & tahun eksplisit jika ada (umum pada sheet Iuran)
-    const b = parseInt(item.bulan, 10);
-    const t = parseInt(item.tahun, 10);
-    if (!isNaN(b) && b >= 1 && b <= 12 && !isNaN(t)) {
-        return { bulan: b, tahun: t };
-    }
-
-    // Jika tidak ada (misalnya pada sheet Santunan), ambil dari kolom tanggal
-    if (!item.tanggal) return null;
-    const d = new Date(item.tanggal);
-    if (!isNaN(d)) {
-        return { bulan: d.getMonth() + 1, tahun: d.getFullYear() };
-    }
-
-    const m = String(item.tanggal).trim().match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
-    if (m) {
-        return { bulan: Number(m[2]), tahun: Number(m[3]) };
-    }
-    return null;
-}
-
-function cocokPeriodeItem(item, periode, tahunTarget, subVal) {
-    const bt = ambilBulanTahun(item);
-    if (!bt || bt.tahun !== Number(tahunTarget)) return false;
-
-    if (periode === 'tahunan') return true;
-    if (periode === 'bulanan') return bt.bulan === Number(subVal);
-    if (periode === 'triwulan') {
-        const mapTW = { TW1: [1, 2, 3], TW2: [4, 5, 6], TW3: [7, 8, 9], TW4: [10, 11, 12] };
-        return (mapTW[subVal] || []).includes(bt.bulan);
-    }
-    if (periode === 'semester') {
-        return subVal === 'S1' ? (bt.bulan >= 1 && bt.bulan <= 6) : (bt.bulan >= 7 && bt.bulan <= 12);
-    }
-    return true;
-}
-
-function formatTanggalTampil(raw) {
-    if (!raw) return '-';
-    const d = new Date(raw);
-    if (!isNaN(d)) {
-        return d.toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' });
-    }
-    return String(raw);
-}
-
-function renderPreviewLaporan(e) {
-    e.preventDefault();
-
-    const jenis = document.getElementById('lap-jenis').value;
-    const periode = document.getElementById('lap-periode').value;
-    const tahun = document.getElementById('lap-tahun').value || new Date().getFullYear();
-    const subVal = document.getElementById('lap-subperiode').value;
-
-    const labelJenis = {
-        semua: 'LAPORAN REKAPITULASI DANA MASUK & KELUAR',
-        masuk: 'LAPORAN DANA MASUK (IURAN / DONASI)',
-        keluar: 'LAPORAN DANA KELUAR (PENYALURAN TALI KASIH)'
-    }[jenis];
-
-    const subItem = (OPSI_SUBPERIODE[periode] || []).find(x => x.val === subVal);
-    const labelPeriode = periode === 'tahunan'
-        ? `Tahunan — Tahun ${tahun}`
-        : `${periode.toUpperCase()} (${subItem ? subItem.label : ''}) — Tahun ${tahun}`;
-
-    // Ambil dari variabel state aplikasi Anda (sesuaikan jika nama variabel state Anda berbeda, mis. state.transaksi)
-    const semuaTransaksi = Array.isArray(window.dataTransaksi)
-        ? window.dataTransaksi
-        : (typeof state !== 'undefined' && Array.isArray(state.transaksi) ? state.transaksi : []);
-
-    const rowsMasuk = semuaTransaksi.filter(t => t.jenis === 'MASUK' && cocokPeriodeItem(t, periode, tahun, subVal));
-    const rowsKeluar = semuaTransaksi.filter(t => t.jenis === 'KELUAR' && cocokPeriodeItem(t, periode, tahun, subVal));
-
-    const totalMasuk = rowsMasuk.reduce((sum, t) => sum + parseAngkaNominal(t.nominal), 0);
-    const totalKeluar = rowsKeluar.reduce((sum, t) => sum + parseAngkaNominal(t.nominal), 0);
-
-    const buildRowsHtml = (list, tipe) => {
-        if (!list.length) {
-            return `<tr><td colspan="5" style="border:1px solid #cbd5e1;padding:8px;text-align:center;color:#64748b;">Belum ada data ${tipe} untuk periode ini.</td></tr>`;
-        }
-        return list.map((item, idx) => {
-            const uraian = [item.namaPenerima, item.kategori, item.keterangan].filter(Boolean).join(' — ') || '-';
-            return `
-                <tr>
-                    <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:center;">${idx + 1}</td>
-                    <td style="border:1px solid #cbd5e1;padding:6px 8px;">${formatTanggalTampil(item.tanggal)}</td>
-                    <td style="border:1px solid #cbd5e1;padding:6px 8px;">${uraian}</td>
-                    <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;">${formatRupiah(parseAngkaNominal(item.nominal))}</td>
-                </tr>
+                <div style="display:flex; justify-content:space-between; margin-top:28px; font-size:12px;">
+                    <div style="text-align:center; width:45%;">
+                        <p style="margin:0;">Mengetahui,</p>
+                        <p style="margin:2px 0 60px 0; font-weight:bold;">Ketua DPP IKA-SPD</p>
+                        <p style="margin:0; font-weight:bold; text-decoration:underline;">DARMAWI</p>
+                    </div>
+                    <div style="text-align:center; width:45%;">
+                        <p style="margin:0;">Dumai, ${tglCetak}</p>
+                        <p style="margin:2px 0 60px 0; font-weight:bold;">Bendahara DPP IKA-SPD</p>
+                        <p style="margin:0; font-weight:bold; text-decoration:underline;">DWI MERDEKAWATI, M.H</p>
+                    </div>
+                </div>
             `;
-        }).join('');
-    };
 
-    const tabelMasukHtml = (jenis === 'masuk' || jenis === 'semua') ? `
-        <h4 style="margin:16px 0 6px;font-size:13px;font-weight:700;">A. Dana Masuk</h4>
-        <table style="width:100%;border-collapse:collapse;font-size:12px;">
-            <thead>
-                <tr style="background:#f1f5f9;">
-                    <th style="border:1px solid #cbd5e1;padding:6px 8px;width:40px;">No</th>
-                    <th style="border:1px solid #cbd5e1;padding:6px 8px;width:105px;">Tanggal</th>
-                    <th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:left;">Nama / Kategori / Keterangan</th>
-                    <th style="border:1px solid #cbd5e1;padding:6px 8px;width:130px;text-align:right;">Jumlah</th>
-                </tr>
-            </thead>
-            <tbody>${buildRowsHtml(rowsMasuk, 'dana masuk')}</tbody>
-            <tfoot>
-                <tr style="background:#f8fafc;font-weight:700;">
-                    <td colspan="3" style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;">Total Dana Masuk</td>
-                    <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;">${formatRupiah(totalMasuk)}</td>
-                </tr>
-            </tfoot>
-        </table>
-    ` : '';
+            closeCetakLaporanModal();
+            window.print();
+        }
 
-    const tabelKeluarHtml = (jenis === 'keluar' || jenis === 'semua') ? `
-        <h4 style="margin:16px 0 6px;font-size:13px;font-weight:700;">B. Dana Keluar</h4>
-        <table style="width:100%;border-collapse:collapse;font-size:12px;">
-            <thead>
-                <tr style="background:#f1f5f9;">
-                    <th style="border:1px solid #cbd5e1;padding:6px 8px;width:40px;">No</th>
-                    <th style="border:1px solid #cbd5e1;padding:6px 8px;width:105px;">Tanggal</th>
-                    <th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:left;">Penerima / Kategori / Keterangan</th>
-                    <th style="border:1px solid #cbd5e1;padding:6px 8px;width:130px;text-align:right;">Jumlah</th>
-                </tr>
-            </thead>
-            <tbody>${buildRowsHtml(rowsKeluar, 'dana keluar')}</tbody>
-            <tfoot>
-                <tr style="background:#f8fafc;font-weight:700;">
-                    <td colspan="3" style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;">Total Dana Keluar</td>
-                    <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;">${formatRupiah(totalKeluar)}</td>
-                </tr>
-            </tfoot>
-        </table>
-    ` : '';
-
-    const ringkasanSaldoHtml = (jenis === 'semua') ? `
-        <div style="margin-top:12px;padding:8px 12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:12px;display:flex;justify-content:space-between;font-weight:700;">
-            <span>Selisih / Saldo Periode Ini (Masuk - Keluar)</span>
-            <span>${formatRupiah(totalMasuk - totalKeluar)}</span>
-        </div>
-    ` : '';
-
-    const tanggalCetak = new Date().toLocaleDateString('id-ID', {
-        day: 'numeric', month: 'long', year: 'numeric'
-    });
-
-    const printArea = document.getElementById('print-laporan-area');
-    printArea.innerHTML = `
-        <div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:14px;">
-            <div style="font-size:15px;font-weight:800;letter-spacing:0.5px;">DPP IKATAN KELUARGA ALUMNI SEKOLAH PERIKANAN DUMAI (IKA-SPD)</div>
-            <div style="font-size:12px;font-weight:700;margin-top:4px;">${labelJenis}</div>
-            <div style="font-size:11px;color:#334155;margin-top:2px;">Periode: ${labelPeriode}</div>
-        </div>
-
-        ${tabelMasukHtml}
-        ${tabelKeluarHtml}
-        ${ringkasanSaldoHtml}
-
-        <div style="margin-top:36px;display:flex;justify-content:space-between;font-size:12px;">
-            <div style="width:45%;text-align:center;">
-                <div>Mengetahui,</div>
-                <div style="font-weight:700;">Ketua DPP IKA-SPD</div>
-                <div style="height:64px;"></div>
-                <div style="font-weight:700;text-decoration:underline;">DARMAWI</div>
-            </div>
-            <div style="width:45%;text-align:center;">
-                <div>Dumai, ${tanggalCetak}</div>
-                <div style="font-weight:700;">Bendahara DPP IKA-SPD</div>
-                <div style="height:64px;"></div>
-                <div style="font-weight:700;text-decoration:underline;">DWI MERDEKAWATI, M.H</div>
-            </div>
-        </div>
-    `;
-
-    closeCetakLaporanModal();
-    setTimeout(() => window.print(), 150);
-}
-
-
-
-
-        window.onload = initApp;
+        window.addEventListener('DOMContentLoaded', initApp);
     </script>
 </body>
 </html>
