@@ -1543,6 +1543,7 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
 
     <script>
         let pendingAdminConfirmAction = null;
+        let isInitialCloudSynced = false; // Penanda apakah data awal dari server sudah sukses ditarik
 
         function openAdminConfirmModal({
             type = 'save',
@@ -1652,7 +1653,6 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
 
         const NAMA_BULAN = ["", "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 
-        // Admin Utama diperbaiki dengan id 'ADM-001' dan username 'admin'
         const DEFAULT_ALUMNI = [
             {
                 id: 'ADM-001', username: 'admin', password: 'admin123', role: 'admin',
@@ -1681,7 +1681,6 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
         let state = { alumni: [], transaksi: [], loginLogs: [], currentUser: null, activeTab: 'dashboard' };
         let alumniMap = null, activeTileLayer = null, currentTileStyleKey = 'voyager', alumniMarkersLayer = null, markerByAlumniId = {}, selectedMapKabKota = 'ALL';
 
-        // Helper sesi persisten yang konsisten
         function writeSessionStorage(user) {
             if (!user || user.id === undefined || user.id === null || String(user.id).trim() === '') return;
             try {
@@ -2007,35 +2006,50 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
             }
         }
 
-        async function syncToGoogleSheets(silent = false) {
+        // HELPER PENGIRIMAN GRANULAR KE GOOGLE APPS SCRIPT (ANTI-TIMPA DATA LAMA)
+        async function postCloudAction(payload, silent = false, successMsg = 'Data tersimpan & disinkronkan ke Google Spreadsheet!') {
             saveLocalData();
-            if (!isCloudConfigured()) return;
+            if (!isCloudConfigured()) return true;
             try {
                 await fetch(GOOGLE_SCRIPT_URL, {
                     method: 'POST',
                     mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        action: 'SYNC_ALL',
-                        alumni: state.alumni,
-                        transaksi: state.transaksi,
-                        loginLogs: state.loginLogs
-                    })
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
                 });
-                if (!silent) showToast('Data tersimpan & disinkronkan ke Google Spreadsheet!', 'success');
+                if (!silent && successMsg) showToast(successMsg, 'success');
+                return true;
             } catch (err) {
                 if (!silent) showToast('Tersimpan lokal. Gagal mengirim ke server pusat.', 'warning');
+                return false;
             }
+        }
+
+        // Sinkronisasi penuh (hanya dipakai jika memang diminta manual & klien sudah ter-sync dari server)
+        async function syncToGoogleSheets(silent = false) {
+            saveLocalData();
+            if (!isCloudConfigured()) return;
+            if (!isInitialCloudSynced && state.alumni.length <= 2) {
+                if (!silent) showToast('Tarik data dari server terlebih dahulu sebelum mengirim semua data.', 'warning');
+                return;
+            }
+            await postCloudAction({
+                action: 'SYNC_ALL',
+                alumni: state.alumni,
+                transaksi: state.transaksi,
+                loginLogs: state.loginLogs
+            }, silent);
         }
 
         async function syncFromGoogleSheets(showNotification = true) {
             if (!isCloudConfigured()) {
                 if (showNotification) showToast('Mode Demo Lokal aktif.', 'warning');
-                return;
+                return false;
             }
             try {
                 if (showNotification) showToast('Menarik data terbaru dari Google Spreadsheet...', 'info');
-                const response = await fetch(GOOGLE_SCRIPT_URL);
+                const cacheBuster = (GOOGLE_SCRIPT_URL.includes('?') ? '&' : '?') + '_t=' + Date.now();
+                const response = await fetch(GOOGLE_SCRIPT_URL + cacheBuster);
                 const data = await response.json();
                 if (data && data.status === 'success') {
                     if (Array.isArray(data.alumni)) {
@@ -2050,6 +2064,7 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
                     if (Array.isArray(data.loginLogs)) {
                         state.loginLogs = data.loginLogs;
                     }
+                    isInitialCloudSynced = true;
                     window.dataTransaksi = Array.isArray(state.transaksi) ? state.transaksi : [];
                     saveLocalData();
 
@@ -2063,15 +2078,21 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
                         renderAllViews();
                     }
                     if (showNotification) showToast('Seluruh data Google Spreadsheet berhasil disinkronkan!', 'success');
+                    return true;
                 }
+                return false;
             } catch (err) {
                 if (showNotification) showToast('Gagal menarik data dari Spreadsheet.', 'error');
+                return false;
             }
         }
 
-        function pushAllToGoogleSheets() {
+        async function pushAllToGoogleSheets() {
             if (!isCloudConfigured()) return showToast('URL Google Apps Script belum terkonfigurasi.', 'warning');
-            syncToGoogleSheets(false);
+            if (!isInitialCloudSynced && state.alumni.length <= 2) {
+                return showToast('Klik "Tarik Data dari Sheets" terlebih dahulu agar data lama tidak tertimpa.', 'warning');
+            }
+            await syncToGoogleSheets(false);
         }
 
         function copyAppsScriptCode() {
@@ -2104,10 +2125,11 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
             };
             state.loginLogs.unshift(entry);
             if (state.loginLogs.length > 250) state.loginLogs = state.loginLogs.slice(0, 250);
-            syncToGoogleSheets(true);
+            // Kirim hanya 1 baris log baru (appendRow), bukan menimpa seluruh log
+            postCloudAction({ action: 'LOG_EVENT', item: entry }, true);
         }
 
-        const AUTO_LOGOUT_MS = 30 * 60 * 1000; // 30 Menit
+        const AUTO_LOGOUT_MS = 30 * 60 * 1000;
         let autoLogoutTimer = null;
 
         function clearAutoLogoutTimer() {
@@ -2245,6 +2267,12 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
             if (!nama || !angkatan || !asaldaerah || !hp || !username || !password || !desa || !kecamatan || !kabkota || !provinsi || !alamat) {
                 return showToast('Mohon lengkapi seluruh kolom bertanda *!', 'warning');
             }
+
+            // Tarik data terbaru dulu jika awal belum sync untuk cek username ganda di server
+            if (isCloudConfigured() && !isInitialCloudSynced) {
+                await syncFromGoogleSheets(false);
+            }
+
             if (state.alumni.some(u => String(u.username).toLowerCase() === username.toLowerCase())) {
                 return showToast('Username sudah digunakan!', 'error');
             }
@@ -2262,17 +2290,20 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
             state.currentUser = newAlumni;
             writeSessionStorage(newAlumni);
 
-            state.loginLogs.unshift({
+            const logEntry = {
                 id: 'LOG-' + Date.now().toString().slice(-6),
                 waktu: formatIndonesianTimestamp(new Date()),
                 username: newAlumni.username, nama: newAlumni.nama,
                 angkatan: newAlumni.angkatan || '-', perangkat: detectDeviceInfo(),
                 keterangan: 'Registrasi Akun Baru [Alumni]'
-            });
+            };
+            state.loginLogs.unshift(logEntry);
             if (state.loginLogs.length > 250) state.loginLogs = state.loginLogs.slice(0, 250);
 
-            await syncToGoogleSheets(false);
-            showToast('Pendaftaran berhasil! Seluruh data alumni & keluarga tersimpan.', 'success');
+            // Kirim hanya data pendaftar baru (UPSERT_ALUMNI) + log registrasi, tidak menimpa data lama!
+            await postCloudAction({ action: 'UPSERT_ALUMNI', item: newAlumni }, false, 'Pendaftaran berhasil! Seluruh data alumni & keluarga tersimpan.');
+            await postCloudAction({ action: 'LOG_EVENT', item: logEntry }, true);
+
             showMainApp();
             resetAutoLogoutTimer();
         }
@@ -2473,10 +2504,10 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
                     message: `Yakin ingin membatalkan status lunas iuran ${alm.nama}?`,
                     detailHtml: `<div><b>Nama:</b> ${alm.nama}</div><div><b>Periode:</b> ${NAMA_BULAN[bulan]} ${tahun}</div><div><b>Nominal:</b> ${formatRupiah(existingTrx.nominal)}</div>`,
                     confirmLabel: 'Ya, Batalkan & Hapus',
-                    onConfirm: () => {
+                    onConfirm: async () => {
                         const freshIdx = state.transaksi.findIndex(t => t.id === existingTrx.id);
                         if (freshIdx !== -1) state.transaksi.splice(freshIdx, 1);
-                        syncToGoogleSheets();
+                        await postCloudAction({ action: 'DELETE_TRANSAKSI', id: existingTrx.id }, false, 'Pembayaran iuran dibatalkan & dihapus dari Spreadsheet.');
                         renderAllViews();
                     }
                 });
@@ -2489,17 +2520,18 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
                     message: `Pastikan data pembayaran iuran berikut sudah benar:`,
                     detailHtml: `<div><b>Nama:</b> ${alm.nama}</div><div><b>Periode:</b> ${NAMA_BULAN[bulan]} ${tahun}</div><div><b>Nominal:</b> ${formatRupiah(TARIF_IURAN_BULANAN)}</div>`,
                     confirmLabel: 'Ya, Simpan Lunas',
-                    onConfirm: () => {
+                    onConfirm: async () => {
                         if (hasDuplicateIuran(alumniId, bulan, tahun)) {
                             return showToast(`Iuran ${alm.nama} untuk ${NAMA_BULAN[bulan]} ${tahun} sudah tercatat!`, 'warning');
                         }
-                        state.transaksi.push({
+                        const newTrx = {
                             id: 'TRX-' + Date.now().toString().slice(-6),
                             tanggal: yyyy, jenis: 'MASUK', kategori: `Iuran Bulanan (${NAMA_BULAN[bulan]} ${tahun})`,
                             alumniId: alm.id, namaPenerima: alm.nama, bulan: Number(bulan), tahun: Number(tahun),
                             nominal: TARIF_IURAN_BULANAN, keterangan: 'Input Matriks Kas (Rp 10.000)'
-                        });
-                        syncToGoogleSheets();
+                        };
+                        state.transaksi.push(newTrx);
+                        await postCloudAction({ action: 'ADD_TRANSAKSI', item: newTrx });
                         renderAllViews();
                     }
                 });
@@ -2828,7 +2860,7 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
             document.getElementById('map-paste-coord').value = (alm.lat !== null && alm.lng !== null) ? buildGoogleMapsShareLink(alm.lat, alm.lng) : '';
         }
 
-        function handleSaveMapCoordinate(e) {
+        async function handleSaveMapCoordinate(e) {
             e.preventDefault();
             const id = document.getElementById('map-select-alumni').value;
             const lat = parseValidCoord(document.getElementById('map-lat').value, -90, 90);
@@ -2838,15 +2870,15 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
             const idx = state.alumni.findIndex(a => a.id === id);
             if (idx === -1) return;
 
-            state.alumni[idx] = normalizeAlumniAddress({ ...state.alumni[idx], lat, lng, updatedAt: new Date().toISOString().split('T')[0] });
+            const updatedAlm = normalizeAlumniAddress({ ...state.alumni[idx], lat, lng, updatedAt: new Date().toISOString().split('T')[0] });
+            state.alumni[idx] = updatedAlm;
             if (state.currentUser && String(state.currentUser.id).trim() === String(id).trim()) {
-                state.currentUser = state.alumni[idx];
+                state.currentUser = updatedAlm;
                 writeSessionStorage(state.currentUser);
             }
-            syncToGoogleSheets();
+            await postCloudAction({ action: 'UPSERT_ALUMNI', item: updatedAlm }, false, `Titik koordinat ${updatedAlm.nama} tersimpan!`);
             renderAllViews();
             setTimeout(() => focusAlumniMarkerById(id), 180);
-            showToast(`Titik koordinat ${state.alumni[idx].nama} tersimpan!`, 'success');
         }
 
         function renderAlumniMapsSection() {
@@ -3008,9 +3040,9 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
                 `).join('');
         }
 
-        function confirmClearLoginLogs() {
+        async function confirmClearLoginLogs() {
             state.loginLogs = [];
-            syncToGoogleSheets(false);
+            await postCloudAction({ action: 'CLEAR_LOGS' }, false, 'Seluruh riwayat log aktivitas berhasil dikosongkan.');
             renderLoginLogsTable();
             closeModal('modal-clear-logs');
         }
@@ -3099,12 +3131,11 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
                         updatedAt: new Date().toISOString().split('T')[0]
                     });
                     state.alumni.push(newPengurus);
-                    await syncToGoogleSheets(false);
+                    await postCloudAction({ action: 'UPSERT_ALUMNI', item: newPengurus }, false, `Akun pengurus "${nama}" berhasil ditambahkan!`);
                     renderAllViews();
                     formEl.reset();
                     document.getElementById('pengurus-angkatan').value = '2012';
                     document.getElementById('pengurus-asaldaerah').value = 'Kota Dumai';
-                    showToast(`Akun pengurus "${nama}" berhasil ditambahkan!`, 'success');
                 }
             });
         }
@@ -3145,14 +3176,14 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
                 detailHtml: `<div><b>Nama:</b> ${nama}</div><div><b>Jabatan:</b> ${jabatan}</div><div><b>Username:</b> <span class="font-mono">${username}</span></div>`,
                 confirmLabel: 'Ya, Simpan Perubahan',
                 onConfirm: async () => {
-                    state.alumni[idx] = normalizeAlumniAddress({
+                    const updatedPengurus = normalizeAlumniAddress({
                         ...state.alumni[idx], nama, jabatan, username, password, angkatan, asaldaerah, hp,
                         kabkota: asaldaerah, updatedAt: new Date().toISOString().split('T')[0]
                     });
-                    await syncToGoogleSheets(false);
+                    state.alumni[idx] = updatedPengurus;
+                    await postCloudAction({ action: 'UPSERT_ALUMNI', item: updatedPengurus }, false, 'Data pengurus diperbarui!');
                     renderAllViews();
                     closeModal('modal-edit-pengurus');
-                    showToast('Data pengurus diperbarui!', 'success');
                 }
             });
         }
@@ -3170,9 +3201,8 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
                 confirmLabel: 'Ya, Hapus Akun',
                 onConfirm: async () => {
                     state.alumni = state.alumni.filter(u => !(u.id === id && !isPrimaryAdminAccount(u)));
-                    await syncToGoogleSheets(false);
+                    await postCloudAction({ action: 'DELETE_ALUMNI', id: id }, false, 'Akun pengurus tambahan dihapus.');
                     renderAllViews();
-                    showToast('Akun pengurus tambahan dihapus.', 'info');
                 }
             });
         }
@@ -3247,7 +3277,7 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
             document.getElementById('prof-nama-anak').value = u.namaAnak === '-' ? '' : (u.namaAnak || '');
         }
 
-        function handleSaveProfile(e) {
+        async function handleSaveProfile(e) {
             e.preventDefault();
             const idx = state.alumni.findIndex(a => a.id === state.currentUser.id);
             if (idx === -1) return;
@@ -3281,9 +3311,8 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
             state.alumni[idx] = updated;
             state.currentUser = updated;
             writeSessionStorage(updated);
-            syncToGoogleSheets();
+            await postCloudAction({ action: 'UPSERT_ALUMNI', item: updated }, false, 'Profil & asal daerah berhasil disimpan dan disinkronkan!');
             renderAllViews();
-            showToast('Profil & asal daerah berhasil disimpan dan disinkronkan!', 'success');
         }
 
         function populateIuranAlumniDropdown() {
@@ -3314,15 +3343,16 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
                 message: 'Pastikan data pemasukan iuran kas berikut sudah benar:',
                 detailHtml: `<div><b>Nama:</b> ${alm.nama}</div><div><b>Periode:</b> ${NAMA_BULAN[bulan]} ${tahun}</div><div><b>Nominal:</b> ${formatRupiah(nominal)}</div>`,
                 confirmLabel: 'Ya, Simpan Iuran',
-                onConfirm: () => {
+                onConfirm: async () => {
                     if (hasDuplicateIuran(alumniId, bulan, tahun)) return showToast(`Iuran sudah tercatat!`, 'warning');
-                    state.transaksi.push({
+                    const newTrx = {
                         id: 'TRX-' + Date.now().toString().slice(-6),
                         tanggal, jenis: 'MASUK', kategori: `Iuran Bulanan (${NAMA_BULAN[bulan]} ${tahun})`,
                         alumniId: alm.id, namaPenerima: alm.nama, bulan, tahun, nominal,
                         keterangan: ket || 'Iuran Kas Rutin'
-                    });
-                    syncToGoogleSheets();
+                    };
+                    state.transaksi.push(newTrx);
+                    await postCloudAction({ action: 'ADD_TRANSAKSI', item: newTrx });
                     renderAllViews();
                     closeModal('modal-iuran');
                 }
@@ -3344,14 +3374,15 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
                 message: 'Pastikan data pengeluaran santunan sosial berikut sudah benar:',
                 detailHtml: `<div><b>Jenis:</b> ${kategori}</div><div><b>Penerima:</b> ${penerima}</div><div><b>Nominal:</b> ${formatRupiah(nominal)}</div>`,
                 confirmLabel: 'Ya, Simpan Santunan',
-                onConfirm: () => {
-                    state.transaksi.push({
+                onConfirm: async () => {
+                    const newTrx = {
                         id: 'TRX-' + Date.now().toString().slice(-6),
                         tanggal, jenis: 'KELUAR', kategori, alumniId: 'SANTUNAN', namaPenerima: penerima,
                         bulan: new Date(tanggal).getMonth() + 1, tahun: new Date(tanggal).getFullYear(),
                         nominal, keterangan: ket
-                    });
-                    syncToGoogleSheets();
+                    };
+                    state.transaksi.push(newTrx);
+                    await postCloudAction({ action: 'ADD_TRANSAKSI', item: newTrx });
                     renderAllViews();
                     closeModal('modal-santunan');
                     formEl.reset();
@@ -3368,9 +3399,9 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
                 message: 'Apakah Anda yakin ingin menghapus catatan transaksi kas ini?',
                 detailHtml: `<div><b>Tanggal:</b> ${formatTanggalTampil(trx.tanggal)}</div><div><b>Nama:</b> ${trx.namaPenerima}</div><div><b>Nominal:</b> ${formatRupiah(trx.nominal)}</div>`,
                 confirmLabel: 'Ya, Hapus Transaksi',
-                onConfirm: () => {
+                onConfirm: async () => {
                     state.transaksi = state.transaksi.filter(t => t.id !== trxId);
-                    syncToGoogleSheets();
+                    await postCloudAction({ action: 'DELETE_TRANSAKSI', id: trxId }, false, 'Transaksi dihapus & disinkronkan ke Google Spreadsheet.');
                     renderAllViews();
                 }
             });
@@ -3443,12 +3474,11 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
                 message: 'Pastikan hasil perubahan data alumni & keluarga berikut sudah benar:',
                 detailHtml: `<div><b>Nama:</b> ${updatedPayload.nama}</div><div><b>Asal Daerah:</b> ${updatedPayload.asaldaerah}</div><div><b>Domisili:</b> ${updatedPayload.kabkota}, ${updatedPayload.provinsi}</div>`,
                 confirmLabel: 'Ya, Simpan Perubahan',
-                onConfirm: () => {
+                onConfirm: async () => {
                     state.alumni[idx] = updatedPayload;
-                    syncToGoogleSheets();
+                    await postCloudAction({ action: 'UPSERT_ALUMNI', item: updatedPayload }, false, 'Data alumni berhasil diperbarui!');
                     renderAllViews();
                     closeModal('modal-edit-alumni');
-                    showToast('Data alumni berhasil diperbarui!', 'success');
                 }
             });
         }
@@ -3462,9 +3492,9 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
                 message: `Apakah Anda yakin ingin menghapus data alumni "${alm.nama}"?`,
                 detailHtml: `<div><b>Nama:</b> ${alm.nama}</div><div><b>Username:</b> @${alm.username}</div>`,
                 confirmLabel: 'Ya, Hapus Alumni',
-                onConfirm: () => {
+                onConfirm: async () => {
                     state.alumni = state.alumni.filter(a => a.id !== alumniId);
-                    syncToGoogleSheets();
+                    await postCloudAction({ action: 'DELETE_ALUMNI', id: alumniId }, false, `Data alumni ${alm.nama} dihapus.`);
                     renderAllViews();
                 }
             });
@@ -3528,7 +3558,6 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
             }
         }
 
-        // CETAK LAPORAN KEUANGAN DPP IKA-SPD
         const OPSI_SUBPERIODE = {
             bulanan: [
                 { val: '01', label: 'Januari' }, { val: '02', label: 'Februari' },
@@ -3723,4 +3752,4 @@ onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'
         window.addEventListener('DOMContentLoaded', initApp);
     </script>
 </body>
-</html>F
+</html>
